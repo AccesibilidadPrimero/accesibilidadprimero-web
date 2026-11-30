@@ -133,9 +133,21 @@ const langs = alternates(current, slug);
           aria-current={current === 'lecturaFacil' ? 'true' : undefined}
         >{UI_LF[lang as LangLF].enlace}</a>
 
+        {/* Modo oscuro (30/11/2026): interruptor con texto, debajo de la
+            lectura fácil. Nombre fijo y estado en aria-pressed
+            (src/scripts/tema.ts); a la vista, el estado lo lleva el
+            subrayado, como el idioma actual. */}
+        <button type="button" class="menu__tema" data-tema-boton aria-pressed="false">{ui.temaOscuro}</button>
       </div>
       )
     }
+    {/* Sin selector de idioma (páginas en un solo idioma), el interruptor
+        va solo, con el mismo margen. */}
+    {langs.length === 0 && (
+      <div class="menu__lang">
+        <button type="button" class="menu__tema" data-tema-boton aria-pressed="false">{ui.temaOscuro}</button>
+      </div>
+    )}
   </div>
 </div>
 
@@ -321,6 +333,25 @@ const langs = alternates(current, slug);
     text-decoration-thickness: var(--underline-rest);
     text-underline-offset: 5px;
   }
+
+  .menu__tema {
+    display: block;
+    min-height: var(--touch-min);
+    padding: var(--space-12) var(--space-8);
+    background: none;
+    border: 0;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--texto-size);
+    line-height: var(--texto-leading);
+    cursor: pointer;
+  }
+  .menu__tema:hover, .menu__tema[aria-pressed='true'] {
+    text-decoration: underline;
+    text-decoration-thickness: var(--underline-rest);
+    text-underline-offset: 5px;
+  }
+  :global(html:not(.js)) .menu__tema { display: none; }
 </style>
 
 <script>

@@ -117,7 +117,7 @@ Los valores que aplicamos:
 - Texto normal (menos de 24px, o menos de ~19px en negrita): mínimo “4.5:1”  
 - Texto grande (24px o más, o ~19px en negrita): mínimo “3:1”
 
-<figure class="demo" data-demo="contraste">
+<figure class="demo" data-demo="contraste" data-isla-clara>
 <figcaption class="demo__intro">Cuatro grises sobre blanco. Los ratios están medidos, no estimados. Los dos de la derecha no cumplen: están a propósito, para que se vea la diferencia.</figcaption>
 <div class="demo__columnas">
 <div>

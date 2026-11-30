@@ -203,6 +203,16 @@ Están aquí porque ya han pasado, no en abstracto:
   entera (`data-foco-subrayado`: tarifas, preguntas) llevan un subrayado de
   3 px. El texto de «Leer más» abierto con el teclado, una barra de 4 px a la
   izquierda. Todo en `base.css`.
+- **Modo oscuro (Johnny, 30/11/2026, tras a11yconf).** Automático con el
+  sistema y con el botón «Modo oscuro» (luna en la cabecera desde 1024, texto
+  en el menú). Se cambia la PALETA CRUDA en `tokens.css`, no cada componente:
+  `--ink` pasa a blanco roto y `--white` al gris #2c2c2c. Lo que lleva
+  ilustración o foto sobre un acento claro es una **isla clara**
+  (`.hero`, `.apertura`, `[data-isla-clara]`): se queda en claro. Un dibujo
+  monocromo sobre la página lleva `data-invertir-oscuro`. La elección se
+  guarda en `localStorage` (`ap-tema`) y lo dicen Cookies y Privacidad.
+  `npm run contraste:oscuro` (en `verificar`) mide el contraste en oscuro.
+  Un componente nuevo con color escrito a mano se prueba en los dos modos.
 - **El gris es `Ink / Secondary` del Figma, `#686864`**: 5,60:1 sobre el papel
   blanco. Sobre menta da 4,35:1 y no cumple, así que en el hero no entra.
 - Sin framework de utilidades. Si una regla sirve para un solo componente, vive

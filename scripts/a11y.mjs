@@ -65,7 +65,8 @@ for (const ruta of tresIdiomas(RUTAS)) {
     ['Tablet 768', { width: 768, height: 1024 }],
     ['Desktop 1440', { width: 1440, height: 900 }],
   ]) {
-    const page = await navegador.newPage({ viewport });
+    /* TEMA=oscuro: axe y los 44 px también en modo oscuro (30/11/2026). */
+    const page = await navegador.newPage({ viewport, colorScheme: process.env.TEMA === 'oscuro' ? 'dark' : 'light' });
     await page.goto(BASE + ruta, { waitUntil: 'load' });
     /* axe mide el estado FINAL. A media entrada (las tarjetas de los listados
        aparecen con un fundido, 14/10/2026) el texto aún no tiene su opacidad

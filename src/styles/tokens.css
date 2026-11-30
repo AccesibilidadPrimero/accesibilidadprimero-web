@@ -257,3 +257,106 @@
    menos inventa está en claude/foundations-tokens-leidos.md. Trampa ya
    comprobada: dentro de una banda que mantiene su color en los dos temas —el
    menta lo hace— el texto no puede usar un token que cambie con el tema. */
+
+/* ===========================================================================
+   MODO OSCURO (Johnny, 30/11/2026, a partir de a11yconf: «que esté la opción
+   por si alguien lo necesita»). Para baja visión, sensibilidad a la luz,
+   migraña o cansancio visual. Al lector de pantalla no le cambia nada.
+
+   Cuándo se activa:
+     · Solo, si el sistema de la persona está en oscuro (prefers-color-scheme)
+       y no ha elegido claro en la web.
+     · Con el botón «Modo oscuro» de la cabecera: `data-tema="oscuro"` en
+       <html>. La elección se guarda en el navegador (localStorage, clave
+       `ap-tema`) y la declaran Cookies y Privacidad. Ver src/scripts/tema.ts.
+
+   Cómo: se cambia la PALETA CRUDA, no cada componente. Muchos componentes
+   usan --ink y --white directamente; al invertirlos aquí, lo que era tinta
+   sobre papel pasa a papel sobre tinta en toda la web de una vez.
+   · El fondo es el gris de la marca, #2c2c2c, no negro: el negro puro con
+     blanco puro hace vibrar las letras a quien tiene astigmatismo. Por lo
+     mismo el texto es un blanco roto, no #fff.
+   · Los acentos (menta, rosa, amarillo, verde) pasan a su versión oscura:
+     son fondos, y el texto encima sigue siendo --ink, ahora claro.
+   · Las ilustraciones y las fotos no se invierten: las zonas que las llevan
+     sobre un acento claro se quedan en claro, como islas (más abajo).
+   · Contraste medido: texto 11,9:1 sobre el fondo, 10,5:1 o más sobre los
+     acentos oscuros; gris 5,4:1; azul del foco 6,2:1.
+   =========================================================================== */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --ink: #eeede8;
+  --white: #2c2c2c;
+  --silk: #363636;
+  --grey: #a6a6a0;
+  --hairline: #55554f;
+  --mint: #1d3532;
+  --mint-video: #1d3532;
+  --rose-ap: #40243d;
+  --yellow-ap: #35341a;
+  --green-ap: #2a351d;
+  --blue-ap: #8ab8ff;
+  --signal-ok: #6fd49a;
+  --green-signal: #6fd49a;
+  --signal-warn: #ffab7a;
+  --signal-bad: #ff9a92;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --ink: #eeede8;
+    --white: #2c2c2c;
+    --silk: #363636;
+    --grey: #a6a6a0;
+    --hairline: #55554f;
+    --mint: #1d3532;
+    --mint-video: #1d3532;
+    --rose-ap: #40243d;
+    --yellow-ap: #35341a;
+    --green-ap: #2a351d;
+    --blue-ap: #8ab8ff;
+    --signal-ok: #6fd49a;
+    --green-signal: #6fd49a;
+    --signal-warn: #ffab7a;
+    --signal-bad: #ff9a92;
+  }
+}
+
+/* ISLAS CLARAS. Lo que lleva ilustración o foto sobre un acento claro se
+   queda en claro también en modo oscuro: las ilustraciones son trazo negro
+   sobre menta y desaparecerían sobre un menta oscuro, y sobre las fotos el
+   texto ya va en claro con su velo. Se redeclaran la paleta Y los papeles,
+   porque los papeles se resuelven en :root y heredan ya calculados.
+   · Con :where(), especificidad 0: lo que un componente declare sobre su
+     propio elemento gana (la portada con foto pone su texto en Silk).
+   · La cabecera va encima del hero, pero no dentro: sus enlaces también se
+     quedan en claro cuando la página abre con un hero de color.
+   · Contacto con Itza se queda entera en claro: Itza tiene su propia
+     interfaz y sus colores (AGENTS.md, 08/11/2026). Si Itza no está, la
+     página de siempre sí pasa a oscuro. */
+:where(:root[data-tema="oscuro"]) :where(.hero, .apertura, [data-isla-clara], html.js:not(.sin-itza) body:has([data-itza-contacto]), body:has(.hero, .apertura, .guia-hero) :is(.header__logo, .header__nav, .header__lang, .header__tema, .menu__trigger)) {
+  color-scheme: light;
+  --ink: #2c2c2c; --white: #ffffff; --silk: #f7f7f4; --grey: #686864; --hairline: #e3e3e3;
+  --mint: #c7eae4; --mint-video: #c6e8e3; --rose-ap: #ffc9fb; --yellow-ap: #e8e78b; --green-ap: #d7eab2; --blue-ap: #005fcc;
+  --surface: var(--white); --surface-raised: var(--white); --surface-accent: var(--mint); --surface-band: var(--silk);
+  --text: var(--ink); --text-secondary: var(--grey); --link: var(--ink); --link-inverse: var(--silk); --rule: var(--hairline);
+  --focus-ring: var(--blue-ap);
+  color: var(--text);
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-tema="claro"])) :where(.hero, .apertura, [data-isla-clara], html.js:not(.sin-itza) body:has([data-itza-contacto]), body:has(.hero, .apertura, .guia-hero) :is(.header__logo, .header__nav, .header__lang, .header__tema, .menu__trigger)) {
+    color-scheme: light;
+    --ink: #2c2c2c; --white: #ffffff; --silk: #f7f7f4; --grey: #686864; --hairline: #e3e3e3;
+    --mint: #c7eae4; --mint-video: #c6e8e3; --rose-ap: #ffc9fb; --yellow-ap: #e8e78b; --green-ap: #d7eab2; --blue-ap: #005fcc;
+    --surface: var(--white); --surface-raised: var(--white); --surface-accent: var(--mint); --surface-band: var(--silk);
+    --text: var(--ink); --text-secondary: var(--grey); --link: var(--ink); --link-inverse: var(--silk); --rule: var(--hairline);
+    --focus-ring: var(--blue-ap);
+    color: var(--text);
+  }
+}
+
+/* Un dibujo de un solo color (negro) sobre el fondo de la página, como el
+   emblema de Estudio: en oscuro se invierte para que se siga viendo. Solo
+   para monocromos: una ilustración con color va en una isla clara. */
+:root[data-tema="oscuro"] [data-invertir-oscuro] { filter: invert(1); }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) [data-invertir-oscuro] { filter: invert(1); } }

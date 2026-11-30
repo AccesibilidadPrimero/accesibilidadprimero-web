@@ -6,7 +6,7 @@
    2674:1082) y con los datos que confirmó Johnny ese día: responsable con
    nombre, NIF, domicilio y correo (LSSI, art. 10); sin cookies; Cloudflare
    Web Analytics y no Google Analytics; un año para los mensajes que no acaban
-   en proyecto; y una declaración de accesibilidad «parcialmente conforme»
+   en proyecto; y una declaración de accesibilidad “parcialmente conforme”
    hasta que Johnny haga la revisión manual.
 
    NO SON ASESORAMIENTO JURÍDICO. Antes de publicarlos en la URL final
@@ -47,7 +47,7 @@ export const PRIVACIDAD: PaginaLegal = {
   entrada: [
     'Qué datos recogemos, para qué los usamos y cómo puedes pedirnos que los borremos. Explicado para que se entienda a la primera.',
   ],
-  fecha: 'Última actualización: 18 de noviembre de 2026.',
+  fecha: 'Última actualización: 30 de noviembre de 2026.',
   descripcion: `Qué datos recogemos en ${DOMINIO}, para qué los usamos y cómo ejercer tus derechos.`,
   bloques: [
     {
@@ -72,6 +72,7 @@ export const PRIVACIDAD: PaginaLegal = {
         { p: 'Si usas a Itza en la página de Contacto, lo que le escribes para preparar tu mensaje. Itza te pide que no le des datos personales: esos van en el formulario.' },
         { p: 'Para proteger el formulario de los envíos automáticos, Cloudflare Turnstile analiza datos técnicos de tu conexión, como la dirección IP y el navegador, sin pedirte nada. No los usamos para identificarte.' },
         { p: 'Para saber cuántas visitas recibe la web usamos Cloudflare Web Analytics y un contador propio. Los dos cuentan páginas vistas sin cookies y sin seguir a nadie.' },
+        { p: 'Si pulsas el botón “Modo oscuro”, tu elección se guarda solo en tu navegador y no nos llega. Lo explica la política de cookies.' },
         { p: 'El contador propio guarda, de cada página vista, la fecha, la página, la ciudad y el país aproximados y la web o la red social desde la que llegas. La ciudad la calcula Cloudflare con tu dirección IP en ese momento; la IP no se guarda. Con estos datos no se puede saber quién eres ni unir unas visitas con otras. Se borran a los 13 meses.' },
         { p: 'También anotamos qué enlaces y botones se pulsan (su nombre, a dónde llevan y si fue con ratón, con el dedo o con el teclado) y hasta dónde se baja en cada página, para saber qué se entiende y qué no. Nunca guardamos lo que escribes, ni en los formularios ni en la conversación con Itza. Tampoco esto permite saber quién eres, y se borra a los 13 meses.' },
       ],
@@ -140,8 +141,8 @@ export const PRIVACIDAD: PaginaLegal = {
 export const COOKIES: PaginaLegal = {
   titulo: 'Política de cookies',
   entrada: ['Qué se guarda en tu navegador cuando visitas esta web y para qué sirve. Es casi nada.'],
-  fecha: 'Última actualización: 11 de noviembre de 2026.',
-  descripcion: `${DOMINIO} no usa cookies. Qué se guarda en tu navegador al usar el formulario y por qué.`,
+  fecha: 'Última actualización: 30 de noviembre de 2026.',
+  descripcion: `${DOMINIO} no usa cookies. Qué se guarda en tu navegador al usar el formulario o el modo oscuro, y por qué.`,
   bloques: [
     {
       id: 'que-es',
@@ -157,7 +158,7 @@ export const COOKIES: PaginaLegal = {
         { p: 'Ninguna. Ni propias ni de terceros, ni de análisis ni de publicidad. Por eso no te enseñamos un aviso para aceptarlas: no hay nada que aceptar.' },
         { p: 'Las visitas las contamos con Cloudflare Web Analytics y con un contador propio. Ninguno de los dos guarda nada en tu navegador.' },
         { p: 'En los navegadores del propio estudio hay una cookie, ap_no_contar, para que nuestras visitas no sumen. Solo existe donde alguien del estudio la activa: a ti no te llega.' },
-        { p: 'Solo se guarda una cosa, y solo si empiezas a rellenar el formulario de contacto:' },
+        { p: 'Se guardan dos cosas como mucho, y solo si tú haces algo que las necesita. La primera, si empiezas a rellenar el formulario de contacto:' },
         {
           datos: [
             ['Nombre', 'cf.turnstile.u'],
@@ -167,21 +168,33 @@ export const COOKIES: PaginaLegal = {
             ['Tipo', 'Almacenamiento local, técnico.'],
           ],
         },
+        { p: 'La segunda, si pulsas el botón “Modo oscuro”:' },
+        {
+          datos: [
+            ['Nombre', 'ap-tema'],
+            ['De quién es', 'Accesibilidad Primero'],
+            ['Para qué sirve', 'Recordar si has elegido ver la web en modo oscuro o en claro, para no tener que elegirlo en cada página.'],
+            ['Qué guarda', 'Una sola palabra: “oscuro” o “claro”. Nada más, y no sale de tu navegador.'],
+            ['Cuánto dura', 'Hasta que borras los datos de tu navegador.'],
+            ['Tipo', 'Almacenamiento local, de preferencia que tú pides.'],
+          ],
+        },
+        { p: 'Si tu sistema ya está en modo oscuro y no pulsas el botón, la web se ve en oscuro sin guardar nada.' },
       ],
     },
     {
       id: 'necesarias',
       titulo: 'Cuáles son necesarias',
       piezas: [
-        { p: 'Ese dato es técnico: sin él, el formulario no puede protegerse de los envíos automáticos. La ley no pide consentimiento para lo que hace falta para darte un servicio que tú pides, y aquí el servicio es enviarnos tu mensaje.' },
-        { p: 'Si no usas el formulario, no se guarda nada.' },
+        { p: 'Los dos datos son para darte algo que tú pides: sin el primero, el formulario no puede protegerse de los envíos automáticos; sin el segundo, la web no recuerda el modo que has elegido. La ley no pide consentimiento para lo que hace falta para darte un servicio que tú pides.' },
+        { p: 'Si no usas el formulario ni el botón de modo oscuro, no se guarda nada.' },
       ],
     },
     {
       id: 'cambiar',
       titulo: 'Cómo cambiar tu elección',
       piezas: [
-        { p: 'No hay panel de preferencias porque no hay nada que activar ni desactivar. Si quieres borrar el dato de Turnstile, puedes hacerlo desde los ajustes de privacidad de tu navegador, en los datos de sitios web.' },
+        { p: 'No hay panel de preferencias porque no hay nada que activar ni desactivar. Si quieres borrar el dato de Turnstile o el del modo oscuro, puedes hacerlo desde los ajustes de privacidad de tu navegador, en los datos de sitios web. El del modo oscuro también cambia cada vez que vuelves a pulsar el botón.' },
         { p: 'Y si prefieres que no se guarde nada, escríbenos por correo en vez de usar el formulario.' },
         enlaceCorreo,
         { p: 'Si algún día añadimos algo que necesite tu permiso, te lo pediremos antes y lo contaremos aquí.' },
@@ -212,6 +225,7 @@ export const ACCESIBILIDAD: PaginaLegal = {
         { p: 'Este sitio es parcialmente conforme con las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA.' },
         { p: 'Parcialmente por dos razones: todavía no está hecha la revisión manual completa, lo explicamos en “Cómo se ha comprobado”, y hay un incumplimiento que conocemos y hemos decidido mantener, lo explicamos en “Contenido no accesible”.' },
         { p: 'Además, nos ponemos una regla más exigente que la norma: todo lo que se pulsa mide al menos 44 píxeles. WCAG pide 24.' },
+        { p: 'Y puedes ver la web en modo oscuro: se activa sola si tu sistema está en oscuro, o con el botón “Modo oscuro” de la cabecera (en el móvil, dentro del menú). Las portadas con ilustraciones se quedan en claro para que los dibujos se sigan viendo.' },
       ],
     },
     {
@@ -294,7 +308,7 @@ const PRIVACIDAD_CA: PaginaLegal = {
   entrada: [
     'Quines dades recollim, per a què les fem servir i com ens pots demanar que les esborrem. Explicat perquè s’entengui a la primera.',
   ],
-  fecha: 'Darrera actualització: 18 de novembre de 2026.',
+  fecha: 'Darrera actualització: 30 de novembre de 2026.',
   descripcion: `Quines dades recollim a ${DOMINIO}, per a què les fem servir i com pots exercir els teus drets.`,
   bloques: [
     {
@@ -319,6 +333,7 @@ const PRIVACIDAD_CA: PaginaLegal = {
         { p: 'Si fas servir Itza a la pàgina de Contacte, el que li escrius per preparar el teu missatge. Itza et demana que no li donis dades personals: aquestes van al formulari.' },
         { p: 'Per protegir el formulari dels enviaments automàtics, Cloudflare Turnstile analitza dades tècniques de la teva connexió, com l’adreça IP i el navegador, sense demanar-te res. No les fem servir per identificar-te.' },
         { p: 'Per saber quantes visites rep el web fem servir Cloudflare Web Analytics i un comptador propi. Tots dos compten les pàgines vistes sense galetes i sense seguir ningú.' },
+        { p: 'Si prems el botó “Mode fosc”, la teva tria es guarda només al teu navegador i no ens arriba. Ho explica la política de galetes.' },
         { p: 'El comptador propi guarda, de cada pàgina vista, la data, la pàgina, la ciutat i el país aproximats i el web o la xarxa social des d’on arribes. La ciutat la calcula Cloudflare amb la teva adreça IP en aquell moment; la IP no es guarda. Amb aquestes dades no es pot saber qui ets ni unir unes visites amb altres. S’esborren al cap de 13 mesos.' },
         { p: 'També anotem quins enllaços i botons es premen (el nom, on porten i si ha estat amb el ratolí, amb el dit o amb el teclat) i fins on es baixa a cada pàgina, per saber què s’entén i què no. Mai no guardem el que escrius, ni als formularis ni a la conversa amb Itza. Tampoc això permet saber qui ets, i s’esborra al cap de 13 mesos.' },
       ],
@@ -389,7 +404,7 @@ const PRIVACIDAD_EN: PaginaLegal = {
   entrada: [
     'What data we collect, what we use it for and how you can ask us to delete it. Written so it makes sense the first time you read it.',
   ],
-  fecha: 'Last updated: 18 November 2026.',
+  fecha: 'Last updated: 30 November 2026.',
   descripcion: `What data we collect on ${DOMINIO}, what we use it for and how to exercise your rights.`,
   bloques: [
     {
@@ -414,6 +429,7 @@ const PRIVACIDAD_EN: PaginaLegal = {
         { p: 'If you use Itza on the Contact page, what you write to it to prepare your message. Itza asks you not to give it personal details: those go in the form.' },
         { p: 'To protect the form from automated submissions, Cloudflare Turnstile analyses technical data about your connection, such as your IP address and browser, without asking you to do anything. We do not use it to identify you.' },
         { p: 'To find out how many visits the website gets, we use Cloudflare Web Analytics and our own counter. Both count page views without cookies and without tracking anyone.' },
+        { p: 'If you press the “Dark mode” button, your choice is stored only in your browser and never reaches us. The cookie policy explains it.' },
         { p: 'Our own counter keeps, for each page view, the date, the page, the approximate city and country, and the website or social network you came from. Cloudflare works out the city from your IP address at that moment; the IP address is not stored. This data cannot tell us who you are or link one visit to another. It is deleted after 13 months.' },
         { p: 'We also note which links and buttons are used (their name, where they lead and whether a mouse, a finger or a keyboard was used) and how far down each page people get, so we can see what is clear and what is not. We never store what you type, in forms or in the conversation with Itza. This cannot tell us who you are either, and it is deleted after 13 months.' },
       ],
@@ -482,8 +498,8 @@ const PRIVACIDAD_EN: PaginaLegal = {
 const COOKIES_CA: PaginaLegal = {
   titulo: 'Política de galetes',
   entrada: ['Què es guarda al teu navegador quan visites aquest web i per a què serveix. Gairebé res.'],
-  fecha: 'Darrera actualització: 11 de novembre de 2026.',
-  descripcion: `${DOMINIO} no fa servir galetes. Què es guarda al teu navegador quan fas servir el formulari i per què.`,
+  fecha: 'Darrera actualització: 30 de novembre de 2026.',
+  descripcion: `${DOMINIO} no fa servir galetes. Què es guarda al teu navegador quan fas servir el formulari o el mode fosc, i per què.`,
   bloques: [
     {
       id: 'que-es',
@@ -499,7 +515,7 @@ const COOKIES_CA: PaginaLegal = {
         { p: 'Cap. Ni pròpies ni de tercers, ni d’anàlisi ni de publicitat. Per això no et mostrem cap avís per acceptar-les: no hi ha res a acceptar.' },
         { p: 'Les visites les comptem amb Cloudflare Web Analytics i amb un comptador propi. Cap dels dos no guarda res al teu navegador.' },
         { p: 'Als navegadors del mateix estudi hi ha una galeta, ap_no_contar, perquè les nostres visites no sumin. Només existeix on algú de l’estudi l’activa: a tu no t’arriba.' },
-        { p: 'Només es guarda una cosa, i només si comences a omplir el formulari de contacte:' },
+        { p: 'Es guarden dues coses com a màxim, i només si fas alguna cosa que les necessita. La primera, si comences a omplir el formulari de contacte:' },
         {
           datos: [
             ['Nom', 'cf.turnstile.u'],
@@ -509,21 +525,33 @@ const COOKIES_CA: PaginaLegal = {
             ['Tipus', 'Emmagatzematge local, tècnic.'],
           ],
         },
+        { p: 'La segona, si prems el botó “Mode fosc”:' },
+        {
+          datos: [
+            ['Nom', 'ap-tema'],
+            ['De qui és', 'Accesibilidad Primero'],
+            ['Per a què serveix', 'Recordar si has triat veure la web en mode fosc o en clar, perquè no l’hagis de triar a cada pàgina.'],
+            ['Què guarda', 'Una sola paraula: “oscuro” o “claro”. Res més, i no surt del teu navegador.'],
+            ['Quant dura', 'Fins que esborres les dades del teu navegador.'],
+            ['Tipus', 'Emmagatzematge local, de preferència que tu demanes.'],
+          ],
+        },
+        { p: 'Si el teu sistema ja està en mode fosc i no prems el botó, la web es veu en fosc sense guardar res.' },
       ],
     },
     {
       id: 'necesarias',
       titulo: 'Quines són necessàries',
       piezas: [
-        { p: 'Aquesta dada és tècnica: sense ella, el formulari no es pot protegir dels enviaments automàtics. La llei no demana consentiment per al que cal per oferir-te un servei que tu demanes, i aquí el servei és enviar-nos el teu missatge.' },
-        { p: 'Si no fas servir el formulari, no es guarda res.' },
+        { p: 'Les dues dades serveixen per donar-te una cosa que tu demanes: sense la primera, el formulari no es pot protegir dels enviaments automàtics; sense la segona, la web no recorda el mode que has triat. La llei no demana consentiment per al que cal per oferir-te un servei que tu demanes.' },
+        { p: 'Si no fas servir el formulari ni el botó de mode fosc, no es guarda res.' },
       ],
     },
     {
       id: 'cambiar',
       titulo: 'Com canviar la teva elecció',
       piezas: [
-        { p: 'No hi ha cap tauler de preferències perquè no hi ha res a activar ni a desactivar. Si vols esborrar la dada de Turnstile, ho pots fer des de la configuració de privacitat del teu navegador, a les dades dels llocs web.' },
+        { p: 'No hi ha cap tauler de preferències perquè no hi ha res a activar ni a desactivar. Si vols esborrar la dada de Turnstile o la del mode fosc, ho pots fer des de la configuració de privacitat del teu navegador, a les dades dels llocs web. La del mode fosc també canvia cada vegada que tornes a prémer el botó.' },
         { p: 'I si prefereixes que no es guardi res, escriu-nos per correu en lloc de fer servir el formulari.' },
         enlaceCorreo,
         { p: 'Si algun dia hi afegim alguna cosa que necessiti el teu permís, te’l demanarem abans i ho explicarem aquí.' },
@@ -535,8 +563,8 @@ const COOKIES_CA: PaginaLegal = {
 const COOKIES_EN: PaginaLegal = {
   titulo: 'Cookie policy',
   entrada: ['What is stored in your browser when you visit this website, and what it is for. Next to nothing.'],
-  fecha: 'Last updated: 11 November 2026.',
-  descripcion: `${DOMINIO} does not use cookies. What is stored in your browser when you use the form, and why.`,
+  fecha: 'Last updated: 30 November 2026.',
+  descripcion: `${DOMINIO} does not use cookies. What is stored in your browser when you use the form or dark mode, and why.`,
   bloques: [
     {
       id: 'que-es',
@@ -552,7 +580,7 @@ const COOKIES_EN: PaginaLegal = {
         { p: 'None. No first-party or third-party cookies, no analytics cookies and no advertising cookies. That is why we do not show you a banner asking you to accept them: there is nothing to accept.' },
         { p: 'We count visits with Cloudflare Web Analytics and our own counter. Neither stores anything in your browser.' },
         { p: 'The studio’s own browsers carry one cookie, ap_no_contar, so that our visits are not counted. It only exists where someone at the studio turns it on: it never reaches you.' },
-        { p: 'Only one thing is stored, and only if you start filling in the contact form:' },
+        { p: 'At most two things are stored, and only if you do something that needs them. The first, if you start filling in the contact form:' },
         {
           datos: [
             ['Name', 'cf.turnstile.u'],
@@ -562,21 +590,33 @@ const COOKIES_EN: PaginaLegal = {
             ['Type', 'Local storage, strictly necessary.'],
           ],
         },
+        { p: 'The second, if you press the “Dark mode” button:' },
+        {
+          datos: [
+            ['Name', 'ap-tema'],
+            ['Set by', 'Accesibilidad Primero'],
+            ['Purpose', 'To remember whether you chose to see the website in dark or light mode, so you do not have to choose on every page.'],
+            ['What it stores', 'A single word: “oscuro” (dark) or “claro” (light). Nothing else, and it never leaves your browser.'],
+            ['Duration', 'Until you clear your browser data.'],
+            ['Type', 'Local storage, a preference you ask for.'],
+          ],
+        },
+        { p: 'If your system is already in dark mode and you do not press the button, the website shows in dark mode without storing anything.' },
       ],
     },
     {
       id: 'necesarias',
       titulo: 'Which ones are necessary',
       piezas: [
-        { p: 'That item is strictly necessary: without it, the form cannot protect itself from automated submissions. The law does not require consent for what is needed to provide a service you have asked for, and here the service is sending us your message.' },
-        { p: 'If you do not use the form, nothing is stored.' },
+        { p: 'Both items give you something you have asked for: without the first, the form cannot protect itself from automated submissions; without the second, the website does not remember the mode you chose. The law does not require consent for what is needed to provide a service you have asked for.' },
+        { p: 'If you use neither the form nor the dark mode button, nothing is stored.' },
       ],
     },
     {
       id: 'cambiar',
       titulo: 'How to change your choice',
       piezas: [
-        { p: 'There is no preferences panel because there is nothing to switch on or off. If you want to delete the Turnstile item, you can do so in your browser’s privacy settings, under site data.' },
+        { p: 'There is no preferences panel because there is nothing to switch on or off. If you want to delete the Turnstile item or the dark mode one, you can do so in your browser’s privacy settings, under site data. The dark mode one also changes every time you press the button again.' },
         { p: 'And if you would rather nothing were stored at all, email us instead of using the form.' },
         enlaceCorreo,
         { p: 'If we ever add anything that needs your permission, we will ask you first and explain it here.' },
@@ -607,6 +647,7 @@ const ACCESIBILIDAD_CA: PaginaLegal = {
         { p: 'Aquest lloc web és parcialment conforme amb les Pautes d’Accessibilitat per al Contingut Web (WCAG) 2.2, nivell AA.' },
         { p: 'Parcialment per dues raons: encara no s’ha fet la revisió manual completa, ho expliquem a “Com s’ha comprovat”, i hi ha un incompliment que coneixem i hem decidit mantenir, ho expliquem a “Contingut no accessible”.' },
         { p: 'A més, ens posem una regla més exigent que la norma: tot el que es prem fa almenys 44 píxels. Les WCAG en demanen 24.' },
+        { p: 'I pots veure la web en mode fosc: s’activa sola si el teu sistema està en fosc, o amb el botó “Mode fosc” de la capçalera (al mòbil, dins del menú). Les portades amb il·lustracions es queden en clar perquè els dibuixos es continuïn veient.' },
       ],
     },
     {
@@ -698,6 +739,7 @@ const ACCESIBILIDAD_EN: PaginaLegal = {
         { p: 'This website is partially compliant with the Web Content Accessibility Guidelines (WCAG) 2.2, level AA.' },
         { p: 'Partially, for two reasons: the full manual review has not been done yet, as we explain in “How it was tested”, and there is one non-compliance we know about and have chosen to keep, as we explain in “Non-accessible content”.' },
         { p: 'We also hold ourselves to a stricter rule than the standard: everything you can tap or click is at least 44 pixels. WCAG asks for 24.' },
+        { p: 'You can also view the website in dark mode: it switches on by itself if your system is in dark mode, or with the “Dark mode” button in the header (on mobile, inside the menu). Cover sections with illustrations stay light so the drawings remain visible.' },
       ],
     },
     {
