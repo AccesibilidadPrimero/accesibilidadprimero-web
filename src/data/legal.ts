@@ -6,7 +6,7 @@
    2674:1082) y con los datos que confirmó Johnny ese día: responsable con
    nombre, NIF, domicilio y correo (LSSI, art. 10); sin cookies; Cloudflare
    Web Analytics y no Google Analytics; un año para los mensajes que no acaban
-   en proyecto; y una declaración de accesibilidad «parcialmente conforme»
+   en proyecto; y una declaración de accesibilidad “parcialmente conforme”
    hasta que Johnny haga la revisión manual.
 
    NO SON ASESORAMIENTO JURÍDICO. Antes de publicarlos en la URL final
@@ -72,7 +72,7 @@ export const PRIVACIDAD: PaginaLegal = {
         { p: 'Si usas a Itza en la página de Contacto, lo que le escribes para preparar tu mensaje. Itza te pide que no le des datos personales: esos van en el formulario.' },
         { p: 'Para proteger el formulario de los envíos automáticos, Cloudflare Turnstile analiza datos técnicos de tu conexión, como la dirección IP y el navegador, sin pedirte nada. No los usamos para identificarte.' },
         { p: 'Para saber cuántas visitas recibe la web usamos Cloudflare Web Analytics y un contador propio. Los dos cuentan páginas vistas sin cookies y sin seguir a nadie.' },
-        { p: 'Si pulsas el botón «Modo oscuro», tu elección se guarda solo en tu navegador y no nos llega. Lo explica la política de cookies.' },
+        { p: 'Si pulsas el botón “Modo oscuro”, tu elección se guarda solo en tu navegador y no nos llega. Lo explica la política de cookies.' },
         { p: 'El contador propio guarda, de cada página vista, la fecha, la página, la ciudad y el país aproximados y la web o la red social desde la que llegas. La ciudad la calcula Cloudflare con tu dirección IP en ese momento; la IP no se guarda. Con estos datos no se puede saber quién eres ni unir unas visitas con otras. Se borran a los 13 meses.' },
         { p: 'También anotamos qué enlaces y botones se pulsan (su nombre, a dónde llevan y si fue con ratón, con el dedo o con el teclado) y hasta dónde se baja en cada página, para saber qué se entiende y qué no. Nunca guardamos lo que escribes, ni en los formularios ni en la conversación con Itza. Tampoco esto permite saber quién eres, y se borra a los 13 meses.' },
       ],
@@ -168,13 +168,13 @@ export const COOKIES: PaginaLegal = {
             ['Tipo', 'Almacenamiento local, técnico.'],
           ],
         },
-        { p: 'La segunda, si pulsas el botón «Modo oscuro»:' },
+        { p: 'La segunda, si pulsas el botón “Modo oscuro”:' },
         {
           datos: [
             ['Nombre', 'ap-tema'],
             ['De quién es', 'Accesibilidad Primero'],
             ['Para qué sirve', 'Recordar si has elegido ver la web en modo oscuro o en claro, para no tener que elegirlo en cada página.'],
-            ['Qué guarda', 'Una sola palabra: «oscuro» o «claro». Nada más, y no sale de tu navegador.'],
+            ['Qué guarda', 'Una sola palabra: “oscuro” o “claro”. Nada más, y no sale de tu navegador.'],
             ['Cuánto dura', 'Hasta que borras los datos de tu navegador.'],
             ['Tipo', 'Almacenamiento local, de preferencia que tú pides.'],
           ],
@@ -225,6 +225,7 @@ export const ACCESIBILIDAD: PaginaLegal = {
         { p: 'Este sitio es parcialmente conforme con las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA.' },
         { p: 'Parcialmente por dos razones: todavía no está hecha la revisión manual completa, lo explicamos en “Cómo se ha comprobado”, y hay un incumplimiento que conocemos y hemos decidido mantener, lo explicamos en “Contenido no accesible”.' },
         { p: 'Además, nos ponemos una regla más exigente que la norma: todo lo que se pulsa mide al menos 44 píxeles. WCAG pide 24.' },
+        { p: 'Y puedes ver la web en modo oscuro: se activa sola si tu sistema está en oscuro, o con el botón “Modo oscuro” de la cabecera (en el móvil, dentro del menú). Las portadas con ilustraciones se quedan en claro para que los dibujos se sigan viendo.' },
       ],
     },
     {
@@ -332,7 +333,7 @@ const PRIVACIDAD_CA: PaginaLegal = {
         { p: 'Si fas servir Itza a la pàgina de Contacte, el que li escrius per preparar el teu missatge. Itza et demana que no li donis dades personals: aquestes van al formulari.' },
         { p: 'Per protegir el formulari dels enviaments automàtics, Cloudflare Turnstile analitza dades tècniques de la teva connexió, com l’adreça IP i el navegador, sense demanar-te res. No les fem servir per identificar-te.' },
         { p: 'Per saber quantes visites rep el web fem servir Cloudflare Web Analytics i un comptador propi. Tots dos compten les pàgines vistes sense galetes i sense seguir ningú.' },
-        { p: 'Si prems el botó «Mode fosc», la teva tria es guarda només al teu navegador i no ens arriba. Ho explica la política de galetes.' },
+        { p: 'Si prems el botó “Mode fosc”, la teva tria es guarda només al teu navegador i no ens arriba. Ho explica la política de galetes.' },
         { p: 'El comptador propi guarda, de cada pàgina vista, la data, la pàgina, la ciutat i el país aproximats i el web o la xarxa social des d’on arribes. La ciutat la calcula Cloudflare amb la teva adreça IP en aquell moment; la IP no es guarda. Amb aquestes dades no es pot saber qui ets ni unir unes visites amb altres. S’esborren al cap de 13 mesos.' },
         { p: 'També anotem quins enllaços i botons es premen (el nom, on porten i si ha estat amb el ratolí, amb el dit o amb el teclat) i fins on es baixa a cada pàgina, per saber què s’entén i què no. Mai no guardem el que escrius, ni als formularis ni a la conversa amb Itza. Tampoc això permet saber qui ets, i s’esborra al cap de 13 mesos.' },
       ],
@@ -524,13 +525,13 @@ const COOKIES_CA: PaginaLegal = {
             ['Tipus', 'Emmagatzematge local, tècnic.'],
           ],
         },
-        { p: 'La segona, si prems el botó «Mode fosc»:' },
+        { p: 'La segona, si prems el botó “Mode fosc”:' },
         {
           datos: [
             ['Nom', 'ap-tema'],
             ['De qui és', 'Accesibilidad Primero'],
             ['Per a què serveix', 'Recordar si has triat veure la web en mode fosc o en clar, perquè no l’hagis de triar a cada pàgina.'],
-            ['Què guarda', 'Una sola paraula: «oscuro» o «claro». Res més, i no surt del teu navegador.'],
+            ['Què guarda', 'Una sola paraula: “oscuro” o “claro”. Res més, i no surt del teu navegador.'],
             ['Quant dura', 'Fins que esborres les dades del teu navegador.'],
             ['Tipus', 'Emmagatzematge local, de preferència que tu demanes.'],
           ],
@@ -646,6 +647,7 @@ const ACCESIBILIDAD_CA: PaginaLegal = {
         { p: 'Aquest lloc web és parcialment conforme amb les Pautes d’Accessibilitat per al Contingut Web (WCAG) 2.2, nivell AA.' },
         { p: 'Parcialment per dues raons: encara no s’ha fet la revisió manual completa, ho expliquem a “Com s’ha comprovat”, i hi ha un incompliment que coneixem i hem decidit mantenir, ho expliquem a “Contingut no accessible”.' },
         { p: 'A més, ens posem una regla més exigent que la norma: tot el que es prem fa almenys 44 píxels. Les WCAG en demanen 24.' },
+        { p: 'I pots veure la web en mode fosc: s’activa sola si el teu sistema està en fosc, o amb el botó “Mode fosc” de la capçalera (al mòbil, dins del menú). Les portades amb il·lustracions es queden en clar perquè els dibuixos es continuïn veient.' },
       ],
     },
     {
@@ -737,6 +739,7 @@ const ACCESIBILIDAD_EN: PaginaLegal = {
         { p: 'This website is partially compliant with the Web Content Accessibility Guidelines (WCAG) 2.2, level AA.' },
         { p: 'Partially, for two reasons: the full manual review has not been done yet, as we explain in “How it was tested”, and there is one non-compliance we know about and have chosen to keep, as we explain in “Non-accessible content”.' },
         { p: 'We also hold ourselves to a stricter rule than the standard: everything you can tap or click is at least 44 pixels. WCAG asks for 24.' },
+        { p: 'You can also view the website in dark mode: it switches on by itself if your system is in dark mode, or with the “Dark mode” button in the header (on mobile, inside the menu). Cover sections with illustrations stay light so the drawings remain visible.' },
       ],
     },
     {
