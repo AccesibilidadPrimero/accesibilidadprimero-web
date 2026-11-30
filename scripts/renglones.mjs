@@ -71,7 +71,11 @@ for (const ancho of [390, 768, 1440]) {
       for (const el of document.querySelectorAll(`body :is(${CORRIDO}, h1, h2, h3, h4)`)) {
         /* `data-renglones="libre"`: el escape de src/lib/particulas.ts para
            columnas muy estrechas. Si alguien lo usa, lo verá en el código. */
-        if (el.closest('.sr-only, [data-ejemplo], table, [data-renglones="libre"], [hidden], [aria-hidden="true"]')) continue;
+        /* `[data-plegado]`: el texto de un «Leer más» cerrado (30/11/2026).
+           Está en el árbol de accesibilidad pero recortado a 1 px, como
+           .sr-only: a la vista no tiene renglones. Antes iba con `hidden` y
+           tampoco se medía. */
+        if (el.closest('.sr-only, [data-ejemplo], table, [data-renglones="libre"], [hidden], [aria-hidden="true"], [data-plegado]')) continue;
         if (!el.offsetParent && getComputedStyle(el).position !== 'fixed') continue;
         /* Solo el texto propio: si dentro hay otro bloque medible, ese se mide aparte. */
         if (el.querySelector(`:is(${CORRIDO}, h1, h2, h3, h4)`)) continue;

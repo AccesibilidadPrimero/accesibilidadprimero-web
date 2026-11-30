@@ -2,13 +2,35 @@
 /* ---------------------------------------------------------------------------
    Divulgación progresiva · «Leer más»
 
-   Es un <button>, no un enlace: no navega, muestra contenido que ya está en la
-   página. El panel se oculta con el atributo `hidden`, no con visibility ni
-   height:0; si sigue en el árbol de accesibilidad, el lector anuncia contenido
-   que el usuario cree cerrado.
+   QUÉ CAMBIÓ EL 30/11/2026 (Johnny, a partir de lo que le dijeron personas
+   ciegas: tanto «Leer más» frena la lectura y molesta). El «Leer más» es un
+   gesto VISUAL: sirve para que la página no se vea cargada. A quien escucha
+   la página no le ahorra nada; le obliga a parar, buscar el botón, pulsarlo
+   y volver. Así que ahora:
 
-   Los tres botones de la Home dicen lo mismo, así que cada uno necesita
-   contexto en su nombre accesible (2.4.4). De ahí `contexto`.
+   · El texto ampliado está SIEMPRE en el árbol de accesibilidad. Cerrado, se
+     recorta a la vista con la técnica de `.sr-only` (no con `hidden`, que lo
+     quitaría también del lector). El lector lo lee seguido, como un párrafo
+     más, sin botón por medio.
+   · El botón «Leer más» es solo para la vista y el puntero: `aria-hidden`
+     porque repite lo que el lector ya tiene, y `tabindex="-1"` para que no
+     haya un control enfocable escondido al lector (eso lo prohíbe ARIA y axe
+     lo marca como grave: aria-hidden-focus). Sin `aria-expanded` ni
+     `aria-controls`: nadie que use tecnología de apoyo los va a oír.
+   · El teclado no pierde nada: el panel cerrado es la parada de tabulación
+     que antes era el botón. Al recibir el foco se despliega a la vista y
+     enseña su anillo de foco; si dentro hay enlaces, el siguiente Tab llega
+     a ellos ya visibles (2.4.7). Una vez abierto deja de ser parada: el texto
+     abierto no es un control.
+
+   Lo que se asume: una persona con baja visión que usa lector y mira la
+   pantalla oye un texto que todavía no ve. Se prefirió eso a seguir frenando
+   la lectura de todas las personas ciegas. Si sale en las pruebas con
+   personas usuarias, se revisa.
+
+   Los tres botones de la Home dicen lo mismo; como ya no los oye nadie, no
+   necesitan el «sobre…» de contexto (2.4.4 se cumplía con él). `contexto` se
+   mantiene en la interfaz por compatibilidad y para el `title` del panel.
    --------------------------------------------------------------------------- */
 import { t } from '../i18n/ui';
 import type { Lang } from '../i18n/config';
@@ -19,30 +41,32 @@ const ui = t(lang);
 ---
 
 <div class="disclosure" data-disclosure>
+  {/* Solo para la vista y el puntero (ver arriba): aria-hidden + tabindex -1,
+      justificados. El teclado entra por el panel. */}
   <button
     type="button"
     class="disclosure__boton"
-    aria-expanded="false"
-    aria-controls={id}
+    tabindex="-1"
+    aria-hidden="true"
+    data-estado="cerrado"
     data-disclosure-trigger
     data-label-abierto={ui.readMore}
     data-label-cerrado={ui.readLess}
   >
     <span data-disclosure-label>{ui.readMore}</span>
-    <span class="sr-only">{ui.sobre}{contexto}</span>
     {/* Un + que gira 45° y se vuelve ×. Es el signo de «desplegar», distinto
         de las flechas de los enlaces: así se distinguen a simple vista los
         tres gestos de la web —desplegar (+), ir a otra página (→) y salir
-        (↗)—. Decorativo: el estado lo dicen `aria-expanded` y la palabra,
-        que cambia a «Leer menos». */}
-    <svg class="disclosure__signo" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="12" height="12">
+        (↗)—. */}
+    <svg class="disclosure__signo" focusable="false" viewBox="0 0 12 12" width="12" height="12">
       <path d="M6 0v12M0 6h12" fill="none" stroke="currentColor" stroke-width="1.5" />
     </svg>
   </button>
 
-  {/* `data-mov-propio`: el panel trae su versión reducida (un fundido) y la
+  {/* `data-plegado`: recortado a la vista, presente para el lector.
+      `data-mov-propio`: el panel trae su versión reducida (un fundido) y la
       regla global de base.css no debe dejarla en 0,01 ms. */}
-  <div id={id} hidden data-disclosure-panel data-mov-propio class="disclosure__panel">
+  <div id={id} data-plegado data-disclosure-panel data-mov-propio class="disclosure__panel">
     <slot />
   </div>
 </div>
@@ -51,8 +75,10 @@ const ui = t(lang);
   /* Sin JavaScript el panel se queda visible y el botón no se pinta: un botón
      muerto en pantalla es peor que no tener botón (AGENTS.md §5). */
   html:not(.js) .disclosure__boton { display: none; }
-  html:not(.js) .disclosure__panel,
-  html:not(.js) .disclosure__panel[hidden] { display: block; }
+
+  /* Ancestro posicionado: el panel plegado es absoluto y sin esto se
+     colocaría respecto a la página (AGENTS.md §2.8b). */
+  .disclosure { position: relative; }
 
   .disclosure__boton {
     background: none;
@@ -77,26 +103,43 @@ const ui = t(lang);
   /* Abierto, el + gira 45° y es una ×. Al pasar por encima el signo crece un
      poco y NO gira: un giro pasa por los 45° a mitad de camino y enseña una ×
      («cerrar») cuando todavía está cerrado. */
-  .disclosure__boton:is(:hover, :focus-visible) .disclosure__signo { transform: scale(1.2); }
-  .disclosure__boton[aria-expanded='true'] .disclosure__signo { transform: rotate(45deg); }
-  .disclosure__boton[aria-expanded='true']:is(:hover, :focus-visible) .disclosure__signo { transform: rotate(45deg) scale(1.2); }
+  .disclosure__boton:hover .disclosure__signo { transform: scale(1.2); }
+  .disclosure__boton[data-estado='abierto'] .disclosure__signo { transform: rotate(45deg); }
+  .disclosure__boton[data-estado='abierto']:hover .disclosure__signo { transform: rotate(45deg) scale(1.2); }
 
   .disclosure__panel { padding-block-start: var(--space-16); }
+  /* Plegado: la técnica de .sr-only. Fuera de la vista, dentro del árbol de
+     accesibilidad. Solo con JS: sin JS el panel está abierto. */
+  :global(html.js) .disclosure__panel[data-plegado] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* El anillo de foco del panel cuando llega el teclado (regla 01). */
+  .disclosure__panel:focus-visible {
+    outline: var(--focus-width) solid var(--focus-ring);
+    outline-offset: 4px;
+  }
 
   /* Al abrir, el texto se posa: 8 px y fundido en 600 ms, con la misma curva
      que la aparición al hacer scroll. Al cerrar desaparece al momento: animar
-     el cierre solo retrasa lo que se ha pedido.
-     Solo con `.js`: sin JS el panel ya está abierto y no hay nada que animar.
-     La animación arranca sola al quitar `hidden`, sin una línea de script. */
+     el cierre solo retrasa lo que se ha pedido. `data-entrando` lo pone el
+     script al abrir; sin JS el panel ya está abierto y no hay nada que animar. */
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) .disclosure__panel:not([hidden]) {
+    .disclosure__panel[data-entrando] {
       animation: despliega var(--dur-despliegue) var(--ease-asentar);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    :global(html.js) .disclosure__panel:not([hidden]) {
+    .disclosure__panel[data-entrando] {
       animation: funde var(--dur-fundido-reducido) linear;
     }
+    .disclosure__signo { transition: none; }
   }
   @keyframes despliega {
     from { opacity: 0; transform: translateY(var(--recorrido-despliegue)); }
@@ -107,22 +150,14 @@ const ui = t(lang);
 </style>
 
 <script>
+  import { prepararPlegable } from '../scripts/leer-mas';
   document.documentElement.classList.add('js');
 
   document.querySelectorAll<HTMLElement>('[data-disclosure]').forEach((root) => {
     const boton = root.querySelector<HTMLButtonElement>('[data-disclosure-trigger]');
     const panel = root.querySelector<HTMLElement>('[data-disclosure-panel]');
     const label = root.querySelector<HTMLElement>('[data-disclosure-label]');
-    if (!boton || !panel || !label) return;
-
-    boton.addEventListener('click', () => {
-      const abierto = boton.getAttribute('aria-expanded') === 'true';
-      boton.setAttribute('aria-expanded', String(!abierto));
-      panel.hidden = abierto;
-      label.textContent = abierto
-        ? (boton.dataset.labelAbierto ?? 'Leer más')
-        : (boton.dataset.labelCerrado ?? 'Leer menos');
-      // El foco se queda en el botón. Moverlo solo se justifica en diálogos.
-    });
+    if (!boton || !panel) return;
+    prepararPlegable(boton, panel, label);
   });
 </script>

@@ -44,21 +44,23 @@ const ui = t(idiomaDe(Astro.url));
   /* Desde el 05/11/2026 (Johnny: «me gustaba más cómo estaba diseñado
      antes»): el bloque de siempre, con el título en su columna y su ritmo de
      128, el párrafo descriptivo a la vista y, al final del texto, un + que
-     despliega el resto. El + es el botón del patrón de la WAI, con
-     `aria-expanded` y `aria-controls`. */
+     despliega el resto. */
   <section class:list={['bloque', 'bloque--masinfo', fondo && `bloque--${fondo}`]} aria-labelledby={id}>
     <h2 id={id} class="bloque__titulo">{titulo}</h2>
     <div class="bloque__contenido">
       <p class="bloque__resumen">{resumen}</p>
       {/* «Leer más +», el mismo gesto que en la Home (Disclosure.astro; Johnny,
-          05/11/2026): la palabra cambia a «Leer menos» y el + gira a ×. */}
-      <button type="button" class="bloque__mas" aria-expanded={abierto ? 'true' : 'false'} aria-controls={`${id}-panel`} data-plegable-boton data-ancla={id} data-label-abierto={ui.readMore} data-label-cerrado={ui.readLess}>
-        <span data-plegable-label>{abierto ? ui.readLess : ui.readMore}</span><span class="sr-only">{ui.sobre}{titulo.charAt(0).toLowerCase() + titulo.slice(1)}</span>
-        <svg class="bloque__signo" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="12" height="12">
+          05/11/2026): la palabra cambia a «Leer menos» y el + gira a ×.
+          Desde el 30/11/2026, solo para la vista y el puntero: el lector lee
+          el texto seguido y el teclado entra por el panel. Por qué, en la
+          cabecera de Disclosure.astro; cómo, en src/scripts/leer-mas.ts. */}
+      <button type="button" class="bloque__mas" tabindex="-1" aria-hidden="true" data-leer-mas data-estado={abierto ? 'abierto' : 'cerrado'} data-ancla={id} data-label-abierto={ui.readMore} data-label-cerrado={ui.readLess}>
+        <span data-plegable-label>{abierto ? ui.readLess : ui.readMore}</span>
+        <svg class="bloque__signo" focusable="false" viewBox="0 0 12 12" width="12" height="12">
           <path d="M6 0v12M0 6h12" fill="none" stroke="currentColor" stroke-width="1.5" />
         </svg>
       </button>
-      <div id={`${id}-panel`} class="bloque__panel" hidden={!abierto} data-mov-propio><slot /></div>
+      <div id={`${id}-panel`} class="bloque__panel" data-plegado={abierto ? undefined : ''} data-leer-mas-panel data-mov-propio><slot /></div>
     </div>
   </section>
 ) : (
@@ -70,6 +72,36 @@ const ui = t(idiomaDe(Astro.url));
 
 <script>
   import '../scripts/plegable';
+  import { prepararPlegable } from '../scripts/leer-mas';
+
+  /* Los «Leer más» de los bloques (30/11/2026). */
+  const bloques = new Map<string, { abrir: () => void; panel: HTMLElement }>();
+  document.querySelectorAll<HTMLElement>('[data-leer-mas]').forEach((boton) => {
+    const panel = boton.parentElement?.querySelector<HTMLElement>('[data-leer-mas-panel]');
+    if (!panel) return;
+    const { abrir } = prepararPlegable(boton, panel, boton.querySelector('[data-plegable-label]'));
+    bloques.set(boton.dataset.ancla ?? '', { abrir, panel });
+  });
+
+  /* Llegar con un ancla (el submenú de Servicios): /servicios/#auditoria
+     abre ese bloque y deja el foco al principio de su texto, para que quien
+     va con teclado o lector siga desde ahí y no desde el menú. Antes el foco
+     iba al botón; ahora el botón no existe para el lector. */
+  function abrirDesdeAncla() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const b = bloques.get(id);
+    if (!id || !b) return;
+    b.abrir();
+    b.panel.tabIndex = -1;
+    b.panel.focus({ preventScroll: true });
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
+  }
+  abrirDesdeAncla();
+  window.addEventListener('hashchange', abrirDesdeAncla);
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
+    if (a && a.pathname === location.pathname && a.hash && a.hash === location.hash) setTimeout(abrirDesdeAncla);
+  });
 </script>
 
 <style>
@@ -106,18 +138,26 @@ const ui = t(idiomaDe(Astro.url));
   }
   .bloque__mas .bloque__signo { display: inline-block; margin-inline-start: var(--space-8); vertical-align: 0.05em; }
   .bloque__signo { flex: none; transition: transform var(--dur-base) var(--ease-out); }
-  .bloque__mas:hover .bloque__signo, .bloque__mas:focus-visible .bloque__signo { transform: scale(1.2); }
-  .bloque__mas[aria-expanded='true'] .bloque__signo { transform: rotate(45deg); }
-  .bloque__mas[aria-expanded='true']:is(:hover, :focus-visible) .bloque__signo { transform: rotate(45deg) scale(1.2); }
+  .bloque__mas:hover .bloque__signo { transform: scale(1.2); }
+  .bloque__mas[data-estado='abierto'] .bloque__signo { transform: rotate(45deg); }
+  .bloque__mas[data-estado='abierto']:hover .bloque__signo { transform: rotate(45deg) scale(1.2); }
   .bloque__panel { padding-block-start: var(--space-16); }
-  :global(html:not(.js)) .bloque__panel[hidden] { display: block; }
+  /* Plegado: fuera de la vista, dentro del árbol de accesibilidad (la
+     técnica de .sr-only). Solo con JS. El contenido es el ancestro
+     posicionado (AGENTS.md §2.8b). */
+  .bloque--masinfo .bloque__contenido { position: relative; }
+  :global(html.js) .bloque__panel[data-plegado] {
+    position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .bloque__panel:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: 4px; }
   :global(html:not(.js)) .bloque__mas { display: none; }
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) .bloque__panel:not([hidden]) { animation: bloque-despliega var(--dur-despliegue) var(--ease-asentar); }
+    .bloque__panel[data-entrando] { animation: bloque-despliega var(--dur-despliegue) var(--ease-asentar); }
   }
   /* Reducir no es eliminar (AGENTS.md §2.3): sin desplazamiento, el fundido. */
   @media (prefers-reduced-motion: reduce) {
-    :global(html.js) .bloque__panel:not([hidden]) { animation: bloque-funde var(--dur-fundido-reducido) linear; }
+    .bloque__panel[data-entrando] { animation: bloque-funde var(--dur-fundido-reducido) linear; }
   }
   @keyframes bloque-despliega { from { opacity: 0; transform: translateY(var(--recorrido-despliegue)); } }
   @keyframes bloque-funde { from { opacity: 0; } }

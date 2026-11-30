@@ -244,11 +244,12 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         },
         {
           titulo: 'Con quién trabajamos',
-          frases: ['Trabajamos con organizaciones sociales, artistas, arquitectos y congresos.'],
+          frases: ['Trabajamos con organizaciones sociales, artistas, arquitectas y arquitectos y congresos.'],
           lista: [
             'Cesal es una organización social.',
             'Cesal tiene el restaurante escuela Foc i Cor en Catarroja.',
-            'AEIPI y Eurlyaid organizan el congreso ECI Conference Madrid 2027.',
+            'AEIPI y Eurlyaid son 2 asociaciones.',
+            'Estas 2 asociaciones organizan el congreso ECI Conference Madrid 2027.',
             'Izaskun Etxebarria es una artista.',
             'Pau Jordà es un arquitecto.',
           ],
@@ -319,6 +320,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
             'Hay clases para cada trabajo: diseño, programación y textos.',
             'También hay clases cortas sobre un solo tema.',
             'Por ejemplo, una clase explica cómo hacer un documento PDF accesible.',
+            'Un documento PDF es un documento para descargar y leer en el ordenador o en el móvil.',
           ],
         },
         {
@@ -352,17 +354,19 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
           titulo: 'Siempre te respondemos',
           frases: [
             'Respondemos a todos los correos electrónicos.',
-            'A veces no somos el estudio adecuado para tu proyecto.',
+            'A veces tu proyecto necesita otro estudio.',
             'Entonces también te respondemos y te lo explicamos.',
           ],
         },
         {
           titulo: 'Otras formas de escribirnos',
           frases: [
-            'En la web completa hay un formulario.',
-            'Un formulario es una página con espacios para escribir tu nombre y tu mensaje.',
+            'También puedes escribirnos en la web completa.',
+            'Allí te ayuda Itza.',
+            'Itza te hace unas preguntas sobre tu proyecto.',
+            'Después, Itza nos manda tu mensaje.',
           ],
-          enlaces: [{ texto: 'Ir al formulario', ruta: 'contacto' }],
+          enlaces: [{ texto: 'Ir a la página de contacto', ruta: 'contacto' }],
         },
         {
           titulo: 'Nuestras redes sociales',
@@ -376,7 +380,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
       titulo: 'La accesibilidad de esta web',
       entrada: [
         'Queremos una web para todas las personas.',
-        'La última revisión de esta web es del 5 de noviembre de 2026.',
+        'Revisamos esta web por última vez el 5 de noviembre de 2026.',
         'La web cumple casi todas las pautas WCAG.',
         'Las pautas WCAG son unas normas para hacer webs accesibles.',
       ],
@@ -561,7 +565,8 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
           lista: [
             'Cesal és una organització social.',
             'Cesal té el restaurant escola Foc i Cor a Catarroja.',
-            'AEIPI i Eurlyaid organitzen el congrés ECI Conference Madrid 2027.',
+            'AEIPI i Eurlyaid són 2 associacions.',
+            'Aquestes 2 associacions organitzen el congrés ECI Conference Madrid 2027.',
             'Izaskun Etxebarria és una artista.',
             'Pau Jordà és un arquitecte.',
           ],
@@ -632,6 +637,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
             'Hi ha classes per a cada feina: disseny, programació i textos.',
             'També hi ha classes curtes sobre un sol tema.',
             'Per exemple, una classe explica com fer un document PDF accessible.',
+            'Un document PDF és un document per descarregar i llegir a l’ordinador o al mòbil.',
           ],
         },
         {
@@ -665,17 +671,19 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
           titulo: 'Sempre et responem',
           frases: [
             'Responem tots els correus electrònics.',
-            'A vegades no som l’estudi adequat per al teu projecte.',
+            'A vegades el teu projecte necessita un altre estudi.',
             'Llavors també et responem i t’ho expliquem.',
           ],
         },
         {
           titulo: 'Altres maneres d’escriure’ns',
           frases: [
-            'A la web completa hi ha un formulari.',
-            'Un formulari és una pàgina amb espais per escriure el teu nom i el teu missatge.',
+            'També ens pots escriure a la web completa.',
+            'Allà t’ajuda Itza.',
+            'Itza et fa unes preguntes sobre el teu projecte.',
+            'Després, Itza ens envia el teu missatge.',
           ],
-          enlaces: [{ texto: 'Anar al formulari', ruta: 'contacto' }],
+          enlaces: [{ texto: 'Anar a la pàgina de contacte', ruta: 'contacto' }],
         },
         {
           titulo: 'Les nostres xarxes socials',
@@ -689,7 +697,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
       titulo: 'L’accessibilitat d’aquesta web',
       entrada: [
         'Volem una web per a totes les persones.',
-        'L’última revisió d’aquesta web és del 5 de novembre de 2026.',
+        'Vam revisar aquesta web per última vegada el 5 de novembre de 2026.',
         'La web compleix gairebé totes les pautes WCAG.',
         'Les pautes WCAG són unes normes per fer webs accessibles.',
       ],
@@ -872,7 +880,8 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
           lista: [
             'Cesal is a charity.',
             'Cesal runs the Foc i Cor training restaurant in Catarroja.',
-            'AEIPI and Eurlyaid organise the ECI Conference Madrid 2027.',
+            'AEIPI and Eurlyaid are 2 associations.',
+            'These 2 associations organise the ECI Conference Madrid 2027.',
             'Izaskun Etxebarria is an artist.',
             'Pau Jordà is an architect.',
           ],
@@ -943,6 +952,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
             'There is training for each job: design, code and writing.',
             'There are also short sessions about one subject.',
             'For example, one session shows how to make an accessible PDF document.',
+            'A PDF document is a document you download and read on your computer or phone.',
           ],
         },
         {
@@ -976,17 +986,19 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
           titulo: 'We always answer',
           frases: [
             'We answer every email.',
-            'Sometimes we are not the right studio for your project.',
+            'Sometimes your project needs a different studio.',
             'Then we also answer and explain why.',
           ],
         },
         {
           titulo: 'Other ways to write to us',
           frases: [
-            'There is a form on the full website.',
-            'A form is a page with spaces to write your name and your message.',
+            'You can also write to us on the full website.',
+            'Itza helps you there.',
+            'Itza asks you some questions about your project.',
+            'Then Itza sends us your message.',
           ],
-          enlaces: [{ texto: 'Go to the form', ruta: 'contacto' }],
+          enlaces: [{ texto: 'Go to the contact page', ruta: 'contacto' }],
         },
         {
           titulo: 'Our social media',

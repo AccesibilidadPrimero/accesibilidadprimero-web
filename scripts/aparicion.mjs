@@ -107,7 +107,7 @@ for (const reducido of [false, true]) {
   const a = await p.evaluate(() => {
     const panel = document.querySelector('[data-disclosure-panel]');
     const cs = getComputedStyle(panel);
-    return { nombre: cs.animationName, duracion: cs.animationDuration, oculto: panel.hidden };
+    return { nombre: cs.animationName, duracion: cs.animationDuration, oculto: panel.hasAttribute('data-plegado') };
   });
   const esperado = reducido ? ['funde', '0.3s'] : ['despliega', '0.6s'];
   anota(!a.oculto && a.nombre.includes(esperado[0]) && a.duracion === esperado[1],

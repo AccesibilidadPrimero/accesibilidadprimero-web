@@ -125,6 +125,12 @@ for (const ruta of tresIdiomas(RUTAS)) {
              a los 44: solo dentro de `.prosa` y solo si el enlace es en línea
              y está dentro de un párrafo, una lista, una cita o una tabla
              (AGENTS.md §4, 11/10/2026). */
+          /* El texto plegado de un «Leer más» (30/11/2026) es parada de
+             TECLADO, no objetivo táctil: con el dedo se abre con el botón de
+             44, y al recibir el foco se despliega. Plegado mide 1 × 1 a
+             propósito (la técnica de .sr-only). Lo mismo lo que hay DENTRO:
+             al llegarle el foco, el panel se despliega y mide lo que se ve. */
+          if (el.closest('[data-plegado]')) return false;
           if (el.closest('.prosa') && getComputedStyle(el).display === 'inline'
               && el.parentElement?.closest('p, li, blockquote, td, th')) return false;
           const visible = r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
