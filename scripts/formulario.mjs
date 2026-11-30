@@ -359,6 +359,9 @@ async function conItza(respuestas, ancho = 390) {
   ok(!(await p.isVisible('#itza-panel')), 'Itza: sin pregunta, no hay conversación');
   const conVoz = await p.evaluate(() => 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window);
   ok((await p.isVisible('[data-itza-barra] [data-itza-voz]')) === conVoz, 'Itza: el micrófono sale solo si el navegador reconoce la voz', String(conVoz));
+  /* Al cargar, el foco empieza en la primera opción (Johnny, 30/11/2026). */
+  await p.waitForFunction(() => document.activeElement?.classList.contains('itza-opcion'), null, { timeout: 5000 }).catch(() => {});
+  ok(await p.evaluate(() => document.activeElement === document.querySelector('[data-itza-opciones] .itza-opcion')), 'Itza: al cargar, el foco está en la primera opción');
   await p.focus('#itza-pregunta');
   await p.keyboard.press('Enter');
   ok(!(await p.isVisible('#itza-panel')), 'Itza: con la barra vacía, nada');
@@ -369,7 +372,16 @@ async function conItza(respuestas, ancho = 390) {
      que se vayan, no solo a contar burbujas. */
   await p.waitForFunction(() => document.querySelectorAll('[data-itza-log] p:not(.escribiendo)').length === 2 && !document.querySelector('[data-itza-log] .escribiendo'));
   ok((await p.locator('[data-itza-log] p.tu').first().textContent()).includes('Somos una fundación cultural.'), 'Itza: la conversación empieza con la pregunta');
-  ok(await p.evaluate(() => document.activeElement.id) === 'itza-mensaje', 'Itza: tras responder, el foco sigue en el campo');
+  /* Desde el 30/11/2026 (Johnny): con respuestas rápidas, el foco va a la
+     primera, como en un desplegable, y el grupo se llama como la pregunta
+     de Itza para que el lector diga a qué se responde. Sin respuestas
+     rápidas sigue yendo al campo. */
+  const turno = await p.evaluate(() => {
+    const g = document.querySelector('[data-itza-rapidas]');
+    const id = g?.getAttribute('aria-labelledby');
+    return { primera: document.activeElement === g?.querySelector('button'), nombre: id ? document.getElementById(id)?.textContent ?? '' : '' };
+  });
+  ok(turno.primera && turno.nombre.includes('¿Quieres añadir algo más?'), 'Itza: tras responder con opciones, el foco va a la primera y el grupo lleva la pregunta', turno.nombre);
   ok(await p.locator('[data-itza-rapidas] button').allTextContents().then((t) => t.join('|')) === 'Sí|No', 'Itza: a una pregunta de sí o no, los botones «Sí» y «No»');
   const altoRapida = await p.locator('[data-itza-rapidas] button').first().evaluate((b) => b.getBoundingClientRect().height);
   ok(altoRapida >= 44, 'Itza: los botones de respuesta rápida, con su estilo y 44 de alto', String(altoRapida));
