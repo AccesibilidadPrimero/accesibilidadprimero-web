@@ -121,9 +121,18 @@ const ui = t(lang);
     white-space: nowrap;
   }
   /* El anillo de foco del panel cuando llega el teclado (regla 01). */
-  .disclosure__panel:focus-visible {
-    outline: var(--focus-width) solid var(--focus-ring);
-    outline-offset: 4px;
+  .disclosure__panel:focus-visible { outline: var(--focus-width) solid transparent; position: relative; }
+  /* El foco del texto desplegado: una barra de 4 px a la izquierda, como
+     una cita, en vez de una caja alrededor de todo el bloque (Johnny,
+     30/11/2026). En Ink: 17,9:1 sobre el papel. El contorno transparente es
+     para el modo de alto contraste, donde la barra (un fondo) desaparece. */
+  .disclosure__panel:focus-visible::before {
+    content: '';
+    position: absolute;
+    inset-block: var(--space-16) 0;
+    inset-inline-start: calc(var(--space-16) * -1);
+    inline-size: 4px;
+    background: var(--text);
   }
 
   /* Al abrir, el texto se posa: 8 px y fundido en 600 ms, con la misma curva

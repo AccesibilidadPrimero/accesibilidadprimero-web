@@ -331,6 +331,8 @@ import { idiomaDe } from '../i18n/idioma';
     --text: var(--silk);
     --link: var(--silk);
     --focus-ring: var(--silk);
+    /* Foco invertido sobre la foto: fondo Silk (--text) y texto Ink. */
+    --foco-texto: var(--ink);
   }
   .apertura--foto .apertura__titulo { color: inherit; }
   .apertura :global(.apertura__foto) {
@@ -363,6 +365,7 @@ import { idiomaDe } from '../i18n/idioma';
     --link: var(--silk);
     --text: var(--silk);
     --focus-ring: var(--silk);
+    --foco-texto: var(--ink);
   }
 
   .apertura__texto-grupo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-32); }

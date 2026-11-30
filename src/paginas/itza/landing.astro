@@ -118,7 +118,7 @@ const chat = JSON.stringify({ ...T.chat, lang, voz: lang === 'es' });
       </div>
     </header>
 
-    <main id="contenido" tabindex="-1">
+    <main id="contenido" tabindex="-1" data-foco-contorno>
       <section class="hero" aria-labelledby="hero-titulo">
         <div class="hero__texto">
           <h1 id="hero-titulo" class="t-hero"><span set:html={marca(T.heroL1)} /> <span class="menta" set:html={marca(T.heroL2)} /></h1>

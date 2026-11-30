@@ -271,7 +271,7 @@ const CAMPOS = [
       (GET /api/itza-contacto) o la API falla, src/scripts/itza-contacto.ts
       pone html.sin-itza y vuelve la página de siempre, con su formulario:
       es el respaldo. Sin JS, también la de siempre. */}
-  <section class="itza" data-itza-contacto={JSON.stringify({ ...T.itza, lang })} data-sitekey={TURNSTILE_SITEKEY} data-accion={TURNSTILE_ACCION}>
+  <section class="itza" data-foco-contorno data-itza-contacto={JSON.stringify({ ...T.itza, lang })} data-sitekey={TURNSTILE_SITEKEY} data-accion={TURNSTILE_ACCION}>
     {/* Itza con SU interfaz, no la de AP (Johnny, 08/11/2026: «Itza tiene su
         propia interfaz y estilos, hay que mantener su singularidad
         visual»): la barra oscura, la ventana con cabecera, «En línea», las
