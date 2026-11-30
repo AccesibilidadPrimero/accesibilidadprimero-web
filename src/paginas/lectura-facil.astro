@@ -139,10 +139,22 @@ const ANCHOS = [320, 480, 640, 800];
     --lf-img: 280px;
   }
   .lf p, .lf li { margin: 0; max-inline-size: var(--measure); line-height: var(--lf-leading); }
+  /* La fila imagen | texto es un <li>, pero no es texto: sin esto la medida
+     de los párrafos (52 caracteres) se aplicaba a la fila ENTERA, el texto
+     se quedaba en una columna de 346 px junto a la imagen y frases cortas
+     se partían en dos o tres renglones («restaurante / escuela»). La norma
+     pide una frase por línea y no partir grupos de palabras (30/11/2026). */
+  .lf .lf__tarjetas > li { max-inline-size: none; }
   /* Los títulos, en el tamaño grande: la norma pide distinguirlos del texto
      por el tamaño. */
   .lf__titulo, .lf__h2 { margin: 0; font-size: var(--display-size); line-height: var(--display-leading); font-weight: 400; max-inline-size: var(--measure); }
-  .lf__h3 { margin: 0; font-size: var(--texto-size); line-height: var(--lf-leading); font-weight: 400; }
+  /* El nombre de cada proyecto, herramienta o persona. EXCEPCIÓN DECLARADA
+     al sistema de dos tallas (30/11/2026): la norma de lectura fácil pide
+     títulos claramente distintos del texto, y con un solo peso (400) la
+     única forma es el tamaño. A la talla del texto, «Foc i Cor» se leía
+     como una frase más. Va a medio camino entre el texto y el titular, y
+     solo en estas páginas. */
+  .lf__h3 { margin: 0; font-size: calc((var(--texto-size) + var(--display-size)) / 2); line-height: 1.25; font-weight: 400; }
 
   .lf__cabeza, .lf__bloque, .lf__pie { display: flex; flex-direction: column; gap: var(--space-32); }
   .lf__texto { display: flex; flex-direction: column; gap: var(--space-12); min-width: 0; }
