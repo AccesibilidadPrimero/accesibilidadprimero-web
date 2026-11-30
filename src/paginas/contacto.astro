@@ -25,7 +25,7 @@ import Bloque from '../components/Bloque.astro';
 import Redes from '../components/Redes.astro';
 import { path } from '../i18n/config';
 import { idiomaDe } from '../i18n/idioma';
-import { TURNSTILE_SITEKEY, TURNSTILE_ACCION, CORREO_ESTUDIO } from '../data/contacto';
+import { TURNSTILE_SITEKEY, TURNSTILE_ACCION, CORREO_ESTUDIO, AGENDA } from '../data/contacto';
 import logoItza from '../assets/productos/itza-logo.png';
 import iconoAP from '../assets/estudio/icono.svg';
 
@@ -34,7 +34,7 @@ const CORREO = CORREO_ESTUDIO;
 /* La agenda de citas de Google Calendar, «Hablemos de tu proyecto»
    (Johnny, 18/11/2026). Se abre en la misma pestaña: al principio aún no hay
    conversación que perder. Los datos de la reserva los pide Google, no Itza. */
-const AGENDA = 'https://calendar.app.google/dQSj4D7tNMUHkrLn7';
+/* La agenda vive en src/data/contacto.ts: la usa también la lectura fácil. */
 
 /* Los textos de la página en los tres idiomas (05/11/2026). Los mensajes
    de error no están en el Figma: los pide 3.3.1 y 3.3.3. Van en el mismo

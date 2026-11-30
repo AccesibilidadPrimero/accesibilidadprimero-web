@@ -380,7 +380,7 @@ disciplina personal a las once de la noche.
   `src/data/lectura-facil.ts` con la norma UNE 153101 (las reglas, en su
   cabecera); plantilla en `src/paginas/lectura-facil.astro`. Excepciones
   declaradas, porque las pide la norma: sin hero a pantalla entera,
-  interlineado 1,5, una frase por párrafo y títulos en el tamaño grande.
+  interlineado 1,5, una frase por párrafo, títulos en el tamaño grande y, desde el 30/11/2026, el nombre de cada tarjeta (h3) a medio camino entre el texto y el titular: con un solo peso, la única forma de que la norma lo vea como título.
   Acceso: «Lectura fácil» junto a los idiomas (cabecera desde 1160, menú por
   debajo de 1024), en los tres idiomas («Easy read» en inglés). En el pie
   solo entre 1024 y 1159, donde no cabe en la cabecera (Johnny, 07/11/2026:

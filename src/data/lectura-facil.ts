@@ -26,6 +26,8 @@
    · Números en cifras y fechas completas. Listas para más de 3 elementos.
    --------------------------------------------------------------------------- */
 import type { RouteKey } from '../i18n/config';
+/* Para pedir una llamada: la misma agenda que Contacto. */
+import { AGENDA } from './contacto';
 
 export type LangLF = 'es' | 'ca' | 'en';
 export const IDIOMAS_LF: LangLF[] = ['es', 'ca', 'en'];
@@ -121,7 +123,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'Somos Accesibilidad Primero.',
         'Somos un estudio de diseño en Valencia.',
         'Diseñamos webs para organizaciones y proyectos que ayudan a las personas.',
-        'Todas las personas pueden usar nuestras webs.',
+        'Pensamos nuestras webs para todas las personas.',
         'Por ejemplo, una persona ciega o una persona que no puede usar el ratón.',
       ],
       descripcion: 'Accesibilidad Primero en lectura fácil: hacemos webs para todas las personas.',
@@ -174,7 +176,8 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
               titulo: 'A11y Primero',
               frases: [
                 'A11y Primero encuentra las barreras de una web.',
-                'Una barrera es un problema que impide usar la web a una persona.',
+                'Una barrera es un problema.',
+                'Si una web tiene una barrera, una persona no puede usarla.',
               ],
             },
             {
@@ -213,7 +216,8 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
             'Pensamos en la accesibilidad antes de diseñar una web.',
             'Accesibilidad quiere decir que todas las personas pueden usar una web.',
             'Así ninguna persona encuentra barreras en la web.',
-            'Una barrera es un problema que impide usar la web a una persona.',
+            'Una barrera es un problema.',
+            'Si una web tiene una barrera, una persona no puede usarla.',
             'Por ejemplo, una letra muy pequeña es una barrera para una persona que ve poco.',
           ],
         },
@@ -369,6 +373,14 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
           enlaces: [{ texto: 'Ir a la página de contacto', ruta: 'contacto' }],
         },
         {
+          titulo: 'Hablar con nosotros',
+          frases: [
+            'También puedes hablar con Johnny.',
+            'Elige un día y una hora para una llamada.',
+          ],
+          enlaces: [{ texto: 'Pedir una llamada', url: AGENDA }],
+        },
+        {
           titulo: 'Nuestras redes sociales',
           enlaces: REDES,
         },
@@ -438,7 +450,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'Som Accesibilidad Primero.',
         'Som un estudi de disseny a València.',
         'Dissenyem webs per a organitzacions i projectes que ajuden les persones.',
-        'Totes les persones poden utilitzar les nostres webs.',
+        'Pensem les nostres webs per a totes les persones.',
         'Per exemple, una persona cega o una persona que no pot utilitzar el ratolí.',
       ],
       descripcion: 'Accesibilidad Primero en lectura fàcil: fem webs per a totes les persones.',
@@ -491,7 +503,8 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
               titulo: 'A11y Primero',
               frases: [
                 'A11y Primero troba les barreres d’una web.',
-                'Una barrera és un problema que impedeix utilitzar la web a una persona.',
+                'Una barrera és un problema.',
+                'Si una web té una barrera, una persona no la pot utilitzar.',
               ],
             },
             {
@@ -530,7 +543,8 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
             'Pensem en l’accessibilitat abans de dissenyar una web.',
             'Accessibilitat vol dir que totes les persones poden utilitzar una web.',
             'Així cap persona troba barreres a la web.',
-            'Una barrera és un problema que impedeix utilitzar la web a una persona.',
+            'Una barrera és un problema.',
+            'Si una web té una barrera, una persona no la pot utilitzar.',
             'Per exemple, una lletra molt petita és una barrera per a una persona que hi veu poc.',
           ],
         },
@@ -686,6 +700,14 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
           enlaces: [{ texto: 'Anar a la pàgina de contacte', ruta: 'contacto' }],
         },
         {
+          titulo: 'Parlar amb nosaltres',
+          frases: [
+            'També pots parlar amb Johnny.',
+            'Tria un dia i una hora per a una trucada.',
+          ],
+          enlaces: [{ texto: 'Demanar una trucada', url: AGENDA }],
+        },
+        {
           titulo: 'Les nostres xarxes socials',
           enlaces: REDES,
         },
@@ -754,7 +776,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'We are Accesibilidad Primero.',
         'We are a design studio in Valencia, in Spain.',
         'We design websites for organisations and projects that help people.',
-        'Everyone can use our websites.',
+        'We design our websites for everyone.',
         'For example, a blind person or a person who cannot use a mouse.',
       ],
       descripcion: 'Accesibilidad Primero in easy read: we make websites for everyone.',
@@ -807,7 +829,8 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
               titulo: 'A11y Primero',
               frases: [
                 'A11y Primero finds the barriers on a website.',
-                'A barrier is a problem that stops a person using the website.',
+                'A barrier is a problem.',
+                'If a website has a barrier, a person cannot use it.',
               ],
             },
             {
@@ -845,7 +868,8 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
             'We think about accessibility before we design a website.',
             'Accessibility means that everyone can use a website.',
             'This way, no person finds barriers on the website.',
-            'A barrier is a problem that stops a person using the website.',
+            'A barrier is a problem.',
+            'If a website has a barrier, a person cannot use it.',
             'For example, very small letters are a barrier for a person who cannot see well.',
           ],
         },
@@ -999,6 +1023,14 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
             'Then Itza sends us your message.',
           ],
           enlaces: [{ texto: 'Go to the contact page', ruta: 'contacto' }],
+        },
+        {
+          titulo: 'Talk to us',
+          frases: [
+            'You can also talk to Johnny.',
+            'Choose a day and a time for a call.',
+          ],
+          enlaces: [{ texto: 'Book a call', url: AGENDA }],
         },
         {
           titulo: 'Our social media',

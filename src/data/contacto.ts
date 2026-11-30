@@ -16,3 +16,6 @@ export const TURNSTILE_SITEKEY = '0x4AAAAAAFTRWahLJ0EjMF76';
 export const TURNSTILE_SITEKEY_PRUEBA = '1x00000000000000000000BB';
 export const TURNSTILE_ACCION = 'contacto';
 export const CORREO_ESTUDIO = 'proyectos@accesibilidadprimero.com';
+
+/** La agenda para concertar una llamada (Contacto y lectura fácil). */
+export const AGENDA = 'https://calendar.app.google/dQSj4D7tNMUHkrLn7';
