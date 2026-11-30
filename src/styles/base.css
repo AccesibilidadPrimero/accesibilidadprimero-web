@@ -80,6 +80,48 @@ a { color: var(--link); }
 }
 :focus:not(:focus-visible) { outline: none; }
 
+/* FOCO INVERTIDO (Johnny, 30/11/2026: probar el foco sin contorno). En
+   enlaces y botones el foco no dibuja una caja alrededor: el elemento se
+   INVIERTE, fondo del color del texto y texto del color del papel. Es el
+   cambio con más contraste posible contra lo que lo rodea (1.4.11 y regla
+   01: 3:1 como mínimo; Ink sobre blanco da 13,97:1) y no depende del color
+   del anillo de cada banda.
+   · El fondo es `--text`: en las zonas oscuras (foto con velo) `--text` ya
+     es Silk, y allí `--foco-texto` pasa a Ink. Así la inversión funciona en
+     claro y en oscuro sin una regla por banda.
+   · La sombra de 4 px del mismo color da aire alrededor de la palabra sin
+     mover nada de sitio (no cambia el tamaño de la caja).
+   · El contorno transparente no se ve, salvo en modo de alto contraste:
+     ahí el navegador quita los fondos y pinta el contorno con su color. Sin
+     él, con forced-colors el foco desaparecería.
+   · Se quedan con contorno: los campos de formulario (no se puede invertir
+     un campo donde se escribe), lo que envuelve una imagen o un vídeo (la
+     tarjeta entera se volvería negra) y lo que lleva `data-foco-contorno`
+     (Itza, que tiene su propia interfaz, y el control del hero, que mide lo
+     que el dibujo). */
+:is(a[href], button, summary):focus-visible:not(:has(img, picture, video, canvas), [data-foco-subrayado], [data-foco-contorno], [data-foco-contorno] *) {
+  background-color: var(--text);
+  color: var(--foco-texto, var(--white));
+  box-shadow: 0 0 0 4px var(--text);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  outline: var(--focus-width) solid transparent;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+/* Los botones que ocupan toda la fila (las tarifas de Servicios, las
+   preguntas de la guía) no se invierten: una barra oscura de lado a lado
+   pesa más que el contenido (Johnny, 30/11/2026). Su foco es un subrayado
+   de 3 px en Ink bajo el título: 13,97:1 contra el papel. El contorno
+   transparente, para el modo de alto contraste. */
+:is(a[href], button, summary)[data-foco-subrayado]:focus-visible {
+  outline: var(--focus-width) solid transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+
+
 /* --------------------------------------------------------------- enlaces -- */
 /* Esto es para los enlaces DENTRO DE UN PÁRRAFO: ahí el subrayado es
    obligatorio, porque el color no puede ser la única señal (1.4.1).

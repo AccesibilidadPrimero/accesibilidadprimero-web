@@ -76,7 +76,7 @@ writeFileSync(join(destino, 'robots.txt'), 'User-agent: *\nAllow: /\n');
 writeFileSync(join(destino, '404.html'), `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página no encontrada · Itza</title><meta name="robots" content="noindex">
-<style>body{font:1.125rem/1.5 system-ui,sans-serif;color:#171717;background:#fff;margin:0;padding:48px 24px}a{color:#171717;display:inline-flex;align-items:center;min-height:44px}</style>
+<style>body{font:1.125rem/1.5 system-ui,sans-serif;color:#2c2c2c;background:#fff;margin:0;padding:48px 24px}a{color:#2c2c2c;display:inline-flex;align-items:center;min-height:44px}</style>
 </head><body><main><h1 style="font-weight:400">Esta página no existe.</h1>
 <p><a href="/">Ir al inicio de Itza</a></p></main></body></html>
 `);

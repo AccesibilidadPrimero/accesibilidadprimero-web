@@ -418,7 +418,7 @@ const descripcionDe = (p: (typeof PUNTOS)[number]) => {
         {preguntas.map((q) => (
           <li class="pregunta" id={`pregunta-${q.id}`}>
             <h3 class="pregunta__titulo">
-              <button type="button" class="pregunta__boton" aria-expanded="false" aria-controls={`pregunta-${q.id}-respuesta`} data-plegable-boton data-ancla={`pregunta-${q.id}`}>
+              <button type="button" class="pregunta__boton" data-foco-subrayado aria-expanded="false" aria-controls={`pregunta-${q.id}-respuesta`} data-plegable-boton data-ancla={`pregunta-${q.id}`}>
                 {/* Sin «+» (Johnny, 06/11/2026): la pregunta ya dice que se abre. El
                     estado lo lleva `aria-expanded` y, a la vista, el subrayado. */}
                 {q.pregunta}

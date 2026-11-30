@@ -13,7 +13,7 @@
 
 :root {
   /* ===== Paleta cruda ===================================================== */
-  --ink: #171717;
+  --ink: #2c2c2c;      /* Antes #171717 (Johnny, 30/11/2026: «todo lo que sea negro, a #2c2c2c»). */
   --silk: #f7f7f4;
   --white: #ffffff;
   /* El gris. Es `Ink / Secondary` del Figma (VariableID:2:40), y desde el

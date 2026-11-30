@@ -189,6 +189,20 @@ Están aquí porque ya han pasado, no en abstracto:
     cortar detrás de una partícula: se reescribe el corte, no se tapa.
   `npm run renglones` recorre todas las páginas del build a 390, 768 y 1440,
   línea a línea, y falla con cualquiera de las dos cosas.
+- **Ink es `#2c2c2c` desde el 30/11/2026** (Johnny: «todo lo que sea negro, a
+  #2c2c2c»; antes `#171717`). 13,97:1 sobre blanco, 10,85:1 sobre menta.
+  Cambia en `tokens.css` y en todo lo que lo llevaba escrito a mano (velos,
+  sombras, paletas de los casos, favicon). Las ilustraciones conservan su
+  negro de Illustrator (`#231f20`): son obra, no interfaz. **Pendiente:
+  llevarlo al Figma** (la Librería AP se genera desde el stack).
+- **Foco invertido (30/11/2026).** En enlaces y botones el foco no es un
+  contorno: fondo `--text` y texto `--foco-texto` (papel), con 4 px de aire
+  en sombra y un contorno transparente para el modo de alto contraste. Se
+  quedan con contorno los campos, lo que envuelve una imagen y lo marcado con
+  `data-foco-contorno` (Itza, el control del hero). Los botones de fila
+  entera (`data-foco-subrayado`: tarifas, preguntas) llevan un subrayado de
+  3 px. El texto de «Leer más» abierto con el teclado, una barra de 4 px a la
+  izquierda. Todo en `base.css`.
 - **El gris es `Ink / Secondary` del Figma, `#686864`**: 5,60:1 sobre el papel
   blanco. Sobre menta da 4,35:1 y no cumple, así que en el hero no entra.
 - Sin framework de utilidades. Si una regla sirve para un solo componente, vive

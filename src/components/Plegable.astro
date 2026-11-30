@@ -12,7 +12,7 @@ const Encabezado = (nivel === 4 ? 'h4' : 'h3') as 'h3' | 'h4';
 
 <div class="plegable">
   <Encabezado class="plegable__titulo">
-    <button type="button" class="plegable__boton" aria-expanded="false" aria-controls={`${id}-panel`} data-plegable-boton>
+    <button type="button" class="plegable__boton" data-foco-subrayado aria-expanded="false" aria-controls={`${id}-panel`} data-plegable-boton>
       <span>{titulo}</span>
       <svg class="plegable__signo" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="12" height="12">
         <path d="M6 0v12M0 6h12" fill="none" stroke="currentColor" stroke-width="1.5" />

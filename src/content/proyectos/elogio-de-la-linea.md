@@ -12,7 +12,7 @@ destacado: false
 # Superficie Ink, como su tarjeta en el Figma (Producción · Proyectos,
 # 3415:813): el portafolio es blanco y negro, un dibujo sobre papel.
 paleta:
-  acento: '#171717'
+  acento: '#2c2c2c'
   textoSobreAcento: '#f7f7f4'
   anilloFoco: '#f7f7f4'
   uso: fondo
