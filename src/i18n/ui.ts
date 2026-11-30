@@ -33,6 +33,8 @@ type Dict = {
       para que el control por voz siga funcionando (2.5.3). */
   navComplemento: Partial<Record<RouteKey, string>>;
   readMore: string;
+  /** El botón de modo oscuro (30/11/2026). Interruptor: el nombre no cambia, el estado lo lleva aria-pressed. */
+  temaOscuro: string;
   readLess: string;
   carouselPause: string;
   carouselPlay: string;
@@ -114,6 +116,7 @@ export const UI: Record<Lang, Dict> = {
     },
     navComplemento: { estudio: ', el estudio' },
     readMore: 'Leer más',
+    temaOscuro: 'Modo oscuro',
     readLess: 'Leer menos',
     carouselPause: 'Pausar',
     carouselPlay: 'Reproducir',
@@ -179,6 +182,7 @@ export const UI: Record<Lang, Dict> = {
     },
     navComplemento: { estudio: ', l’estudi' },
     readMore: 'Llegir-ne més',
+    temaOscuro: 'Mode fosc',
     readLess: 'Llegir-ne menys',
     carouselPause: 'Pausar',
     carouselPlay: 'Reproduir',
@@ -244,6 +248,7 @@ export const UI: Record<Lang, Dict> = {
     },
     navComplemento: { estudio: ', the studio' },
     readMore: 'Read more',
+    temaOscuro: 'Dark mode',
     readLess: 'Read less',
     carouselPause: 'Pause',
     carouselPlay: 'Play',

@@ -90,7 +90,8 @@ let fallos = 0, medidas = 0;
 /* Y lo mismo en catalán e inglés (05/11/2026); del blog, lo que está en los tres (scripts/idiomas.mjs). */
 for (const ruta of paginasTresIdiomas(RUTAS)) {
   let medidasRuta = 0;
-  const page = await navegador.newPage({ viewport: { width: 1440, height: 900 } });
+  /* TEMA=oscuro: la misma medida con el modo oscuro del sistema (30/11/2026). */
+  const page = await navegador.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: process.env.TEMA === 'oscuro' ? 'dark' : 'light' });
   await page.goto(`http://localhost:${PUERTO}${ruta.url}`, { waitUntil: 'load' });
   // El carrusel se para para que el fondo no cambie entre las dos capturas.
   await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -14,7 +14,7 @@
     "serve:dist": "node scripts/serve.mjs",
     "teclado": "node scripts/teclado.mjs",
     "contraste": "node scripts/contraste.mjs",
-    "verificar": "npm run build && npm run check && npm run tipografia && npm run renglones && npm run geometria && npm run a11y && node scripts/mesa.mjs --prueba && npm run teclado && npm run idioma && npm run aparicion && npm run movimiento && npm run formulario && npm run redirecciones && npm run contraste",
+    "verificar": "npm run build && npm run check && npm run tipografia && npm run renglones && npm run geometria && npm run a11y && node scripts/mesa.mjs --prueba && npm run teclado && npm run idioma && npm run aparicion && npm run movimiento && npm run formulario && npm run redirecciones && npm run contraste && npm run contraste:oscuro",
     "capturas": "node scripts/capturas.mjs",
     "tipografia": "node scripts/tipografia.mjs",
     "publicar": "npm run verificar && node scripts/publicar.mjs",
@@ -25,7 +25,9 @@
     "idioma": "node scripts/idioma.mjs",
     "formulario": "node --experimental-strip-types --no-warnings scripts/formulario.mjs",
     "movimiento": "node scripts/movimiento.mjs",
-    "renglones": "node scripts/renglones.mjs"
+    "renglones": "node scripts/renglones.mjs",
+    "contraste:oscuro": "TEMA=oscuro node scripts/contraste.mjs",
+    "a11y:oscuro": "TEMA=oscuro node scripts/a11y.mjs"
   },
   "dependencies": {
     "astro": "^7.3.6"

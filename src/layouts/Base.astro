@@ -106,6 +106,12 @@ const jsonLd = datos ? JSON.stringify(datos).replace(/</g, '\\u003c') : '';
          saltar después. Los scripts de los componentes la siguen poniendo
          también; repetirla no hace nada. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
+    {/* Modo oscuro (30/11/2026): la elección guardada se aplica ANTES de
+        pintar, o la página saldría un instante en claro y saltaría. Sin
+        elección guardada manda el sistema (tokens.css). El try: hay
+        navegadores que lanzan error al leer el almacenamiento. */}
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>try { var t = localStorage.getItem('ap-tema'); if (t === 'oscuro' || t === 'claro') document.documentElement.dataset.tema = t; } catch (e) {}</script>
     {/* Si se llega por una transición de vista (cambiar de filtro en los
         listados), las tarjetas ya vienen moviéndose: su entrada no se repite
         (src/styles/listados.css). Tiene que estar aquí, antes de pintar:
@@ -186,6 +192,7 @@ const jsonLd = datos ? JSON.stringify(datos).replace(/</g, '\\u003c') : '';
 
     <script>
       import '../scripts/aparicion';
+      import '../scripts/tema';
       /* Contador de visitas propio (11/11/2026): ciudad y origen, sin
          cookies ni nada en el navegador. Lo nombran Privacidad y Cookies. */
       import '../scripts/visita';

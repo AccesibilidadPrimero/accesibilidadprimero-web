@@ -88,6 +88,18 @@ const lf = {
       )
     }
 
+    {/* Modo oscuro (30/11/2026): desde 1024, un icono de 44 junto a los
+        idiomas (con texto no cabe a 1024). Por debajo va en el menú, con
+        texto. Interruptor: nombre fijo «Modo oscuro», estado en
+        aria-pressed. A la vista, la luna hueca o llena: lo lleva la forma,
+        no el color (1.4.1). */}
+    <button type="button" class="header__tema" data-tema-boton aria-pressed="false">
+      <svg class="header__tema-icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      </svg>
+      <span class="sr-only">{ui.temaOscuro}</span>
+    </button>
+
     <MenuModal lang={lang} current={current} slug={slug} />
   </div>
 </header>
@@ -206,4 +218,25 @@ const lf = {
     text-decoration-thickness: var(--underline-rest);
     text-underline-offset: 5px;
   }
+
+  .header__tema { display: none; }
+  @media (min-width: 1024px) {
+    .header__tema {
+      display: inline-grid;
+      place-items: center;
+      inline-size: var(--touch-min);
+      block-size: var(--touch-min);
+      padding: 0;
+      background: none;
+      border: 0;
+      color: var(--text);
+      cursor: pointer;
+      /* Junto a los idiomas, no al hueco de 84 que separa los grupos. */
+      margin-inline-start: calc((var(--space-96) - var(--space-12)) * -1 + var(--space-8));
+    }
+  }
+  .header__tema-icono { fill: transparent; }
+  .header__tema[aria-pressed='true'] .header__tema-icono { fill: currentColor; }
+  .header__tema:hover .header__tema-icono { transform: scale(1.1); }
+  :global(html:not(.js)) .header__tema { display: none !important; }
 </style>

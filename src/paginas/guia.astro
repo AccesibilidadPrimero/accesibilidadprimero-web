@@ -307,7 +307,7 @@ const descripcionDe = (p: (typeof PUNTOS)[number]) => {
 };
 ---
 <Base lang={lang} current="guia" title={T.title} description={T.description} imagen={imagenSocial}>
-  <section class="guia-hero" aria-labelledby="guia-titulo">
+  <section class="guia-hero" aria-labelledby="guia-titulo" data-isla-clara>
     {/* El titular lo lleva el propio vídeo, arriba a la izquierda (Johnny,
         06/11/2026): aquí solo para el lector de pantalla y los buscadores. */}
     <h1 id="guia-titulo" class="sr-only">{T.titulo}</h1>
@@ -348,7 +348,7 @@ const descripcionDe = (p: (typeof PUNTOS)[number]) => {
       vídeo, en la columna de los bloques, a la altura de la frase; el resto
       en la segunda columna. A la vista, la frase y la referencia; lo demás
       en «Leer más», con un filete entre bloque y bloque. */}
-  <section class="pautas" aria-label={T.hPauta}>
+  <section class="pautas" aria-label={T.hPauta} data-isla-clara>
     {PUNTOS.map((p, i) => (
       <article class="pauta" data-carrusel-pauta={i} aria-labelledby={`${p.id}-titulo`}>
         <h2 class="pauta__titulo" id={`${p.id}-titulo`}>{p.titulo}</h2>
