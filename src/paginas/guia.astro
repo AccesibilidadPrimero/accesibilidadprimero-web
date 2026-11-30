@@ -52,6 +52,7 @@ import VideoPausable from '../components/VideoPausable.astro';
 import { path, type Lang } from '../i18n/config';
 import { idiomaDe } from '../i18n/idioma';
 import { PUNTOS_GUIA } from '../data/guia-puntos';
+import { AUDIODESCRIPCION, type Audiodescripcion } from '../data/guia-audiodescripcion';
 import { PREGUNTAS, ACTUALIZADO, type Pregunta } from '../data/preguntas';
 
 const lang = idiomaDe(Astro.url);
@@ -92,6 +93,10 @@ const T = {
     falla: 'Qué falla',
     arreglo: 'Cómo se arregla',
     comprobar: 'Cómo comprobarlo',
+    /* La descripción del vídeo, solo para el lector (30/11/2026). Lo que
+       cambia en cada uno, en src/data/guia-audiodescripcion.ts. */
+    descripcion: (g: string, t: string, d: Audiodescripcion, f: string, r: string) =>
+      `Descripción del vídeo. Arriba se lee “${g}” y “${t}”. En el centro, la web de muestra de una asociación cultural. Abajo, la prueba: ${d.prueba}. Primero, ${d.antes} Una carita triste dice “No es accesible”. Después, ${d.despues} La carita sonríe y dice “Es accesible”. Al final aparece la frase “${f}” y, debajo, ${r}.`,
     alt: (t: string, f: string) => `Vídeo sin sonido sobre ${t}: primero, un ejemplo que no es accesible; después, cómo queda arreglado. Termina con la frase “${f}” Debajo se cuenta por escrito.`,
     conversion: '¿Tu web cumple este punto? Lo revisamos, con este y con todos los demás, en una auditoría.',
     verAuditoria: 'Ver la auditoría de accesibilidad',
@@ -111,6 +116,8 @@ const T = {
     falla: 'Què falla',
     arreglo: 'Com s’arregla',
     comprobar: 'Com comprovar-ho',
+    descripcion: (g: string, t: string, d: Audiodescripcion, f: string, r: string) =>
+      `Descripció del vídeo. A dalt es llegeix “${g}” i “${t}”. Al centre, la web de mostra d’una associació cultural. A baix, la prova: ${d.prueba}. Primer, ${d.antes} Una careta trista diu que no és accessible. Després, ${d.despues} La careta somriu i diu que és accessible. Al final apareix la frase “${f}” i, a sota, ${r}.`,
     alt: (t: string, f: string) => `Vídeo sense so sobre ${t}: primer, un exemple que no és accessible; després, com queda arreglat. Acaba amb la frase “${f}” A sota s’explica per escrit.`,
     conversion: 'La teva web compleix aquest punt? El revisem, amb aquest i amb tots els altres, en una auditoria.',
     verAuditoria: 'Veure l’auditoria d’accessibilitat',
@@ -130,6 +137,8 @@ const T = {
     falla: 'What goes wrong',
     arreglo: 'How to fix it',
     comprobar: 'How to check it',
+    descripcion: (g: string, t: string, d: Audiodescripcion, f: string, r: string) =>
+      `Video description. At the top it reads “${g}” and “${t}”. In the middle, the sample website of a cultural association. At the bottom, the test: ${d.prueba}. First, ${d.antes} A sad face says it is not accessible. Then, ${d.despues} The face smiles and says it is accessible. At the end, the sentence “${f}” appears with ${r} below it.`,
     alt: (t: string, f: string) => `Silent video about ${t}: first, an example that is not accessible; then, how it looks once fixed. It ends with the sentence “${f}” It is described in writing below.`,
     conversion: 'Does your website meet this point? We check it, along with all the others, in an audit.',
     verAuditoria: 'See the accessibility audit',
@@ -289,6 +298,13 @@ const anchoVideo = { escritorio: 'calc((min(100vw, 1440px) - 48px) * 0.8305)', t
 /* El `alt` de la imagen fija: qué es el vídeo. Lo que enseña, paso a paso,
    ya lo cuenta la pauta de debajo, y no se repite. */
 const altDe = (p: (typeof PUNTOS)[number]) => T.alt(p.titulo, p.frase);
+/* Cada vídeo, contado entero para el lector (30/11/2026). Un punto sin su
+   descripción no compila: un vídeo nuevo entra con ella en los tres idiomas. */
+const descripcionDe = (p: (typeof PUNTOS)[number]) => {
+  const d = AUDIODESCRIPCION[p.id]?.[lang];
+  if (!d) throw new Error(`Falta la descripción del vídeo ${p.id} (${lang}) en src/data/guia-audiodescripcion.ts`);
+  return T.descripcion(T.titulo, p.titulo, d, p.frase, p.referencia);
+};
 ---
 <Base lang={lang} current="guia" title={T.title} description={T.description} imagen={imagenSocial}>
   <section class="guia-hero" aria-labelledby="guia-titulo">
@@ -305,6 +321,7 @@ const altDe = (p: (typeof PUNTOS)[number]) => T.alt(p.titulo, p.frase);
               movil={p.movil}
               movilPropio
               alt={altDe(p)}
+              descripcion={descripcionDe(p)}
               nombre={p.titulo}
               lang={lang}
               sizes={anchoVideo}
@@ -571,7 +588,6 @@ const altDe = (p: (typeof PUNTOS)[number]) => T.alt(p.titulo, p.frase);
   .info__columna { display: flex; flex-direction: column; gap: var(--space-16); align-items: flex-start; }
   .info__columna p { margin: 0; }
   .info__columna :global(.disclosure__panel) { display: flex; flex-direction: column; gap: var(--space-16); }
-  .info__columna :global(.disclosure__panel[hidden]) { display: none; }
   .info__glosario { margin: 0; display: flex; flex-direction: column; gap: var(--space-16); }
   .info__glosario dd { margin: 0; }
 

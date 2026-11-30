@@ -239,6 +239,19 @@ Están aquí porque ya han pasado, no en abstracto:
   tabulación**, y el teclado se escapa.
 - El foco vuelve siempre al elemento que abrió, guardado en una variable, no a
   un selector fijo.
+- **«Leer más» es solo para la vista (Johnny, 30/11/2026, a partir de lo que
+  le dijeron personas ciegas).** El texto plegado está siempre en el árbol de
+  accesibilidad (recortado con la técnica de `.sr-only`, `data-plegado`, nunca
+  `hidden`) y el lector lo lee seguido. El botón lleva `aria-hidden` y
+  `tabindex="-1"`; el teclado entra por el panel plegado, que se despliega al
+  recibir el foco. Lo comparten `Disclosure.astro` y `Bloque.astro`
+  (`desplegable`) con `src/scripts/leer-mas.ts`. Los desplegables cuyo botón
+  ES el título (tarifas, preguntas frecuentes) siguen siendo el acordeón de la
+  WAI con `aria-expanded`: ahí el botón dice de qué trata lo que abre.
+- **Contacto pone el foco en la primera opción de Itza al cargar** (Johnny,
+  30/11/2026): la única página que mueve el foco sin que se pida, solo si
+  nadie lo ha movido ya y sin ancla. Las respuestas rápidas de Itza reciben
+  el foco en la primera, en un grupo nombrado con la pregunta.
 
 ## 6. Contenido: reglas que rompen el build
 

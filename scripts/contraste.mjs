@@ -57,7 +57,7 @@ const RUTAS = [
         const b = document.querySelector('[data-fondos-control]');
         if (b && !b.hidden) b.click();
         document.querySelector('[data-fondos]').style.setProperty('--surface-accent', c);
-        document.querySelectorAll('[data-plegable-boton][aria-expanded="false"]').forEach((x) => x.click());
+        document.querySelectorAll('[data-plegable-boton][aria-expanded="false"], [data-estado="cerrado"]').forEach((x) => x.click());
       }, color);
       await p.waitForTimeout(1000);
     },

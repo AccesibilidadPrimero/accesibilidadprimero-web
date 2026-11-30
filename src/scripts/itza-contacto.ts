@@ -19,6 +19,17 @@
    Lo que dice Itza entra en un role="log", que el lector de pantalla
    anuncia sin mover el foco. Cada paso nuevo se lleva el foco a su campo.
 
+   EL FOCO EMPIEZA EN LA PRIMERA OPCIÓN (Johnny, 30/11/2026). Al cargar la
+   página, en cuanto se sabe que Itza está, el foco va a «Una web
+   accesible»: desde ahí se recorren las opciones con el tabulador, o se
+   vuelve atrás con Mayúsculas+Tab hasta la cabecera. Es la única página de
+   la web que mueve el foco al cargar, y se justifica porque Contacto es una
+   página de una sola tarea. Solo si nadie ha movido el foco todavía (si la
+   persona ya está en el menú o en otro sitio, no se le arranca de ahí) y si
+   no se llega con un ancla. Y cuando Itza propone respuestas rápidas, el
+   foco va a la primera, como en un desplegable: antes iba al campo de
+   texto y había que volver hacia atrás para encontrarlas.
+
    Respaldo: si Itza no está configurada o la API falla, html.sin-itza y
    vuelve la página de siempre con su formulario.
    --------------------------------------------------------------------------- */
@@ -138,6 +149,14 @@ async function iniciar() {
 
   /* ---- 1. La barra y la ventana ---- */
   const opciones = seccion.querySelector<HTMLElement>('[data-itza-opciones]')!;
+
+  /* El foco, en la primera opción al llegar (ver la cabecera). Esto corre
+     después de preguntar al Worker si Itza está: si la persona ya ha
+     tabulado mientras tanto, activeElement no es el <body> y no se toca. */
+  const primeraOpcion = opciones.querySelector<HTMLElement>('.itza-opcion');
+  if (primeraOpcion && !location.hash && (document.activeElement === document.body || !document.activeElement)) {
+    primeraOpcion.focus({ preventScroll: true });
+  }
   function abrir() {
     panel.hidden = false;
     barra.hidden = true;
@@ -199,7 +218,15 @@ async function iniciar() {
   });
 
   /* Las respuestas rápidas: un botón por opción; se vacían al responder. */
-  function ponerRapidas(opciones: string[] = []) {
+  let numMensaje = 0;
+  function ponerRapidas(opciones: string[] = [], pregunta?: HTMLElement) {
+    /* El grupo se nombra con la pregunta de Itza: el foco salta a la
+       primera respuesta y, sin esto, el lector diría «Sí, botón» sin decir
+       a qué. Al entrar en un grupo con nombre, el lector lo lee primero. */
+    if (pregunta && opciones.length) {
+      pregunta.id ||= `itza-pregunta-${++numMensaje}`;
+      rapidas.setAttribute('aria-labelledby', pregunta.id);
+    } else rapidas.removeAttribute('aria-labelledby');
     rapidas.replaceChildren(...opciones.map((o) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -209,6 +236,9 @@ async function iniciar() {
     }));
     rapidas.hidden = opciones.length === 0;
   }
+  /* El foco del turno: la primera respuesta rápida si las hay; si no, el
+     campo de texto. */
+  const focoDelTurno = () => (rapidas.querySelector<HTMLElement>('button') ?? campoCharla).focus();
 
   /* ---- Voz ----
      Si la persona habla, Itza le contesta hablando (Johnny, 08/11/2026: «si
@@ -281,9 +311,10 @@ async function iniciar() {
          El cierre lo dice siempre la página (pideDatos, que da las gracias). */
       if (d.listo || historia.filter((m) => m.role === 'user').length >= TOPE) aDatos(d);
       else {
-        decir(linea(d.reply, 'itza'), d.opciones);
-        ponerRapidas(d.opciones);
-        campoCharla.focus();
+        const burbuja = linea(d.reply, 'itza');
+        decir(burbuja, d.opciones);
+        ponerRapidas(d.opciones, burbuja);
+        focoDelTurno();
       }
     } catch {
       /* La IA no responde: lo dice y deja el formulario de siempre, con lo

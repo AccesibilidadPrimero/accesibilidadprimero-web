@@ -233,6 +233,30 @@ const meta = (nombre: string) => buscar(nombre)!.default;
             data-label-pausar={ui.carouselPause} data-label-reproducir={ui.carouselPlay}>
       <span class="sr-only" data-carrusel-control-label>{ui.carouselPause}</span>
     </button>
+
+    {/* EL BOTÓN DE PAUSA, A LA VISTA (Johnny, 30/11/2026). Es el Slider
+        Control del Figma (3094:894), que hasta hoy no se pintaba: el
+        carrusel solo se paraba con el cursor encima del dibujo o con el
+        control transparente, y eso no lo descubre nadie (regla 04 de AP:
+        lo que se mueve solo más de 5 s lleva un botón VISIBLE de pausa).
+        El mismo control que los vídeos (VideoPausable): icono en un círculo
+        fino, pausa o reproducir según el estado (lo lleva la forma, no el
+        color, 1.4.1), 32 de dibujo y 44 de zona. Su nombre dice qué para,
+        para no confundirlo con otros «Pausar» de la página (2.4.4).
+        Dice el estado que ha pedido la PERSONA, no el de cualquier motivo
+        de pausa: si estuviera en «Reproducir» porque el cursor está encima
+        del dibujo, pulsarlo no haría nada visible.
+        Sin JS, en móvil y con «reducir movimiento» no se pinta: no hay nada
+        que se mueva (en reducir, el control transparente sigue pasando de
+        lámina con teclado). */}
+    <button type="button" class="hero__pausa" data-carrusel-pausa
+            data-label-pausar={ui.carouselPause} data-label-reproducir={ui.carouselPlay}>
+      <svg class="hero__pausa-icono" aria-hidden="true" focusable="false" viewBox="0 0 10 12" width="10" height="12">
+        <g class="hero__pausa-pausa"><rect x="0" y="0" width="3" height="12" /><rect x="7" y="0" width="3" height="12" /></g>
+        <path class="hero__pausa-play" d="M1 0 10 6 1 12z" />
+      </svg>
+      <span class="sr-only"><span data-carrusel-pausa-label>{ui.carouselPause}</span> · {ui.carouselRegion}</span>
+    </button>
   </div>
 
   <div class="hero__banda">
@@ -383,6 +407,46 @@ const meta = (nombre: string) => buscar(nombre)!.default;
      no se pinta, porque no haría nada. */
   html:not(.js) .hero__control { display: none; }
 
+  /* El botón de pausa visible (30/11/2026): abajo a la derecha del
+     escenario, centrado en el aire que queda bajo el dibujo. Ink sobre
+     menta; el anillo de foco es Blue AP (4,65:1 sobre menta, ver .hero). */
+  .hero__pausa {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-end: calc((var(--aire-escenario) - var(--touch-min)) / 2);
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .hero__pausa::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .hero__pausa:hover::before { transform: scale(1.1); }
+  .hero__pausa:focus-visible {
+    outline: var(--focus-width) solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .hero__pausa-icono { fill: currentColor; }
+  .hero__pausa-play { display: none; }
+  .hero__pausa[data-pausado] .hero__pausa-pausa { display: none; }
+  .hero__pausa[data-pausado] .hero__pausa-play { display: inline; }
+  html:not(.js) .hero__pausa { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__pausa { display: none; }
+  }
+
   /* Hero Band: 84 de alto. En el Figma el CTA empieza en y=16 y el texto en
      y=24 — no están alineados por arriba, están CENTRADOS entre sí: los dos
      tienen su centro en y=38. Con 16 arriba, 24 abajo y centrado vertical sale
@@ -502,7 +566,7 @@ const meta = (nombre: string) => buscar(nombre)!.default;
     .hero__pila .hero__lamina[data-archivo='02-comunicamos'] :is(img, .hero__dibujo) { height: var(--ilustracion); }
     /* El control transparente del escritorio no tiene sentido aquí: en móvil
        no hay carrusel que parar. */
-    .hero__control { display: none; }
+    .hero__control, .hero__pausa { display: none; }
     /* El claim sigue abajo y la frase del principio no se escribe. */
     .hero__frase--principio { display: none; }
     [data-parado][data-con-frase] .hero__frase--base { opacity: 1; }
@@ -583,6 +647,8 @@ const meta = (nombre: string) => buscar(nombre)!.default;
     const frase = seccion.querySelector<HTMLElement>('[data-carrusel-frase]');
     const control = raiz.querySelector<HTMLButtonElement>('[data-carrusel-control]');
     const etiqueta = raiz.querySelector<HTMLElement>('[data-carrusel-control-label]');
+    const pausa = raiz.querySelector<HTMLButtonElement>('[data-carrusel-pausa]');
+    const pausaEtiqueta = raiz.querySelector<HTMLElement>('[data-carrusel-pausa-label]');
     if (!laminas.length || !frase || !control || !etiqueta) return;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -666,6 +732,12 @@ const meta = (nombre: string) => buscar(nombre)!.default;
       const pausar = control!.dataset.labelPausar ?? 'Pausar';
       const reproducir = control!.dataset.labelReproducir ?? 'Reproducir';
       etiqueta!.textContent = parado() ? reproducir : pausar;
+      /* El botón visible dice lo que ha pedido la persona (ver el marcado). */
+      if (pausa && pausaEtiqueta) {
+        const pedido = motivos.has(PAUSA_POR.usuario);
+        pausaEtiqueta.textContent = pedido ? reproducir : pausar;
+        pausa.toggleAttribute('data-pausado', pedido);
+      }
     }
 
     function pausar(motivo: string) { motivos.add(motivo); sincronizar(); }
@@ -689,6 +761,15 @@ const meta = (nombre: string) => buscar(nombre)!.default;
       else pausar(PAUSA_POR.usuario);
     });
 
+    /* El botón visible: pausa y reanuda lo que ha pedido la persona. No se
+       pausa al recibir el foco, como el control transparente: es el botón de
+       pausar, y si se parara al llegar con el tabulador diría «Reproducir»
+       antes de pulsarlo. */
+    pausa?.addEventListener('click', () => {
+      if (motivos.has(PAUSA_POR.usuario)) reanudar(PAUSA_POR.usuario);
+      else pausar(PAUSA_POR.usuario);
+    });
+
     /* En el CONTROL, no en el escenario: el escenario llega hasta los
        márgenes de la página y el carrusel se paraba al pasar por zonas vacías
        donde no hay nada que mirar. El control mide lo que el dibujo. */
@@ -705,8 +786,23 @@ const meta = (nombre: string) => buscar(nombre)!.default;
     );
     observador.observe(raiz);
 
+    /* Con el botón visible, el control transparente es solo para el
+       puntero (el juego de pasar el cursor por los dibujos): fuera del orden
+       de tabulación y del árbol de accesibilidad, porque si no habría dos
+       botones «Pausar» seguidos. aria-hidden con tabindex -1, justificado:
+       repite el botón visible y no se puede enfocar con el teclado.
+       Con «reducir movimiento» es al revés: no hay botón de pausa (no se
+       mueve nada) y el transparente vuelve a ser el control de teclado que
+       pasa de lámina. */
+    const repartirControles = () => {
+      const soloPuntero = !reduce.matches && !!pausa;
+      control.tabIndex = soloPuntero ? -1 : 0;
+      control.toggleAttribute('aria-hidden', soloPuntero);
+      if (soloPuntero) control.setAttribute('aria-hidden', 'true');
+    };
     const aplicarReduce = () => {
       if (reduce.matches) { detener(); mostrar(0); pintarFrase(); seccion.setAttribute('data-parado', ''); }
+      repartirControles();
       sincronizar();
     };
     reduce.addEventListener('change', aplicarReduce);

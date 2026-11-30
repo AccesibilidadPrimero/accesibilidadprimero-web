@@ -306,7 +306,10 @@ const CAMPOS = [
           corta): se pulsan en vez de escribir (Johnny, 08/11/2026: «que las
           personas tengan que escribir lo mínimo»). Fuera del role="log": son
           controles, no mensajes. Se vacían al responder. */}
-      <div class="itza-chat__rapidas" data-itza-rapidas hidden></div>
+      {/* role="group": las respuestas son un conjunto, y el script le pone
+          de nombre la pregunta de Itza (aria-labelledby) porque el foco
+          salta a la primera respuesta (Johnny, 30/11/2026). */}
+      <div class="itza-chat__rapidas" role="group" data-itza-rapidas hidden></div>
 
       {/* 1. La charla. La etiqueta, oculta como en el plugin: la pregunta de
           Itza, justo encima, ya dice qué escribir. */}
@@ -351,7 +354,11 @@ const CAMPOS = [
         empieza la conversación con esa respuesta ya dada. «Contactar por
         email» no pregunta nada: abre el correo de quien visita con nuestra
         dirección (Johnny, 08/11/2026). Se retiran al empezar a hablar. */}
-    <ul class="itza-opciones" data-itza-opciones>
+    {/* aria-label: el foco llega aquí al cargar la página (Johnny,
+        30/11/2026), saltándose la barra que hace la pregunta. Con el
+        nombre, el lector dice a qué responden las opciones al entrar en la
+        lista. Es el mismo texto que la barra. */}
+    <ul class="itza-opciones" data-itza-opciones aria-label={T.itza.pildora}>
       {T.itza.opciones.map((o) => (
         <li><button type="button" class="itza-opcion" data-texto={o}>{o}</button></li>
       ))}

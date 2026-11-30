@@ -417,7 +417,7 @@ for (const [modo, opciones] of [['con JS', {}], ['reducido', { reducedMotion: 'r
   const ctx = await navegador.newContext({ viewport: { width: 1440, height: 900 }, ...opciones });
   const p = await ctx.newPage();
   await p.goto(`http://localhost:${PUERTO}/servicios/`, { waitUntil: 'load' });
-  await p.$$eval('[data-plegable-boton][aria-expanded="false"]', (bs) => bs.forEach((b) => b.click()));
+  await p.$$eval('[data-plegable-boton][aria-expanded="false"], [data-estado="cerrado"]', (bs) => bs.forEach((b) => b.click()));
   const m = await p.$$eval('[data-microanimacion]', (ms) => ms.map((x) => {
     const anims = [...x.querySelectorAll('*')].flatMap((e) => e.getAnimations());
     return { n: anims.length, fin: anims.reduce((a, b) => Math.max(a, b.effect.getComputedTiming().endTime), 0) };

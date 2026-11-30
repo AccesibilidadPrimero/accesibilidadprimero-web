@@ -285,6 +285,87 @@ check('El alt describe la imagen y no repite la frase',
   await p.close();
 }
 
+/* 15. El botón de pausa VISIBLE del hero (30/11/2026). Se llega con el
+   tabulador, para de verdad el temporizador, dice «Reproducir» y vuelve a
+   arrancar. Y el control transparente ya no es parada de teclado (si no,
+   habría dos «Pausar» seguidos). */
+{
+  const p = await navegador.newPage({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`http://localhost:${PUERTO}/`, { waitUntil: 'load' });
+  await p.mouse.move(0, 0);
+  await p.waitForFunction(() => document.querySelector('.hero__lamina[data-activa]')?.getAttribute('data-indice') !== '0', null, { timeout: 15000 });
+  const visible = await p.evaluate(() => {
+    const b = document.querySelector('[data-carrusel-pausa]');
+    const r = b?.getBoundingClientRect();
+    return !!r && r.width >= 44 && r.height >= 44 && getComputedStyle(b).display !== 'none';
+  });
+  check('Hero · el botón de pausa se ve y mide 44', visible);
+  const transparente = await p.evaluate(() => {
+    const c = document.querySelector('[data-carrusel-control]');
+    return { tab: c?.tabIndex, oculto: c?.getAttribute('aria-hidden') };
+  });
+  check('Hero · el control transparente no es parada de teclado', transparente.tab === -1 && transparente.oculto === 'true',
+    `tabindex=${transparente.tab} aria-hidden=${transparente.oculto}`);
+  /* Llegar con el teclado: se tabula hasta el botón (sin contar pasos). */
+  let llega = false;
+  for (let i = 0; i < 40 && !llega; i++) {
+    await p.keyboard.press('Tab');
+    llega = await p.evaluate(() => document.activeElement?.hasAttribute('data-carrusel-pausa') ?? false);
+  }
+  check('Hero · se llega al botón de pausa con el tabulador', llega);
+  const nombreAntes = await p.evaluate(() => document.querySelector('[data-carrusel-pausa]')?.textContent?.trim());
+  check('Hero · antes de pulsar dice «Pausar» (el foco no lo para)', nombreAntes?.startsWith('Pausar'), nombreAntes);
+  await p.keyboard.press('Enter');
+  const nombre = await p.evaluate(() => document.querySelector('[data-carrusel-pausa]')?.textContent?.trim());
+  check('Hero · al pulsarlo dice «Reproducir»', nombre?.startsWith('Reproducir'), nombre);
+  const a = await p.getAttribute('.hero__lamina[data-activa]', 'data-indice');
+  await p.waitForTimeout(6400);
+  const b = await p.getAttribute('.hero__lamina[data-activa]', 'data-indice');
+  check('Hero · el botón para el temporizador', a === b, `${a} → ${b}`);
+  await p.keyboard.press('Enter');
+  await p.waitForTimeout(3400);
+  const c = await p.getAttribute('.hero__lamina[data-activa]', 'data-indice');
+  check('Hero · y lo vuelve a arrancar', c !== b, `${b} → ${c}`);
+  await p.close();
+}
+
+/* 16. «Leer más» solo a la vista (30/11/2026). El lector tiene el texto
+   entero sin botón, y el teclado sigue pudiendo abrirlo: el panel plegado es
+   la parada, se despliega al recibir el foco y el foco nunca se queda en
+   algo que no se ve. */
+{
+  const p = await navegador.newPage({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`http://localhost:${PUERTO}/`, { waitUntil: 'load' });
+  const r = await p.evaluate(() => {
+    const panel = document.querySelector('[data-disclosure-panel]');
+    const boton = document.querySelector('[data-disclosure-trigger]');
+    return {
+      plegado: panel?.hasAttribute('data-plegado'),
+      enArbol: !panel?.hidden && getComputedStyle(panel).display !== 'none' && getComputedStyle(panel).visibility !== 'hidden',
+      botonOculto: boton?.getAttribute('aria-hidden') === 'true' && boton?.tabIndex === -1,
+      tab: panel?.tabIndex,
+    };
+  });
+  check('«Leer más» · el texto plegado sigue en el árbol de accesibilidad', r.plegado && r.enArbol);
+  check('«Leer más» · el botón no existe para el lector ni para el tabulador', r.botonOculto);
+  check('«Leer más» · el panel plegado es la parada del teclado', r.tab === 0, `tabindex=${r.tab}`);
+  await p.evaluate(() => document.querySelector('[data-disclosure-panel]').focus());
+  const abierto = await p.evaluate(() => {
+    const panel = document.querySelector('[data-disclosure-panel]');
+    const rr = panel.getBoundingClientRect();
+    return { plegado: panel.hasAttribute('data-plegado'), alto: rr.height, foco: document.activeElement === panel };
+  });
+  check('«Leer más» · al recibir el foco se despliega a la vista', !abierto.plegado && abierto.alto > 20 && abierto.foco,
+    `alto ${Math.round(abierto.alto)} px`);
+  await p.keyboard.press('Tab');
+  const despues = await p.evaluate(() => {
+    const panel = document.querySelector('[data-disclosure-panel]');
+    return { tab: panel.getAttribute('tabindex'), body: document.activeElement === document.body };
+  });
+  check('«Leer más» · abierto deja de ser parada y el foco no se pierde', despues.tab === null && !despues.body);
+  await p.close();
+}
+
 await navegador.close();
 servidor.close();
 

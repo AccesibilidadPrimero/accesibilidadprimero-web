@@ -57,8 +57,11 @@ interface Props {
   auto?: boolean;
   /** Usa de verdad la versión `movil` por debajo de 768 (la guía: 4:5). */
   movilPropio?: boolean;
+  /** Lo que pasa en el vídeo, contado en orden, solo para el lector de
+      pantalla (la guía, 30/11/2026). Va detrás del `alt`, que dice qué es. */
+  descripcion?: string;
 }
-const { escritorio, tableta = escritorio, alt, nombre, lang, sizes, class: clase, auto = false, movilPropio = false } = Astro.props;
+const { escritorio, tableta = escritorio, alt, nombre, lang, sizes, class: clase, auto = false, movilPropio = false, descripcion } = Astro.props;
 /* En móvil, la versión de tableta (Johnny, 03/11/2026): se acepta `movil`
    para no tocar los casos, pero no se usa. Salvo con `movilPropio` (la guía,
    06/11/2026), que tiene sus vídeos verticales 4:5 hechos para el móvil. */
@@ -92,6 +95,9 @@ const respaldo = await getImage({ src: movil.poster, width: Math.min(560, movil.
       <img src={respaldo.src} width={pM.w} height={pM.h} alt={alt} class="vp__imagen" loading="lazy" decoding="async" />
     </picture>
     <video class="vp__video" aria-hidden="true" muted loop={!auto} playsinline preload="none"></video>
+    {/* Dentro del marco, que es `position: relative`: .sr-only es absoluto
+        y sin ancestro posicionado ensancharía la página (AGENTS.md §2.8b). */}
+    {descripcion && <p class="sr-only">{descripcion}</p>}
   </div>
   <button type="button" class="vp__control" data-vp-control
           data-label-pausar={ui.carouselPause} data-label-reproducir={ui.carouselPlay}>
