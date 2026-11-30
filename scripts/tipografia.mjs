@@ -11,7 +11,7 @@
      · `--meta`    15 · 15 · 16   SOLO los créditos del pie. La norma se rompe
                                   ahí a propósito: no se leen, se consultan.
      · peso 400 en todo.
-     · negro `#171717` por defecto; gris `#686864` (Ink / Secondary) SOLO la nota de accesibilidad.
+     · negro `#2c2c2c` (Ink, antes #171717) por defecto; gris `#686864` (Ink / Secondary) SOLO la nota de accesibilidad.
 
    OJO: esto YA NO COINCIDE CON EL FIGMA. El documento sigue trayendo siete
    estilos y el Medium en H3; la web va por delante a propósito. Hasta que el
@@ -189,7 +189,7 @@ console.log('\n── Un color: todo en negro ──\n');
   await page.goto(`http://localhost:${PUERTO}/`, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   const mal = await page.evaluate((enGris) => {
-    const NEGRO = 'rgb(23, 23, 23)', GRIS = 'rgb(104, 104, 100)';
+    const NEGRO = 'rgb(44, 44, 44)', GRIS = 'rgb(104, 104, 100)';
     const fuera = [];
     for (const el of document.querySelectorAll('body *')) {
       if (el.closest('.sr-only') || el.classList.contains('sr-only')) continue;
@@ -293,7 +293,7 @@ for (const ancho of [390, 768, 1440]) {
     await page.evaluate(() => document.fonts.ready);
     if (conErrores) await page.click('form[data-formulario] .boton');
     const r = await page.evaluate(({ texto, display, meta }) => {
-      const NEGRO = 'rgb(23, 23, 23)', BLANCO = 'rgb(255, 255, 255)';
+      const NEGRO = 'rgb(44, 44, 44)', BLANCO = 'rgb(255, 255, 255)';
       const mal = [];
       let titular = null;
       for (const el of document.querySelectorAll('body *')) {

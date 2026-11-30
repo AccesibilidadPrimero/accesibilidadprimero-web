@@ -13,8 +13,10 @@ tipo: webs
 destacado: true
 paleta:
   acento: '#ed6a12'
-  textoSobreAcento: '#171717'
-  anilloFoco: '#171717'
+  # #262626 y no el Ink de la web (#2c2c2c, 30/11/2026): sobre este naranja
+  # Ink da 4,44:1 y el texto pide 4,5:1. #262626 da 4,81:1.
+  textoSobreAcento: '#262626'
+  anilloFoco: '#2c2c2c'
   uso: fondo
 # Sin `declaracion`: el enlace del pie de focicor.es responde 404. La nota se
 # pinta igual, pero sin enlace — uno que lleva a un 404 es peor que ninguno.
