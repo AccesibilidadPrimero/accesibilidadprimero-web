@@ -84,9 +84,9 @@ export interface PaginaLF {
 export const CORREO = 'proyectos@accesibilidadprimero.com';
 
 export const UI_LF: Record<LangLF, { otras: string; completa: string; enlace: string }> = {
-  es: { otras: 'Otras páginas', completa: 'Ver esta página en la web completa', enlace: 'Lectura fácil' },
-  ca: { otras: 'Altres pàgines', completa: 'Veure aquesta pàgina a la web completa', enlace: 'Lectura fàcil' },
-  en: { otras: 'Other pages', completa: 'See this page on the full website', enlace: 'Easy read' },
+  es: { otras: 'Otras páginas', completa: 'Ver esta página en la web completa', enlace: 'Versión fácil' },
+  ca: { otras: 'Altres pàgines', completa: 'Veure aquesta pàgina a la web completa', enlace: 'Versió fàcil' },
+  en: { otras: 'Other pages', completa: 'See this page on the full website', enlace: 'Easy version' },
 };
 
 /** La página de la web completa que corresponde a cada una. */
@@ -126,7 +126,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'Pensamos nuestras webs para todas las personas.',
         'Por ejemplo, una persona ciega o una persona que no puede usar el ratón.',
       ],
-      descripcion: 'Accesibilidad Primero en lectura fácil: hacemos webs para todas las personas.',
+      descripcion: 'Accesibilidad Primero en versión fácil: hacemos webs para todas las personas.',
       bloques: [
         {
           titulo: 'Algunas webs que hacemos',
@@ -208,7 +208,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'Diseñamos webs y aplicaciones.',
         'Una aplicación es un programa para el móvil o para el ordenador.',
       ],
-      descripcion: 'Quiénes somos en Accesibilidad Primero, en lectura fácil.',
+      descripcion: 'Quiénes somos en Accesibilidad Primero, en versión fácil.',
       bloques: [
         {
           titulo: 'Pensamos en todas las personas',
@@ -275,7 +275,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'Revisamos webs.',
         'Damos clases a las personas que cambian los textos y las fotos de una web.',
       ],
-      descripcion: 'Qué hace Accesibilidad Primero, en lectura fácil: webs accesibles, revisión de webs y clases.',
+      descripcion: 'Qué hace Accesibilidad Primero, en versión fácil: webs accesibles, revisión de webs y clases.',
       bloques: [
         {
           titulo: 'Diseñamos y hacemos webs',
@@ -344,7 +344,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         CORREO,
       ],
       entradaEnlaces: [{ texto: 'Escribir un correo electrónico', url: `mailto:${CORREO}` }],
-      descripcion: 'Cómo escribir a Accesibilidad Primero, en lectura fácil.',
+      descripcion: 'Cómo escribir a Accesibilidad Primero, en versión fácil.',
       bloques: [
         {
           titulo: 'Qué puedes contarnos',
@@ -396,7 +396,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'La web cumple casi todas las pautas WCAG.',
         'Las pautas WCAG son unas normas para hacer webs accesibles.',
       ],
-      descripcion: 'Qué cumple y qué no cumple la web de Accesibilidad Primero, en lectura fácil.',
+      descripcion: 'Qué cumple y qué no cumple la web de Accesibilidad Primero, en versión fácil.',
       bloques: [
         {
           titulo: 'Lo que cumple esta web',
@@ -453,7 +453,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'Pensem les nostres webs per a totes les persones.',
         'Per exemple, una persona cega o una persona que no pot utilitzar el ratolí.',
       ],
-      descripcion: 'Accesibilidad Primero en lectura fàcil: fem webs per a totes les persones.',
+      descripcion: 'Accesibilidad Primero en versió fàcil: fem webs per a totes les persones.',
       bloques: [
         {
           titulo: 'Algunes webs que fem',
@@ -535,7 +535,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'Dissenyem webs i aplicacions.',
         'Una aplicació és un programa per al mòbil o per a l’ordinador.',
       ],
-      descripcion: 'Qui som a Accesibilidad Primero, en lectura fàcil.',
+      descripcion: 'Qui som a Accesibilidad Primero, en versió fàcil.',
       bloques: [
         {
           titulo: 'Pensem en totes les persones',
@@ -602,7 +602,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'Revisem webs.',
         'Donem classes a les persones que canvien els textos i les fotos d’una web.',
       ],
-      descripcion: 'Què fa Accesibilidad Primero, en lectura fàcil: webs accessibles, revisió de webs i classes.',
+      descripcion: 'Què fa Accesibilidad Primero, en versió fàcil: webs accessibles, revisió de webs i classes.',
       bloques: [
         {
           titulo: 'Dissenyem i fem webs',
@@ -671,7 +671,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         CORREO,
       ],
       entradaEnlaces: [{ texto: 'Escriure un correu electrònic', url: `mailto:${CORREO}` }],
-      descripcion: 'Com escriure a Accesibilidad Primero, en lectura fàcil.',
+      descripcion: 'Com escriure a Accesibilidad Primero, en versió fàcil.',
       bloques: [
         {
           titulo: 'Què ens pots explicar',
@@ -723,7 +723,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'La web compleix gairebé totes les pautes WCAG.',
         'Les pautes WCAG són unes normes per fer webs accessibles.',
       ],
-      descripcion: 'Què compleix i què no compleix la web d’Accesibilidad Primero, en lectura fàcil.',
+      descripcion: 'Què compleix i què no compleix la web d’Accesibilidad Primero, en versió fàcil.',
       bloques: [
         {
           titulo: 'El que compleix aquesta web',
@@ -779,7 +779,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'We design our websites for everyone.',
         'For example, a blind person or a person who cannot use a mouse.',
       ],
-      descripcion: 'Accesibilidad Primero in easy read: we make websites for everyone.',
+      descripcion: 'Accesibilidad Primero in an easy version: we make websites for everyone.',
       bloques: [
         {
           titulo: 'Some websites we make',
@@ -860,7 +860,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'We design websites and apps.',
         'An app is a program for a mobile phone or a computer.',
       ],
-      descripcion: 'About Accesibilidad Primero, in easy read.',
+      descripcion: 'About Accesibilidad Primero, in an easy version.',
       bloques: [
         {
           titulo: 'We think about everyone',
@@ -927,7 +927,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'We check websites.',
         'We train the people who change the words and the photos on a website.',
       ],
-      descripcion: 'What Accesibilidad Primero does, in easy read: accessible websites, website checks and training.',
+      descripcion: 'What Accesibilidad Primero does, in an easy version: accessible websites, website checks and training.',
       bloques: [
         {
           titulo: 'We design and build websites',
@@ -996,7 +996,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         CORREO,
       ],
       entradaEnlaces: [{ texto: 'Send an email', url: `mailto:${CORREO}` }],
-      descripcion: 'How to write to Accesibilidad Primero, in easy read.',
+      descripcion: 'How to write to Accesibilidad Primero, in an easy version.',
       bloques: [
         {
           titulo: 'What you can tell us',
@@ -1048,7 +1048,7 @@ export const PAGINAS_LF: Record<LangLF, PaginaLF[]> = {
         'The website meets almost all the WCAG guidelines.',
         'The WCAG guidelines are rules for making accessible websites.',
       ],
-      descripcion: 'What the Accesibilidad Primero website does well and what it does not, in easy read.',
+      descripcion: 'What the Accesibilidad Primero website does well and what it does not, in an easy version.',
       bloques: [
         {
           titulo: 'What this website does well',
