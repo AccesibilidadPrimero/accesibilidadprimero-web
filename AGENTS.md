@@ -272,10 +272,11 @@ Están aquí porque ya han pasado, no en abstracto:
   (`desplegable`) con `src/scripts/leer-mas.ts`. Los desplegables cuyo botón
   ES el título (tarifas, preguntas frecuentes) siguen siendo el acordeón de la
   WAI con `aria-expanded`: ahí el botón dice de qué trata lo que abre.
-- **Contacto pone el foco en la primera opción de Itza al cargar** (Johnny,
-  30/11/2026): la única página que mueve el foco sin que se pida, solo si
-  nadie lo ha movido ya y sin ancla. Las respuestas rápidas de Itza reciben
-  el foco en la primera, en un grupo nombrado con la pregunta.
+- **Ninguna página mueve el foco al cargar, tampoco Contacto** (01/12/2026,
+  revierte la decisión del 30/11/2026 de poner el foco en la primera opción de
+  Itza: se saltaba la cabecera, el h1 y el enlace de salto). Las respuestas
+  rápidas de Itza sí reciben el foco en la primera, en un grupo nombrado con
+  la pregunta, porque llegan tras una acción de la persona.
 
 ## 6. Contenido: reglas que rompen el build
 

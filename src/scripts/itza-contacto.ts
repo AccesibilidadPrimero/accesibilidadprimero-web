@@ -19,16 +19,15 @@
    Lo que dice Itza entra en un role="log", que el lector de pantalla
    anuncia sin mover el foco. Cada paso nuevo se lleva el foco a su campo.
 
-   EL FOCO EMPIEZA EN LA PRIMERA OPCIÓN (Johnny, 30/11/2026). Al cargar la
-   página, en cuanto se sabe que Itza está, el foco va a «Una web
-   accesible»: desde ahí se recorren las opciones con el tabulador, o se
-   vuelve atrás con Mayúsculas+Tab hasta la cabecera. Es la única página de
-   la web que mueve el foco al cargar, y se justifica porque Contacto es una
-   página de una sola tarea. Solo si nadie ha movido el foco todavía (si la
-   persona ya está en el menú o en otro sitio, no se le arranca de ahí) y si
-   no se llega con un ancla. Y cuando Itza propone respuestas rápidas, el
-   foco va a la primera, como en un desplegable: antes iba al campo de
-   texto y había que volver hacia atrás para encontrarlas.
+   EL FOCO NO SE MUEVE AL CARGAR (01/12/2026, revierte la decisión del
+   30/11). La página empieza como todas: el primer Tab va al enlace de
+   salto y el lector lee el título antes que Itza. Mover el foco a «Una web
+   accesible» al cargar saltaba la cabecera, el h1 y el enlace de salto, y
+   el lector empezaba en un botón sin contexto (regla 01 de accesibilidad-ap,
+   WCAG 2.4.3; lo detecta ap-pruebas --solo salto). Desde el enlace de salto,
+   las opciones quedan a un Tab. Cuando Itza propone respuestas rápidas, el
+   foco sí va a la primera, como en un desplegable: ahí lo pide la persona
+   al responder.
 
    Respaldo: si Itza no está configurada o la API falla, html.sin-itza y
    vuelve la página de siempre con su formulario.
@@ -150,13 +149,6 @@ async function iniciar() {
   /* ---- 1. La barra y la ventana ---- */
   const opciones = seccion.querySelector<HTMLElement>('[data-itza-opciones]')!;
 
-  /* El foco, en la primera opción al llegar (ver la cabecera). Esto corre
-     después de preguntar al Worker si Itza está: si la persona ya ha
-     tabulado mientras tanto, activeElement no es el <body> y no se toca. */
-  const primeraOpcion = opciones.querySelector<HTMLElement>('.itza-opcion');
-  if (primeraOpcion && !location.hash && (document.activeElement === document.body || !document.activeElement)) {
-    primeraOpcion.focus({ preventScroll: true });
-  }
   function abrir() {
     panel.hidden = false;
     barra.hidden = true;

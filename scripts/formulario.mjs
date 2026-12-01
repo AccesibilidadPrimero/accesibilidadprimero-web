@@ -359,9 +359,11 @@ async function conItza(respuestas, ancho = 390) {
   ok(!(await p.isVisible('#itza-panel')), 'Itza: sin pregunta, no hay conversación');
   const conVoz = await p.evaluate(() => 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window);
   ok((await p.isVisible('[data-itza-barra] [data-itza-voz]')) === conVoz, 'Itza: el micrófono sale solo si el navegador reconoce la voz', String(conVoz));
-  /* Al cargar, el foco empieza en la primera opción (Johnny, 30/11/2026). */
-  await p.waitForFunction(() => document.activeElement?.classList.contains('itza-opcion'), null, { timeout: 5000 }).catch(() => {});
-  ok(await p.evaluate(() => document.activeElement === document.querySelector('[data-itza-opciones] .itza-opcion')), 'Itza: al cargar, el foco está en la primera opción');
+  /* Al cargar, nadie mueve el foco (01/12/2026): el primer Tab va al enlace de salto. */
+  await p.waitForTimeout(1500);
+  ok(await p.evaluate(() => document.activeElement === document.body || !document.activeElement), 'Itza: al cargar, el foco no se mueve');
+  await p.keyboard.press('Tab');
+  ok(await p.evaluate(() => document.activeElement?.classList.contains('skip')), 'Contacto: el primer Tab va al enlace de salto');
   await p.focus('#itza-pregunta');
   await p.keyboard.press('Enter');
   ok(!(await p.isVisible('#itza-panel')), 'Itza: con la barra vacía, nada');
