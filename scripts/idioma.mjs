@@ -27,9 +27,14 @@ const navegador = await chromium.launch(existsSync(ejecutable) ? { executablePat
 const comprobaciones = [];
 const anota = (ok, texto) => { comprobaciones.push({ ok, texto }); console.log(`${ok ? '✓' : '✗'} ${texto}`); };
 
+/* El Chromium de las pruebas se anuncia como «HeadlessChrome», y el script
+   no redirige a nada que parezca un robot: el visitante lleva el agente de
+   un Chrome normal. */
+const CHROME = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
 /** Un visitante con estos idiomas y sin webdriver. */
-async function visitante(languages, { webdriver = false } = {}) {
-  const ctx = await navegador.newContext({ locale: languages[0] });
+async function visitante(languages, { webdriver = false, userAgent = CHROME } = {}) {
+  const ctx = await navegador.newContext({ locale: languages[0], userAgent });
   await ctx.addInitScript(({ languages, webdriver }) => {
     Object.defineProperty(Navigator.prototype, 'languages', { get: () => languages });
     Object.defineProperty(Navigator.prototype, 'language', { get: () => languages[0] });
@@ -119,6 +124,19 @@ for (const ruta of ['/estudio/', '/servicios/', '/contacto/']) {
   const ctx = await visitante(['en-GB'], { webdriver: true });
   const { ruta } = await llegaA(ctx, '/');
   anota(ruta === '/', `con navigator.webdriver · / se queda (${ruta})`);
+  await ctx.close();
+}
+
+/* 6b · El robot de Google: sin webdriver y en inglés, pero se queda en /.
+   Hasta el 03/12/2026 iba a /en/ y Google dio /en/ por copia de /. */
+for (const userAgent of [
+  'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.204 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+  'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
+  'Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 Chrome-Lighthouse',
+]) {
+  const ctx = await visitante(['en-US'], { userAgent });
+  const { ruta } = await llegaA(ctx, '/');
+  anota(ruta === '/', `robot «${userAgent.match(/Googlebot|bingbot|Lighthouse/)[0]}» en inglés · / se queda (${ruta})`);
   await ctx.close();
 }
 
