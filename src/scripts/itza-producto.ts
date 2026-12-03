@@ -203,15 +203,25 @@ function iniciar() {
     }
   }
 
-  /* El saludo, letra a letra. Con movimiento reducido, entero. */
-  if (reduce) { tecleo.textContent = G.saludo; cursor.classList.add('fuera'); pintaOpciones(); return; }
-  let i = 0;
-  const paso = () => {
-    tecleo.textContent = G.saludo.slice(0, ++i);
-    if (i < G.saludo.length) setTimeout(paso, G.saludo[i - 1] === '.' ? 420 : 40 + Math.random() * 45);
-    else setTimeout(() => { cursor.classList.add('fuera'); pintaOpciones(); }, 600);
-  };
-  setTimeout(paso, 500);
+  /* El saludo, letra a letra (Johnny, 03/12/2026: «más fluido»). El texto
+     entero se coloca desde el principio, invisible, y las letras aparecen
+     con un fundido corto a un ritmo constante: así las líneas no saltan
+     mientras se escribe (antes, text-wrap: balance recolocaba la frase en
+     cada letra). Con movimiento reducido, entero. */
+  cursor.classList.add('fuera');
+  if (reduce) { tecleo.textContent = G.saludo; pintaOpciones(); return; }
+  /* Las pastillas ocupan su sitio desde el principio, invisibles: al
+     aparecer no empujan el saludo hacia arriba. */
+  pintaOpciones();
+  opciones.classList.add('esperando');
+  const letras = [...G.saludo].map((c) => { const sp = document.createElement('span'); sp.className = 'letra'; sp.textContent = c; return sp; });
+  tecleo.replaceChildren(...letras);
+  let t = 450;
+  letras.forEach((sp, n) => {
+    setTimeout(() => sp.classList.add('vista'), t);
+    t += /[.,]/.test(G.saludo[n]) ? 260 : 34;
+  });
+  setTimeout(() => opciones.classList.remove('esperando'), t + 350);
 }
 
 iniciar();
