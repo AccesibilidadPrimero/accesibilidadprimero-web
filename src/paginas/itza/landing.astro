@@ -54,7 +54,7 @@ const datos = JSON.stringify([
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'WordPress',
     inLanguage: lang,
-    offers: { '@type': 'Offer', price: '36', priceCurrency: 'EUR', description: `${T.precio} ${T.precioUnidad} ${T.precioIva}` },
+    offers: { '@type': 'AggregateOffer', lowPrice: '19', highPrice: '36', priceCurrency: 'EUR', offerCount: 2, description: T.planes.map((p) => `${p.nombre}: ${p.precio} ${T.precioUnidad} ${T.precioIva}`).join(' · ') },
     creator: { '@id': `${SITIO}/#estudio`, '@type': 'ProfessionalService', name: 'Accesibilidad Primero' },
   },
   {
@@ -202,14 +202,21 @@ const chat = JSON.stringify({ ...T.chat, lang, voz: lang === 'es' });
       <section id="precio" class="seccion precio" aria-labelledby="precio-titulo">
         <div class="seccion__cabeza">
           <h2 id="precio-titulo" class="t-titulo" set:html={marca(T.precioTitulo)} />
-          <p class="suave">{T.permanencia} {T.precioNota}</p>
+          <p class="suave">{T.instalacion} {T.permanencia} {T.precioNota}</p>
         </div>
-        <div class="precio__caja">
-          <p class="precio__cifra"><span class="t-precio">{T.precio}</span> <span>{T.precioUnidad} {T.precioIva}</span></p>
-          <p>{T.instalacion}</p>
-          <h3 class="t-sub">{T.incluyeTitulo}</h3>
-          <ul class="checks checks--oscuro">{T.incluye.map((i) => <li set:html={marcaClara(i)} />)}</ul>
-          <a class="boton boton--oscuro boton--ancho" href="#contacto">{T.pedir}</a>
+        {/* Dos versiones (03/12/2026). La completa en menta, como la caja de
+            antes; la de Contacto, en el fondo con borde. */}
+        <div class="precio__planes">
+          {T.planes.map((pl, i) => (
+            <div class:list={['precio__caja', { 'precio__caja--borde': i === 0 }]}>
+              <h3 class="t-sub" set:html={(i === 0 ? marca : marcaClara)(pl.nombre)} />
+              <p class="precio__cifra"><span class="t-precio">{pl.precio}</span> <span>{T.precioUnidad} {T.precioIva}</span></p>
+              <p class="precio__anual">{pl.anual}</p>
+              <p>{pl.para}</p>
+              <ul class:list={['checks', { 'checks--oscuro': i !== 0 }]}>{pl.incluye.map((x) => <li set:html={(i === 0 ? marca : marcaClara)(x)} />)}</ul>
+              <a class:list={['boton', 'boton--ancho', i === 0 ? 'boton--borde' : 'boton--oscuro']} href="#contacto">{T.pedir}</a>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -425,14 +432,18 @@ const chat = JSON.stringify({ ...T.chat, lang, voz: lang === 'es' });
   .checks--oscuro li::before { border-color: var(--p-fondo); }
 
   /* ---- Precio ---- */
-  .precio { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 48px 64px; }
-  .precio .seccion__cabeza { flex: 999 1 360px; min-width: 0; }
+  .precio__planes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: stretch; }
+  @media (min-width: 768px) { .precio__planes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .precio__caja {
-    flex: 1 1 420px; min-width: 0; max-inline-size: 520px; box-sizing: border-box;
+    min-width: 0; box-sizing: border-box;
     display: flex; flex-direction: column; gap: 20px; padding: clamp(28px, 3vw, 40px);
     border-radius: 20px; background: var(--p-menta); color: var(--p-fondo);
   }
   .precio__cifra { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+  .precio__anual { margin-block-start: -12px; }
+  .precio__caja .boton { margin-block-start: auto; }
+  .precio__caja--borde { background: transparent; color: var(--p-texto); border: 1px solid var(--p-menta); }
+  .precio__caja--borde :global(:focus-visible) { outline-color: var(--p-menta); }
   .precio__caja :global(.logo-itza) { block-size: 0.9em; }
 
   /* ---- Pasos ---- */

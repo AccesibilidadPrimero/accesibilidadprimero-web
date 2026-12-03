@@ -18,8 +18,8 @@
      condiciones»): 36 €/mes + IVA o 432 € al año, hasta 1.000 conversaciones
      al mes y 0,01 € las de más; puesta en marcha 360 €, incluida con un año
      de compromiso; actualizaciones 60 € / 180 €; unos 5 días laborables.
-     Fuera «sin permanencia» y «48 horas». Solo la versión de toda la web: la
-     de Contacto se anuncia cuando el plugin tenga ese modo. El prompt de la
+     Fuera «sin permanencia» y «48 horas». Dos versiones (Johnny, 03/12/2026: «no habla de las dos
+     modalidades»): Contacto, 19 €/mes o 228 €/año, y toda la web. El prompt de la
      demo (itza-worker/index.ts) lleva los mismos datos.
    · Off Escuela fuera (Johnny, 07/11/2026: «Itza no está instalada en
      Off»). No se nombra ningún cliente hasta que Itza funcione en su web.
@@ -42,8 +42,10 @@ export const ITZA: Record<Lang, {
   barra: string;
   queTitulo: string; que: Bloque[];
   accTitulo: string; accTexto: string; acc: string[];
-  precioTitulo: string; precio: string; precioUnidad: string; precioIva: string;
-  instalacion: string; permanencia: string; incluyeTitulo: string; incluye: string[]; precioNota: string;
+  precioTitulo: string; precioUnidad: string; precioIva: string;
+  /* Dos versiones (03/12/2026): Contacto y toda la web. */
+  planes: { nombre: string; para: string; precio: string; anual: string; incluye: string[] }[];
+  instalacion: string; permanencia: string; incluyeTitulo: string; precioNota: string;
   comoTitulo: string; como: Bloque[];
   faqTitulo: string; faq: { pregunta: string; respuesta: string }[];
   cierreTitulo: string; cierreTexto: string; escribenos: string; correo: string;
@@ -58,15 +60,15 @@ export const ITZA: Record<Lang, {
 }> = {
   es: {
     title: 'Itza® · Asistente accesible para organizaciones con impacto social',
-    description: 'Itza responde las preguntas de quienes visitan la web de tu organización, las 24 horas, con teclado, voz y lector de pantalla. 36 € al mes más IVA.',
+    description: 'Itza responde las preguntas de quienes visitan la web de tu organización, las 24 horas, con teclado, voz y lector de pantalla. Desde 19 € al mes más IVA.',
     saltar: 'Saltar al contenido', idioma: 'Idioma', inicio: 'Itza, inicio',
     pedir: 'Pedir una demo',
     heroL1: 'Las personas que visitan tu web tienen preguntas.',
     heroL2: 'Itza las responde.',
     heroTexto: 'Un asistente accesible para asociaciones, fundaciones, centros educativos y proyectos culturales. Atiende las 24 horas, responde con la información de tu organización y recoge el contacto de quien quiere que le escribáis.',
     probar: 'Probar Itza', verPrecio: 'Ver el precio',
-    datos: [['Atiende', 'las 24 horas'], ['Se usa', 'con teclado, voz y lector de pantalla'], ['Cuesta', '36 € al mes + IVA'], ['Funciona', 'en unos 5 días laborables']],
-    cifras: [['24 h', 'atendiendo cada día'], ['WCAG 2.2', 'diseñado con el nivel AA'], ['36 €', 'al mes + IVA'], ['5', 'días laborables para tenerlo funcionando']],
+    datos: [['Atiende', 'las 24 horas'], ['Se usa', 'con teclado, voz y lector de pantalla'], ['Cuesta', 'desde 19 € al mes + IVA'], ['Funciona', 'en unos 5 días laborables']],
+    cifras: [['24 h', 'atendiendo cada día'], ['WCAG 2.2', 'diseñado con el nivel AA'], ['19 €', 'al mes + IVA, desde'], ['5', 'días laborables para tenerlo funcionando']],
     firma: 'Un producto de Accesibilidad Primero, el estudio de diseño y accesibilidad de Valencia.',
     altHero: 'Una consulta en Itza: Marta pulsa la barra “Pregúntame lo que necesites”, se abre la ventana y el asistente le pregunta cómo llamarla. Escribe “Me llamo Marta”, elige una pregunta sugerida y el asistente le responde.',
     nombreHero: 'la consulta de Marta',
@@ -102,19 +104,17 @@ export const ITZA: Record<Lang, {
       'Respuestas cortas y en lenguaje claro.',
     ],
     precioTitulo: 'Un precio claro.',
-    precio: '36 €', precioUnidad: 'al mes', precioIva: '+ IVA',
-    instalacion: 'Puesta en marcha: 360 €, incluida si te quedas un año.',
+    precioUnidad: 'al mes', precioIva: '+ IVA',
+    instalacion: 'En las dos, puesta en marcha de 360 €, incluida si te quedas un año.',
     permanencia: 'Compromiso de un año. Si lo das de baja antes, pagas la parte de la puesta en marcha que falta.',
     incluyeTitulo: 'Incluye',
-    incluye: [
-      'El asistente con el nombre y los colores de tu organización.',
-      'Respuestas en castellano, catalán e inglés.',
-      'Los contactos, con su conversación.',
-      'Un panel con el uso, los contactos y las preguntas sin respuesta.',
-      'Hasta 1.000 conversaciones al mes. Las que pasen de ahí, a 0,01 € cada una.',
-      'Soporte por correo y por videollamada.',
+    planes: [
+      { nombre: 'Itza Contacto', para: 'En tu página de contacto, en lugar del formulario. Pregunta qué necesita la persona, con opciones para elegir, y te envía su mensaje.', precio: '19 €', anual: 'o 228 € al año',
+        incluye: ['El asistente con el nombre y los colores de tu organización.', 'Respuestas en castellano, catalán e inglés.', 'Los contactos, con su conversación.', 'Hasta 1.000 conversaciones al mes.', 'Soporte por correo y por videollamada.'] },
+      { nombre: 'Itza en toda la web', para: 'Una barra en todas las páginas que responde sobre todo el contenido de tu web y recoge los contactos. Incluye también la versión Contacto.', precio: '36 €', anual: 'o 432 € al año',
+        incluye: ['Todo lo de Itza Contacto.', 'Respuestas sobre toda tu web pública, con preguntas sugeridas.', 'Un panel con el uso, los contactos y las preguntas sin respuesta.', 'Hasta 1.000 conversaciones al mes.'] },
     ],
-    precioNota: 'Los precios no incluyen IVA. También puedes pagar el año entero: 432 €. Para varias webs o casos especiales, escríbenos.',
+    precioNota: 'Las conversaciones que pasen de 1.000 al mes, a 0,01 € cada una. Los precios no incluyen IVA. Para varias webs o casos especiales, escríbenos.',
     comoTitulo: 'Funcionando en unos 5 días laborables.',
     como: [
       { titulo: 'Nos dices la dirección de tu web.', texto: 'Itza la lee para preparar la configuración.' },
@@ -124,6 +124,7 @@ export const ITZA: Record<Lang, {
     ],
     faqTitulo: 'Preguntas frecuentes',
     faq: [
+      { pregunta: '¿Qué diferencia hay entre Contacto y toda la web?', respuesta: 'Itza Contacto está solo en tu página de contacto y se ocupa de recoger mensajes. Itza en toda la web está en todas las páginas, responde sobre todo tu contenido y te dice qué preguntas no supo responder; también incluye la versión Contacto.' },
       { pregunta: '¿Qué es una conversación?', respuesta: 'La visita de una persona que habla con Itza, de la primera pregunta a la última, no cada mensaje. La cuota incluye hasta 1.000 al mes; una asociación pequeña suele estar más cerca de 100.' },
       { pregunta: '¿Y si paso de 1.000 conversaciones?', respuesta: 'Las que pasen de 1.000 se cobran a 0,01 € cada una, a mes vencido y con el recuento del panel. Con 2.000 en un mes, serían 10 € más.' },
       { pregunta: '¿Hay permanencia?', respuesta: 'Sí, de un año, porque la puesta en marcha va incluida. Si lo das de baja antes, pagas la parte de la puesta en marcha que falta. Con el pago anual, el servicio termina al acabar el año pagado.' },
@@ -153,15 +154,15 @@ export const ITZA: Record<Lang, {
   },
   ca: {
     title: 'Itza® · Assistent accessible per a organitzacions amb impacte social',
-    description: 'Itza respon les preguntes de qui visita el web de la teva organització, les 24 hores, amb teclat, veu i lector de pantalla. 36 € al mes més IVA.',
+    description: 'Itza respon les preguntes de qui visita el web de la teva organització, les 24 hores, amb teclat, veu i lector de pantalla. Des de 19 € al mes més IVA.',
     saltar: 'Salta al contingut', idioma: 'Idioma', inicio: 'Itza, inici',
     pedir: 'Demana una demo',
     heroL1: 'Les persones que visiten el teu web tenen preguntes.',
     heroL2: 'Itza les respon.',
     heroTexto: 'Un assistent accessible per a associacions, fundacions, centres educatius i projectes culturals. Atén les 24 hores, respon amb la informació de la teva organització i recull el contacte de qui vol que li escriviu.',
     probar: 'Prova Itza', verPrecio: 'Mira el preu',
-    datos: [['Atén', 'les 24 hores'], ['Es fa servir', 'amb teclat, veu i lector de pantalla'], ['Costa', '36 € al mes + IVA'], ['Funciona', 'en uns 5 dies laborables']],
-    cifras: [['24 h', 'atenent cada dia'], ['WCAG 2.2', 'dissenyat amb el nivell AA'], ['36 €', 'al mes + IVA'], ['5', 'dies laborables per tenir-lo funcionant']],
+    datos: [['Atén', 'les 24 hores'], ['Es fa servir', 'amb teclat, veu i lector de pantalla'], ['Costa', 'des de 19 € al mes + IVA'], ['Funciona', 'en uns 5 dies laborables']],
+    cifras: [['24 h', 'atenent cada dia'], ['WCAG 2.2', 'dissenyat amb el nivell AA'], ['19 €', 'al mes + IVA, des de'], ['5', 'dies laborables per tenir-lo funcionant']],
     firma: 'Un producte d’Accesibilidad Primero, l’estudi de disseny i accessibilitat de València.',
     altHero: 'Una consulta a Itza: la Marta prem la barra “Pregunta’m el que necessitis”, s’obre la finestra i l’assistent li pregunta com dir-li. Escriu “Em dic Marta”, tria una pregunta suggerida i l’assistent li respon.',
     nombreHero: 'la consulta de la Marta',
@@ -197,19 +198,17 @@ export const ITZA: Record<Lang, {
       'Respostes curtes i en llenguatge clar.',
     ],
     precioTitulo: 'Un preu clar.',
-    precio: '36 €', precioUnidad: 'al mes', precioIva: '+ IVA',
-    instalacion: 'Posada en marxa: 360 €, inclosa si et quedes un any.',
+    precioUnidad: 'al mes', precioIva: '+ IVA',
+    instalacion: 'En totes dues, posada en marxa de 360 €, inclosa si et quedes un any.',
     permanencia: 'Compromís d’un any. Si el dones de baixa abans, pagues la part de la posada en marxa que falta.',
     incluyeTitulo: 'Inclou',
-    incluye: [
-      'L’assistent amb el nom i els colors de la teva organització.',
-      'Respostes en castellà, català i anglès.',
-      'Els contactes, amb la seva conversa.',
-      'Un tauler amb l’ús, els contactes i les preguntes sense resposta.',
-      'Fins a 1.000 converses al mes. Les que en passin, a 0,01 € cadascuna.',
-      'Suport per correu i per videotrucada.',
+    planes: [
+      { nombre: 'Itza Contacte', para: 'A la teva pàgina de contacte, en lloc del formulari. Pregunta què necessita la persona, amb opcions per triar, i t’envia el seu missatge.', precio: '19 €', anual: 'o 228 € l’any',
+        incluye: ['L’assistent amb el nom i els colors de la teva organització.', 'Respostes en castellà, català i anglès.', 'Els contactes, amb la seva conversa.', 'Fins a 1.000 converses al mes.', 'Suport per correu i per videotrucada.'] },
+      { nombre: 'Itza a tot el web', para: 'Una barra a totes les pàgines que respon sobre tot el contingut del teu web i recull els contactes. Inclou també la versió Contacte.', precio: '36 €', anual: 'o 432 € l’any',
+        incluye: ['Tot el que inclou Itza Contacte.', 'Respostes sobre tot el teu web públic, amb preguntes suggerides.', 'Un tauler amb l’ús, els contactes i les preguntes sense resposta.', 'Fins a 1.000 converses al mes.'] },
     ],
-    precioNota: 'Els preus no inclouen l’IVA. També pots pagar l’any sencer: 432 €. Per a diversos webs o casos especials, escriu-nos.',
+    precioNota: 'Les converses que passin de 1.000 al mes, a 0,01 € cadascuna. Els preus no inclouen l’IVA. Per a diversos webs o casos especials, escriu-nos.',
     comoTitulo: 'Funcionant en uns 5 dies laborables.',
     como: [
       { titulo: 'Ens dius l’adreça del teu web.', texto: 'Itza la llegeix per preparar la configuració.' },
@@ -219,6 +218,7 @@ export const ITZA: Record<Lang, {
     ],
     faqTitulo: 'Preguntes freqüents',
     faq: [
+      { pregunta: 'Quina diferència hi ha entre Contacte i tot el web?', respuesta: 'Itza Contacte és només a la teva pàgina de contacte i s’encarrega de recollir missatges. Itza a tot el web és a totes les pàgines, respon sobre tot el teu contingut i et diu quines preguntes no ha sabut respondre; també inclou la versió Contacte.' },
       { pregunta: 'Què és una conversa?', respuesta: 'La visita d’una persona que parla amb Itza, de la primera pregunta a l’última, no cada missatge. La quota inclou fins a 1.000 al mes; una associació petita sol estar més a prop de 100.' },
       { pregunta: 'I si passo de 1.000 converses?', respuesta: 'Les que passin de 1.000 es cobren a 0,01 € cadascuna, a mes vençut i amb el recompte del tauler. Amb 2.000 en un mes, serien 10 € més.' },
       { pregunta: 'Hi ha permanència?', respuesta: 'Sí, d’un any, perquè la posada en marxa hi va inclosa. Si el dones de baixa abans, pagues la part de la posada en marxa que falta. Amb el pagament anual, el servei acaba quan s’acaba l’any pagat.' },
@@ -248,15 +248,15 @@ export const ITZA: Record<Lang, {
   },
   en: {
     title: 'Itza® · An accessible assistant for social impact organisations',
-    description: 'Itza answers the questions of people who visit your organisation’s website, 24 hours a day, by keyboard, voice and screen reader. €36 a month plus VAT.',
+    description: 'Itza answers the questions of people who visit your organisation’s website, 24 hours a day, by keyboard, voice and screen reader. From €19 a month plus VAT.',
     saltar: 'Skip to content', idioma: 'Language', inicio: 'Itza, home',
     pedir: 'Ask for a demo',
     heroL1: 'People who visit your website have questions.',
     heroL2: 'Itza answers them.',
     heroTexto: 'An accessible assistant for associations, foundations, schools and cultural projects. It works 24 hours a day, answers with your organisation’s information and collects the details of anyone who wants you to get in touch.',
     probar: 'Try Itza', verPrecio: 'See the price',
-    datos: [['Available', '24 hours a day'], ['Works with', 'keyboard, voice and screen readers'], ['Costs', '€36 a month + VAT'], ['Ready', 'in about 5 working days']],
-    cifras: [['24 h', 'helping every day'], ['WCAG 2.2', 'designed to level AA'], ['€36', 'a month + VAT'], ['5', 'working days to have it up and running']],
+    datos: [['Available', '24 hours a day'], ['Works with', 'keyboard, voice and screen readers'], ['Costs', 'from €19 a month + VAT'], ['Ready', 'in about 5 working days']],
+    cifras: [['24 h', 'helping every day'], ['WCAG 2.2', 'designed to level AA'], ['€19', 'a month + VAT, from'], ['5', 'working days to have it up and running']],
     firma: 'A product by Accesibilidad Primero, the design and accessibility studio in Valencia.',
     altHero: 'A conversation in Itza: Marta presses the bar “Ask me anything you need”, the window opens and the assistant asks what to call her. She types “I’m Marta”, picks a suggested question and the assistant answers.',
     nombreHero: 'Marta’s conversation',
@@ -292,19 +292,17 @@ export const ITZA: Record<Lang, {
       'Short answers in plain language.',
     ],
     precioTitulo: 'A clear price.',
-    precio: '€36', precioUnidad: 'a month', precioIva: '+ VAT',
-    instalacion: 'Setup: €360, included if you stay for a year.',
+    precioUnidad: 'a month', precioIva: '+ VAT',
+    instalacion: 'For both, a €360 setup, included if you stay for a year.',
     permanencia: 'One-year commitment. If you cancel earlier, you pay the part of the setup that’s left.',
     incluyeTitulo: 'Includes',
-    incluye: [
-      'The assistant with your organisation’s name and colours.',
-      'Answers in Spanish, Catalan and English.',
-      'Contacts, with their conversation.',
-      'A dashboard with use, contacts and unanswered questions.',
-      'Up to 1,000 conversations a month. Any beyond that, €0.01 each.',
-      'Support by email and video call.',
+    planes: [
+      { nombre: 'Itza Contact', para: 'On your contact page, instead of the form. It asks what the person needs, with options to choose from, and sends you their message.', precio: '€19', anual: 'or €228 a year',
+        incluye: ['The assistant with your organisation’s name and colours.', 'Answers in Spanish, Catalan and English.', 'Contacts, with their conversation.', 'Up to 1,000 conversations a month.', 'Support by email and video call.'] },
+      { nombre: 'Itza across your website', para: 'A bar on every page that answers about all your website’s content and collects contacts. It also includes the Contact version.', precio: '€36', anual: 'or €432 a year',
+        incluye: ['Everything in Itza Contact.', 'Answers about your whole public website, with suggested questions.', 'A dashboard with use, contacts and unanswered questions.', 'Up to 1,000 conversations a month.'] },
     ],
-    precioNota: 'Prices exclude VAT. You can also pay for the whole year: €432. For several websites or special cases, write to us.',
+    precioNota: 'Conversations beyond 1,000 a month cost €0.01 each. Prices exclude VAT. For several websites or special cases, write to us.',
     comoTitulo: 'Up and running in about 5 working days.',
     como: [
       { titulo: 'You tell us your website address.', texto: 'Itza reads it to prepare the setup.' },
@@ -314,6 +312,7 @@ export const ITZA: Record<Lang, {
     ],
     faqTitulo: 'Frequently asked questions',
     faq: [
+      { pregunta: 'What’s the difference between Contact and across your website?', respuesta: 'Itza Contact sits only on your contact page and collects messages. Itza across your website is on every page, answers about all your content and tells you which questions it couldn’t answer; it also includes the Contact version.' },
       { pregunta: 'What counts as a conversation?', respuesta: 'One person’s visit talking to Itza, from the first question to the last, not each message. The fee includes up to 1,000 a month; a small association is usually closer to 100.' },
       { pregunta: 'What if I go over 1,000 conversations?', respuesta: 'Any beyond 1,000 cost €0.01 each, billed the following month from the dashboard count. With 2,000 in a month, that’s €10 more.' },
       { pregunta: 'Is there a minimum term?', respuesta: 'Yes, one year, because the setup is included. If you cancel earlier, you pay the part of the setup that’s left. With annual payment, the service ends when the paid year ends.' },
