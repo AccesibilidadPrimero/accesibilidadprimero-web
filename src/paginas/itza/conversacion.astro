@@ -1,0 +1,262 @@
+---
+/* ---------------------------------------------------------------------------
+   La landing conversacional de Itza (03/12/2026). Johnny: «que en vez de
+   ser una landing, sea la misma Itza guiándote en su propio producto… una
+   pantalla con la pastilla de Itza abajo, el logotipo arriba a la
+   izquierda, a la derecha los idiomas». Y: «tiene que ser así, 100% real
+   como sería el producto en tu web».
+
+   Por eso la interfaz es la de Itza en Contacto (src/paginas/contacto.astro),
+   copiada tal cual: la barra oscura con la carita y el micrófono, las
+   pastillas, la ventana con «En línea», las burbujas moradas y la firma. Si
+   cambia allí, hay que cambiarla aquí (hasta que el plugin nuevo la dé como
+   componente).
+
+   · El saludo, escrito letra a letra (con movimiento reducido, entero). El
+     h1 lleva el texto completo para el lector de pantalla; lo que se teclea
+     va aria-hidden.
+   · Las pastillas responden con el guion (guion.ts): textos del estudio.
+   · Lo escrito a mano va a la IA de la demo (/api/chat).
+   · Sin JS: el saludo y la lista de temas con sus respuestas, en texto.
+   --------------------------------------------------------------------------- */
+import '../../styles/fonts.css';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import logoItza from '../../assets/productos/itza-logo.png';
+import iconoAP from '../../assets/estudio/icono.svg';
+import { LANGS, LANG_CODE, LANG_NAME, type Lang } from '../../i18n/config';
+import { GUION } from './guion';
+
+interface Props { lang: 'es' }
+const { lang } = Astro.props;
+const G = GUION[lang];
+const raiz = (l: Lang) => (l === 'es' ? '/' : `/${l}/`);
+const LOGO = `<img class="logo-itza" src="${logoItza.src}" alt="Itza" width="968" height="341" />`;
+const conLogo = (s: string) => s.replace(/Itza/g, LOGO);
+const datos = JSON.stringify({ ...G, lang });
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{G.titulo}</title>
+    <meta name="description" content={G.descripcion} />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="saltar" href="#itza-pregunta">{G.saltar}</a>
+    <header class="cabeza">
+      <a class="cabeza__marca" href={raiz(lang)}><img src={logoItza.src} alt={G.inicio} width="968" height="341" /></a>
+      <nav aria-label={G.idioma}>
+        <ul class="idiomas">
+          {LANGS.map((l) => (
+            <li><a href={raiz(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}><span aria-hidden="true">{LANG_CODE[l]}</span><span class="sr-only">{LANG_NAME[l]}</span></a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <main class="itza" data-foco-contorno data-itza-producto={datos}>
+      <h1 class="saludo" data-itza-saludo>
+        <span class="sr-only">{G.saludo}</span>
+        <span aria-hidden="true" data-itza-tecleo></span><span class="cursor" aria-hidden="true" data-itza-cursor></span>
+      </h1>
+
+      {/* Sin JS: el guion entero, en texto. */}
+      <noscript>
+        <div class="sin-js">
+          {Object.values(G.temas).map((t) => (
+            <section><h2>{t.pregunta}</h2>{t.respuesta.map((r) => <p>{r}</p>)}</section>
+          ))}
+        </div>
+      </noscript>
+
+      <div id="itza-panel" class="itza-chat" hidden>
+        <div class="itza-chat__cabeza">
+          <span class="itza-chat__icono"><img src={iconoAP.src} width={iconoAP.width} height={iconoAP.height} alt="" /></span>
+          <div class="itza-chat__info"><p class="itza-chat__estado"><span class="itza-chat__punto"></span>{G.enLinea}</p></div>
+          <button type="button" class="itza-chat__cerrar" data-itza-cerrar>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            <span class="sr-only">{G.cerrar}</span>
+          </button>
+        </div>
+        <div class="itza-chat__mensajes" role="log" aria-label={G.conversacion} tabindex="0" data-itza-log></div>
+        <div class="itza-chat__rapidas" role="group" data-itza-rapidas hidden></div>
+        <form class="itza-chat__fila" data-itza-fila novalidate>
+          <label for="itza-mensaje" class="sr-only">{G.barra}</label>
+          <input id="itza-mensaje" type="text" maxlength="600" autocomplete="off" placeholder={G.escribe} class="itza-chat__entrada" />
+          <button type="button" class="itza-voz" data-itza-voz hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+            <span class="sr-only" data-itza-voz-texto>{G.hablar}</span>
+          </button>
+          <button type="submit" class="itza-chat__enviar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" /></svg>
+            <span class="sr-only">{G.responder}</span>
+          </button>
+        </form>
+        <p class="itza-chat__firma" set:html={conLogo(G.marca)} />
+      </div>
+
+      <ul class="itza-opciones" data-itza-opciones aria-label={G.barra} hidden></ul>
+
+      <form class="itza-barra" data-itza-barra novalidate>
+        <span class="itza-barra__icono" aria-hidden="true">🙂</span>
+        <label for="itza-pregunta" class="sr-only">{G.barra}</label>
+        <input id="itza-pregunta" type="text" maxlength="600" autocomplete="off" placeholder={G.barra} class="itza-barra__entrada" />
+        <button type="button" class="itza-voz itza-voz--barra" data-itza-voz hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+          <span class="sr-only" data-itza-voz-texto>{G.hablar}</span>
+        </button>
+        <button type="submit" class="itza-barra__enviar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" /></svg>
+          <span class="sr-only">{G.responder}</span>
+        </button>
+      </form>
+    </main>
+    <script>import '../../scripts/itza-producto';</script>
+  </body>
+</html>
+
+<style>
+  /* La página: menta, como Contacto; Itza, con su interfaz. Contrastes: Ink
+     sobre menta, el de la web; los de Itza, medidos en contacto.astro. */
+  :global(body) { margin: 0; background: var(--mint); color: var(--ink, #1a1a2e); font-family: 'Instrument Sans', system-ui, sans-serif; }
+  .saltar { position: absolute; left: 16px; top: -100px; z-index: 10; padding: 10px 16px; background: #1a1a2e; color: #fff; border-radius: 8px; }
+  .saltar:focus { top: 16px; }
+  .cabeza { position: fixed; inset: 0 0 auto 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px max(5vw, 16px); }
+  .cabeza__marca { display: inline-flex; align-items: center; min-block-size: 44px; }
+  .cabeza__marca img { block-size: 32px; inline-size: auto; }
+  .idiomas { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .idiomas a { display: inline-grid; place-items: center; min-inline-size: 44px; min-block-size: 44px; color: inherit; text-decoration: none; font-size: 18px; }
+  .idiomas a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .idiomas a:focus-visible, .cabeza__marca:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 2px; border-radius: 4px; }
+
+  .itza {
+    --itza-fondo: #1a1a2e; --itza-acento: #5b4fcf; --itza-acento-oscuro: #3d33a0;
+    --itza-burbuja: #efedfa; --itza-texto: #222; --itza-suave: #555;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px;
+    min-block-size: 100svh; box-sizing: border-box; padding: 88px max(5vw, 16px) 24px;
+  }
+  .itza p { margin: 0; }
+  .saludo {
+    flex: 1; display: flex; align-items: center; margin: 0; max-inline-size: 16ch; text-align: center;
+    font-size: clamp(36px, 5.4vw, 72px); line-height: 1.06; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance;
+  }
+  .saludo[hidden] { display: none; }
+  .saludo > span[data-itza-tecleo] { display: contents; }
+  .cursor { display: inline-block; inline-size: 0.06em; block-size: 0.85em; margin-inline-start: 0.04em; background: currentColor; vertical-align: -0.06em; }
+  @media (prefers-reduced-motion: no-preference) { .cursor { animation: parpadeo 1s steps(1) infinite; } }
+  @keyframes parpadeo { 50% { opacity: 0; } }
+  .cursor.fuera { display: none; }
+  .sin-js { max-inline-size: 760px; display: grid; gap: 24px; }
+  .sin-js h2 { font-size: 22px; margin: 0 0 8px; }
+  .sin-js p { margin: 0 0 8px; }
+  :global(html.js) .sin-js { display: none; }
+
+  /* ---- De aquí abajo, la interfaz de Itza, igual que en contacto.astro ---- */
+  .itza :global(.logo-itza) { display: inline-block; block-size: 0.95em; inline-size: auto; vertical-align: -0.1em; }
+  .itza-opciones {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    inline-size: 100%; max-inline-size: 560px; margin: 0; padding: 0; list-style: none;
+  }
+  .itza-opciones[hidden] { display: none; }
+  .itza-opciones :global(.itza-opcion) {
+    display: inline-flex; align-items: center; min-block-size: 44px; box-sizing: border-box;
+    padding: 6px 16px; border: 1.5px solid var(--itza-acento); border-radius: 999px; background: #fff;
+    color: var(--itza-acento-oscuro); font: inherit; font-size: 16px; line-height: 1.3; text-decoration: none; cursor: pointer;
+  }
+  .itza-opciones :global(.itza-opcion:hover) { background: var(--itza-acento); color: #fff; }
+  .itza-opciones :global(.itza-opcion:focus-visible) { outline: 2px solid var(--itza-fondo); outline-offset: 2px; }
+
+  .itza-barra {
+    display: flex; align-items: center; gap: 10px; inline-size: 100%; max-inline-size: 560px; box-sizing: border-box;
+    padding: 8px 8px 8px 20px; border-radius: 999px; background: var(--itza-fondo);
+    box-shadow: 0 8px 28px rgba(26, 26, 46, 0.28);
+  }
+  .itza-barra[hidden] { display: none; }
+  .itza-barra:focus-within { outline: 3px solid var(--itza-fondo); outline-offset: 4px; }
+  .itza-barra__icono { flex: none; font-size: 1.6rem; line-height: 1; }
+  .itza-barra__entrada { flex: 1; min-inline-size: 0; min-block-size: 44px; padding: 0 4px; border: 0; background: none; color: #fff; font: inherit; font-size: 18px; }
+  .itza-barra__entrada::placeholder { color: rgba(255, 255, 255, 0.72); opacity: 1; }
+  .itza-barra__entrada:focus { outline: none; }
+  .itza-barra__enviar {
+    flex: none; display: grid; place-items: center; inline-size: 52px; block-size: 52px; padding: 0; border: 0; border-radius: 50%;
+    background: var(--itza-acento); color: #fff; cursor: pointer;
+  }
+  .itza-barra__enviar:hover { background: var(--itza-acento-oscuro); }
+  .itza-barra__enviar:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .itza-barra.con-voz:not(.con-texto) .itza-barra__enviar, .itza-barra.con-texto .itza-voz--barra { display: none; }
+  @media (max-width: 479px) {
+    .itza-barra { gap: 6px; padding: 6px 6px 6px 12px; }
+    .itza-barra__icono { font-size: 1.25rem; }
+    .itza-barra__entrada { font-size: 16px; padding: 0 2px; }
+    .itza-barra__enviar, .itza-voz--barra { inline-size: 44px; block-size: 44px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .itza-barra { transition: transform 0.2s, box-shadow 0.2s; }
+    .itza-barra:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(26, 26, 46, 0.32); }
+  }
+
+  .itza-chat {
+    display: flex; flex-direction: column; inline-size: 100%; max-inline-size: 560px; box-sizing: border-box;
+    background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 48px rgba(0, 0, 0, 0.18);
+    color: var(--itza-texto); font-size: 16px; line-height: 1.5;
+  }
+  .itza-chat[hidden] { display: none; }
+  .itza-chat__cabeza { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--itza-fondo); color: #fff; }
+  .itza-chat__icono { flex: none; display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%; background: #fff; }
+  .itza-chat__icono img { inline-size: 26px; block-size: auto; }
+  .itza-chat__info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .itza-chat__estado { display: flex; align-items: center; gap: 8px; color: #8ff0b4; font-size: 16px; }
+  .itza-chat__punto { inline-size: 10px; block-size: 10px; border-radius: 50%; background: #8ff0b4; }
+  .itza-chat__cerrar { flex: none; display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 0; border-radius: 8px; background: none; color: #fff; cursor: pointer; }
+  .itza-chat__cerrar:hover { background: rgba(255, 255, 255, 0.12); }
+  .itza-chat__cerrar:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .itza-chat__mensajes { display: flex; flex-direction: column; gap: 10px; padding: 16px; min-block-size: 160px; max-block-size: 52svh; overflow-y: auto; }
+  .itza-chat__mensajes:focus-visible { outline: 2px solid var(--itza-acento); outline-offset: -2px; }
+  .itza-chat__mensajes > :global(*) { flex-shrink: 0; }
+  .itza-chat__mensajes :global(p) {
+    margin: 0; max-inline-size: 82%; padding: 10px 14px; border-radius: 12px; overflow-wrap: anywhere;
+    background: var(--itza-burbuja); color: var(--itza-texto); border: 1px solid rgba(0, 0, 0, 0.06); border-end-start-radius: 4px;
+  }
+  .itza-chat__mensajes :global(p.tu) { align-self: flex-end; background: var(--itza-acento); color: #fff; border-color: transparent; border-end-start-radius: 12px; border-end-end-radius: 4px; }
+  .itza-chat__mensajes :global(p.escribiendo) { display: flex; gap: 5px; align-items: center; padding: 14px 16px; }
+  .itza-chat__mensajes :global(.punto) { inline-size: 7px; block-size: 7px; border-radius: 50%; background: #767676; }
+  @media (prefers-reduced-motion: no-preference) {
+    .itza-chat__mensajes :global(.punto) { animation: itza-salto 0.9s infinite; }
+    .itza-chat__mensajes :global(.punto:nth-of-type(2)) { animation-delay: 0.15s; }
+    .itza-chat__mensajes :global(.punto:nth-of-type(3)) { animation-delay: 0.3s; }
+  }
+  @keyframes itza-salto { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+  .itza-chat__rapidas { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+  .itza-chat__rapidas[hidden] { display: none; }
+  .itza-chat__rapidas :global(button), .itza-chat__rapidas :global(a) {
+    display: inline-flex; align-items: center; min-block-size: 44px; box-sizing: border-box; padding: 6px 16px; border: 1.5px solid var(--itza-acento); border-radius: 999px;
+    background: #fff; color: var(--itza-acento-oscuro); font: inherit; font-size: 16px; text-decoration: none; cursor: pointer;
+  }
+  .itza-chat__rapidas :global(button:hover), .itza-chat__rapidas :global(a:hover) { background: var(--itza-acento); color: #fff; }
+  .itza-chat__rapidas :global(button:focus-visible), .itza-chat__rapidas :global(a:focus-visible) { outline: 2px solid var(--itza-acento-oscuro); outline-offset: 2px; }
+  .itza-chat__fila { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-block-start: 1px solid #eee; }
+  .itza-chat__entrada { flex: 1; min-inline-size: 0; min-block-size: 44px; box-sizing: border-box; padding: 9px 16px; border: 1px solid #8a8a8a; border-radius: 999px; font: inherit; color: var(--itza-texto); background: #fff; }
+  .itza-chat__entrada::placeholder { color: #6b6b6b; }
+  .itza-chat__entrada:focus { outline: 2px solid var(--itza-acento); outline-offset: 1px; border-color: var(--itza-acento); }
+  .itza-chat__enviar { flex: none; display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--itza-acento); color: #fff; cursor: pointer; }
+  .itza-chat__enviar:hover { background: var(--itza-acento-oscuro); }
+  .itza-chat__enviar:focus-visible { outline: 2px solid var(--itza-acento-oscuro); outline-offset: 2px; }
+  .itza-voz { flex: none; display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 2px solid var(--itza-acento); border-radius: 50%; background: #fff; color: var(--itza-acento); cursor: pointer; }
+  .itza-voz[hidden] { display: none; }
+  .itza-voz:focus-visible { outline: 2px solid var(--itza-acento-oscuro); outline-offset: 2px; }
+  .itza-voz--barra { inline-size: 52px; block-size: 52px; border-color: rgba(255, 255, 255, 0.72); background: none; color: #fff; }
+  .itza-voz--barra:focus-visible { outline-color: #fff; }
+  .itza-voz.escuchando { background: var(--itza-acento); border-color: var(--itza-acento); color: #fff; }
+  .itza-chat__firma { padding: 8px; border-block-start: 1px solid #f0f0f0; text-align: center; font-size: 13px; color: #6b6b6b; }
+  .itza-chat__firma :global(.logo-itza) { filter: grayscale(1) opacity(0.7); }
+  @media (forced-colors: active) { .itza-barra, .itza-chat, .itza-chat__enviar { border: 1px solid ButtonText; } }
+</style>
