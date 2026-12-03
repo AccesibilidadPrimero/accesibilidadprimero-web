@@ -91,6 +91,10 @@ async function chat(request: Request, env: Env): Promise<Response> {
     modelo: env.ITZA_MODELO || MODELO_ITZA,
     sistema: `${SISTEMA}\n\nLa página está en ${IDIOMA[datos.lang]}; si la persona escribe en otro de los tres idiomas, responde en el suyo.`,
     mensajes: datos.mensajes,
+    /* 1.000, no los 400 por defecto: con 400 las respuestas salían cortadas
+       a media frase (prueba en vivo, 04/12/2026). El prompt ya pide que
+       sean cortas; esto es solo el techo. */
+    maxTokens: 1000,
   });
   if (!texto) return json({ error: 'api' }, 502);
   return json({ reply: texto });
