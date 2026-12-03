@@ -56,7 +56,7 @@ export const GUION: { es: Guion } = {
       que: {
         pregunta: '¿Qué haces?',
         respuesta: [
-          'Contesto a la gente que entra en la web de tu organización y tiene una duda: cómo apuntarse, qué horario tenéis, si quedan plazas, si hay becas.',
+          'Contesto a las personas que entran en la web de tu organización y tiene una duda: cómo apuntarse, qué horario tenéis, si quedan plazas, si hay becas.',
           'Seguro que en tu equipo respondéis esas mismas preguntas muchas veces a la semana. Yo las contesto a cualquier hora, con vuestra información, y así tenéis más tiempo para lo demás.',
           'Y cuando algo no lo sé, no me lo invento: lo digo y doy vuestro contacto.',
         ],
@@ -74,7 +74,7 @@ export const GUION: { es: Guion } = {
         pregunta: '¿Cómo me usaríais?',
         respuesta: [
           'Hay dos maneras, según lo que necesites.',
-          'Si lo que quieres es que la gente os escriba mejor, me pones en tu página de contacto en lugar del formulario. Pregunto qué necesita la persona, con opciones como estas para que escriba poco, y te llega su mensaje ordenado. Es Itza Contacto.',
+          'Si lo que quieres es que las personas os escriban mejor, me pones en tu página de contacto en lugar del formulario. Pregunto qué necesita la persona, con opciones como estas para que escriba poco, y te llega su mensaje ordenado. Es Itza Contacto.',
           'Si además quieres que resuelva dudas, estoy en todas las páginas, como ahora, contestando sobre todo vuestro contenido. Y te cuento qué preguntas no supe responder, para que podáis completarlo. Es Itza en toda la web, y lleva también la de contacto.',
         ],
         siguen: ['precio', 'como', 'accesible'],
@@ -109,7 +109,7 @@ export const GUION: { es: Guion } = {
         pregunta: '¿Qué cuenta como conversación?',
         respuesta: [
           'Cada vez que alguien habla conmigo, de la primera pregunta a la última. No cuenta cada mensaje.',
-          'Si algún mes pasáis de 1.000, las de más van a 0,01 € cada una. Sería una buena señal: mucha gente os está buscando.',
+          'Si algún mes pasáis de 1.000, las de más van a 0,01 € cada una. Sería una buena señal: muchas personas os están buscando.',
         ],
         siguen: ['actualizar', 'datos', 'demo'],
       },
