@@ -1,5 +1,5 @@
 /**
- * Worker · itza.accesibilidadprimero.eu (07/11/2026)
+ * Worker · itza.accesibilidadprimero.com (07/11/2026; en el .com desde el 03/12/2026)
  *
  * Sirve la landing de Itza (dist-itza/, que escribe scripts/itza.mjs) y una
  * sola ruta con servidor: POST /api/chat, la demo. La demo hace lo mismo que

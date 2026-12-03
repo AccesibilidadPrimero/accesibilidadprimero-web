@@ -5,7 +5,7 @@
    Astro construye la landing con la web, en dist/itza/, para que use los
    mismos tokens, componentes y comprobaciones. Este script:
      1. la saca a dist-itza/, con lo que su Worker sirve en la raíz de
-        itza.accesibilidadprimero.eu (wrangler.itza.toml);
+        itza.accesibilidadprimero.com (wrangler.itza.toml, desde el 03/12/2026);
      2. copia solo los archivos que esas páginas piden: los de _astro/ que
         nombra su HTML o su CSS, las fuentes, los iconos y los vídeos;
      3. escribe su _headers (noindex mientras el .eu sea provisional, igual
