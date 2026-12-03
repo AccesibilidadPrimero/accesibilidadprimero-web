@@ -131,7 +131,12 @@ const jsonLd = datos ? JSON.stringify(datos).replace(/</g, '\\u003c') : '';
           resultado de Google que no sea la portada: solo `/`.
         · Ni atrás/adelante ni recargar: solo una navegación nueva.
         · Ni robots ni las comprobaciones del repo (navigator.webdriver): ven
-          la portada tal cual y llegan al resto por hreflang.
+          la portada tal cual y llegan al resto por hreflang. El robot de
+          Google NO activa webdriver y renderiza con el navegador en inglés:
+          hasta el 03/12/2026 lo mandábamos de / a /en/, y Search Console
+          acabó dando /en/ por copia de / («Google ha elegido una versión
+          canónica diferente»). Por eso también se mira el agente: cualquier
+          robot, buscador o herramienta de Google se queda en /.
         · `replace`, no `assign`: la portada castellana no queda en el
           historial, así que «Atrás» no devuelve a una página que rebota.
           Los parámetros (utm_source, ref) viajan con la redirección para que
@@ -142,6 +147,7 @@ const jsonLd = datos ? JSON.stringify(datos).replace(/</g, '\\u003c') : '';
         (function () {
           try {
             if (location.pathname !== '/' || navigator.webdriver || document.prerendering) return;
+            if (/bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
             var nav = performance.getEntriesByType('navigation')[0];
             if (nav && nav.type !== 'navigate') return;
             if (document.referrer && new URL(document.referrer).host === location.host) return;

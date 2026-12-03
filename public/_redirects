@@ -44,6 +44,14 @@
 /politica-de-privacidad/  /privacidad/  301
 /formulario/  /contacto/  301
 
+# ── Search Console, 03/12/2026: 404 rastreados a finales de noviembre ──
+# Dos direcciones de un artículo sobre Atkinson Hyperlegible Next que nunca
+# existieron en esta web (Google las encontró enlazadas fuera) y un enlace
+# cortado a la guía. Van al artículo y a la guía que sí existen.
+/atkinson-hyperlegible-next-la-tipografia-accesible-que-elegimos-para-nuestra-web/  /blog/tipografia-accesible-atkinson-hyperlegible/  301
+/por-que-elegimos-atkinson-hyperlegible-next-para-nuestra-web-y-que-aprendimos-en-el-proceso/  /blog/tipografia-accesible-atkinson-hyperlegible/  301
+/que-hace-una  /que-hace-una-web-accesible/  301
+
 # ── Páginas de autor de WordPress (Search Console, 16/11/2026: seguían dando 404) ──
 /author/johnny-vigas/  /estudio/  301
 /author/vigasestiudio/  /estudio/  301
@@ -59,6 +67,10 @@
 # del WordPress en catalán e inglés van a su página traducida. ──
 /ca/inici/  /ca/  301
 /en/home/  /en/  301
+/en/home  /en/  301
+/ca/inici  /ca/  301
+/contacte/  /ca/contacte/  301
+/contacte  /ca/contacte/  301
 /ca/formulari/  /ca/contacte/  301
 /en/form/  /en/contact/  301
 /en/form  /en/contact/  301
