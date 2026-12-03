@@ -27,9 +27,14 @@ const navegador = await chromium.launch(existsSync(ejecutable) ? { executablePat
 const comprobaciones = [];
 const anota = (ok, texto) => { comprobaciones.push({ ok, texto }); console.log(`${ok ? '✓' : '✗'} ${texto}`); };
 
+/* El Chromium de las pruebas se anuncia como «HeadlessChrome», y el script
+   no redirige a nada que parezca un robot: el visitante lleva el agente de
+   un Chrome normal. */
+const CHROME = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
 /** Un visitante con estos idiomas y sin webdriver. */
-async function visitante(languages, { webdriver = false, userAgent } = {}) {
-  const ctx = await navegador.newContext({ locale: languages[0], ...(userAgent ? { userAgent } : {}) });
+async function visitante(languages, { webdriver = false, userAgent = CHROME } = {}) {
+  const ctx = await navegador.newContext({ locale: languages[0], userAgent });
   await ctx.addInitScript(({ languages, webdriver }) => {
     Object.defineProperty(Navigator.prototype, 'languages', { get: () => languages });
     Object.defineProperty(Navigator.prototype, 'language', { get: () => languages[0] });
