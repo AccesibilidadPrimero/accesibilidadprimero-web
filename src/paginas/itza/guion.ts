@@ -56,7 +56,7 @@ export const GUION: { es: Guion } = {
       que: {
         pregunta: '¿Qué haces?',
         respuesta: [
-          'Contesto a las personas que entran en la web de tu organización y tiene una duda: cómo apuntarse, qué horario tenéis, si quedan plazas, si hay becas.',
+          'Contesto a las personas que entran en la web de tu organización y tienen una duda: cómo apuntarse, qué horario tenéis, si quedan plazas, si hay becas.',
           'Seguro que en tu equipo respondéis esas mismas preguntas muchas veces a la semana. Yo las contesto a cualquier hora, con vuestra información, y así tenéis más tiempo para lo demás.',
           'Y cuando algo no lo sé, no me lo invento: lo digo y doy vuestro contacto.',
         ],
