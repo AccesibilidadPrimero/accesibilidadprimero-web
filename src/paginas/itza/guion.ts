@@ -50,8 +50,8 @@ export const GUION: { es: Guion } = {
     marca: 'Itza · Accesibilidad Primero',
     idioma: 'Idioma', saltar: 'Salta a la conversación', inicio: 'Itza, inicio',
     /* Tras una pregunta escrita a mano, lo que aún no se ha visto. */
-    libre: ['precio', 'versiones', 'demo'],
-    inicioTemas: ['que', 'versiones', 'precio', 'como', 'accesible'],
+    libre: ['web', 'contacto', 'demo'],
+    inicioTemas: ['que', 'web', 'contacto', 'precio', 'accesible'],
     temas: {
       que: {
         pregunta: '¿Qué haces?',
@@ -74,7 +74,7 @@ export const GUION: { es: Guion } = {
           'Por ejemplo, alguien me escribe: “¿Quedan plazas en el curso de inglés de enero?”. Le digo si hay plazas, el horario, el precio y cómo apuntarse, y si quiere hablar con secretaría, os paso su mensaje.',
           'Así el teléfono de secretaría descansa un poco.',
         ],
-        siguen: ['versiones', 'precio', 'sectores'],
+        siguen: ['web', 'contacto', 'sectores'],
       },
       congreso: {
         pregunta: 'Un congreso',
@@ -83,7 +83,7 @@ export const GUION: { es: Guion } = {
           'Por ejemplo: “Soy estudiante, ¿qué tarifa me toca y hasta cuándo puedo enviar mi comunicación?”. Le respondo con su tarifa, la fecha límite y dónde se inscribe, sin que tenga que leerse toda la web.',
           'Y en inglés, si quien pregunta viene de fuera.',
         ],
-        siguen: ['versiones', 'precio', 'sectores'],
+        siguen: ['web', 'contacto', 'sectores'],
       },
       ong: {
         pregunta: 'Una ONG',
@@ -92,7 +92,7 @@ export const GUION: { es: Guion } = {
           'Por ejemplo: “Me gustaría hacer voluntariado los fines de semana, ¿cómo empiezo?”. Le cuento qué programas hay, qué se necesita y le ofrezco dejar sus datos para que el equipo le llame.',
           'A quien llega con una urgencia, le doy enseguida el teléfono o el lugar donde atendéis.',
         ],
-        siguen: ['versiones', 'precio', 'sectores'],
+        siguen: ['web', 'contacto', 'sectores'],
       },
       cultural: {
         pregunta: 'Una asociación cultural',
@@ -101,7 +101,7 @@ export const GUION: { es: Guion } = {
           'Por ejemplo: “¿El taller de cerámica del sábado es para principiantes?”. Le explico a quién va dirigido, el horario y cómo apuntarse, y si es socia, si tiene descuento.',
           'Vosotros seguís con la programación, y yo atiendo las dudas.',
         ],
-        siguen: ['versiones', 'precio', 'sectores'],
+        siguen: ['web', 'contacto', 'sectores'],
       },
       fundacion: {
         pregunta: 'Una fundación',
@@ -109,7 +109,7 @@ export const GUION: { es: Guion } = {
           'Una fundación suele tener varios públicos a la vez: quien busca una beca o una ayuda, quien quiere colaborar y quien quiere conocer vuestro trabajo.',
           'Por ejemplo: “¿Cuándo se abre la convocatoria de becas y qué documentos necesito?”. Le doy las fechas, los requisitos y el enlace a las bases, y si tiene un caso especial, os paso su consulta.',
         ],
-        siguen: ['versiones', 'precio', 'sectores'],
+        siguen: ['web', 'contacto', 'sectores'],
       },
       publica: {
         pregunta: 'Un ayuntamiento o entidad pública',
@@ -118,7 +118,7 @@ export const GUION: { es: Guion } = {
           'Por ejemplo: “¿Cómo pido la tarjeta de aparcamiento para personas con movilidad reducida?”. Le explico los pasos, qué documentos llevar y dónde se presenta, en lenguaje claro.',
           'Y estoy hecha con las WCAG 2.2 en el nivel AA, el que la ley pide a las webs públicas.',
         ],
-        siguen: ['versiones', 'precio', 'sectores'],
+        siguen: ['web', 'contacto', 'sectores'],
       },
       otro: {
         pregunta: 'Otro tipo',
@@ -126,24 +126,33 @@ export const GUION: { es: Guion } = {
         siguen: [],
       },
       para: {
-        pregunta: '¿Es para mi organización?',
+        pregunta: 'Para qué organizaciones',
         respuesta: [
           'Si sois una asociación, una fundación, una ONG, un centro educativo o un proyecto cultural, probablemente sí.',
           'Estoy pensada para equipos pequeños que reciben muchas preguntas y no tienen a nadie dedicado solo a contestarlas. ¿Te suena?',
         ],
-        siguen: ['versiones', 'como', 'precio'],
+        siguen: ['web', 'contacto', 'precio'],
       },
-      versiones: {
-        pregunta: '¿Cómo me usaríais?',
+      web: {
+        pregunta: 'Que conteste dudas en toda la web',
         respuesta: [
-          'Hay dos maneras, según lo que necesites.',
-          'Si lo que quieres es que las personas os escriban mejor, me pones en tu página de contacto en lugar del formulario. Pregunto qué necesita la persona, con opciones como estas para que escriba poco, y te llega su mensaje ordenado. Es Itza Contacto.',
-          'Si además quieres que resuelva dudas, estoy en todas las páginas, como ahora, contestando sobre todo vuestro contenido. Y te cuento qué preguntas no supe responder, para que podáis completarlo. Es Itza en toda la web, y lleva también la de contacto.',
+          'Me quedo en todas las páginas, en una barra como esta, y contesto sobre todo vuestro contenido: horarios, inscripciones, servicios, ayudas.',
+          'Cada mes os cuento qué preguntas no supe responder, para que podáis completar la información. Y si alguien quiere hablar con el equipo, os paso su mensaje.',
+          'Es Itza en toda la web: 36 € al mes más IVA, y lleva también la versión de contacto.',
         ],
-        siguen: ['precio', 'como', 'accesible'],
+        siguen: ['puesta', 'contacto', 'demo'],
+      },
+      contacto: {
+        pregunta: 'Que ordene los mensajes de contacto',
+        respuesta: [
+          'Me pongo en vuestra página de contacto, en lugar del formulario. Pregunto qué necesita la persona, con opciones para que escriba poco, como estoy haciendo contigo.',
+          'A vosotros os llega cada mensaje ordenado, con lo que busca y sus datos, y podéis responder más rápido.',
+          'Es Itza Contacto: 19 € al mes más IVA.',
+        ],
+        siguen: ['puesta', 'web', 'demo'],
       },
       precio: {
-        pregunta: '¿Cuánto cuesta?',
+        pregunta: 'Ver precios',
         respuesta: [
           'Itza Contacto cuesta 19 € al mes más IVA. Itza en toda la web, 36 €. Si pagáis el año entero, 228 € o 432 €.',
           'En las dos entran hasta 1.000 conversaciones al mes. Para que te hagas una idea, una asociación pequeña suele tener unas 100.',
@@ -152,7 +161,7 @@ export const GUION: { es: Guion } = {
         siguen: ['puesta', 'permanencia', 'conversacion'],
       },
       puesta: {
-        pregunta: '¿Qué hacéis para ponerla en marcha?',
+        pregunta: 'Cómo la ponemos en marcha',
         respuesta: [
           'Empezamos con una videollamada para entender qué preguntas os llegan y qué queréis que conteste.',
           'Después leo vuestra web, el equipo prepara lo que tengo que saber y lo repasáis con calma. Configuramos mi nombre, vuestros colores y el mensaje de bienvenida, y me probamos con teclado y lector de pantalla antes de publicar.',
@@ -161,7 +170,7 @@ export const GUION: { es: Guion } = {
         siguen: ['permanencia', 'como', 'demo'],
       },
       permanencia: {
-        pregunta: '¿Tengo que quedarme un año?',
+        pregunta: 'Permanencia y baja',
         respuesta: [
           'Es lo que pedimos, porque la puesta en marcha va incluida y es el trabajo más grande.',
           'Si necesitas darme de baja antes, solo pagas la parte de la puesta en marcha que falta. Sin más letra pequeña.',
@@ -169,7 +178,7 @@ export const GUION: { es: Guion } = {
         siguen: ['conversacion', 'actualizar', 'demo'],
       },
       conversacion: {
-        pregunta: '¿Qué cuenta como conversación?',
+        pregunta: 'Qué cuenta como conversación',
         respuesta: [
           'Cada vez que alguien habla conmigo, de la primera pregunta a la última. No cuenta cada mensaje.',
           'Si algún mes pasáis de 1.000, las de más van a 0,01 € cada una. Sería una buena señal: muchas personas os están buscando.',
@@ -177,7 +186,7 @@ export const GUION: { es: Guion } = {
         siguen: ['actualizar', 'datos', 'demo'],
       },
       como: {
-        pregunta: '¿Es complicado?',
+        pregunta: 'Sin equipo técnico',
         respuesta: [
           'Para vosotros, no. No necesitáis a nadie técnico.',
           'Nos dais la dirección de vuestra web, yo la leo, y el equipo de Accesibilidad Primero lo prepara y lo instala. Vosotros solo repasáis que lo que digo sea correcto.',
@@ -185,7 +194,7 @@ export const GUION: { es: Guion } = {
         siguen: ['actualizar', 'idiomas', 'precio'],
       },
       actualizar: {
-        pregunta: '¿Y si cambia mi web?',
+        pregunta: 'Si cambia vuestra web',
         respuesta: [
           'No leo vuestra web en tiempo real, así que cuando cambiáis algo importante nos lo decís y lo pongo al día.',
           'Una actualización de hasta 10 páginas cuesta 60 €. Si la web es nueva o cambia entera, 180 €.',
@@ -193,7 +202,7 @@ export const GUION: { es: Guion } = {
         siguen: ['datos', 'accesible', 'demo'],
       },
       accesible: {
-        pregunta: '¿Eres accesible?',
+        pregunta: 'Accesible para todas las personas',
         respuesta: [
           'Es lo primero que se pensó al diseñarme. Un chat que solo funciona con ratón deja fuera justo a quien más necesita ayuda.',
           'Me puedes usar entera con teclado, el lector de pantalla anuncia cada respuesta, me puedes hablar y escuchar, y si prefieres menos movimiento, lo respeto. Estoy hecha con las WCAG 2.2 AA y probada antes de publicarme.',
@@ -201,12 +210,12 @@ export const GUION: { es: Guion } = {
         siguen: ['idiomas', 'datos', 'demo'],
       },
       idiomas: {
-        pregunta: '¿Hablas otros idiomas?',
+        pregunta: 'En tres idiomas',
         respuesta: ['Contesto por escrito en castellano, catalán o inglés, en el idioma en que me escriban. Hablando, de momento en castellano.'],
         siguen: ['datos', 'precio', 'demo'],
       },
       datos: {
-        pregunta: '¿Qué pasa con los datos?',
+        pregunta: 'Privacidad y datos',
         respuesta: [
           'Para contestar, envío la pregunta a la IA de Anthropic a través del servidor del estudio. No guardo las conversaciones.',
           'Solo cuando alguien quiere que le escribáis, os llega su nombre, su correo y lo que me ha contado.',
@@ -214,7 +223,7 @@ export const GUION: { es: Guion } = {
         siguen: ['precio', 'demo'],
       },
       demo: {
-        pregunta: 'Quiero verlo en mi web',
+        pregunta: 'Verlo en mi web',
         respuesta: [
           'Me alegra. Lo más fácil es que hables un rato con el equipo y te enseñen cómo quedaría en vuestra web.',
           'Puedes escribirles o reservar directamente una llamada de 20 minutos.',
