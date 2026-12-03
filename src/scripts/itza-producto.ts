@@ -49,6 +49,7 @@ function iniciar() {
     return b;
   };
   const pendientes = (ids: string[]) => {
+    if (ids.length === 0) return [];
     let lista = ids.filter((k) => !vistos.has(k));
     if (lista.length < 2) lista = Object.keys(G.temas).filter((k) => !vistos.has(k) && k !== 'demo').slice(0, 2).concat(vistos.has('demo') ? [] : ['demo']);
     return lista;
@@ -109,7 +110,7 @@ function iniciar() {
     if (ocupado) return;
     ocupado = true;
     const t = G.temas[k];
-    vistos.add(k);
+    if (k !== 'sectores') vistos.add(k);
     abrir();
     rapidas.hidden = true;
     linea(t.pregunta, 'tu');
