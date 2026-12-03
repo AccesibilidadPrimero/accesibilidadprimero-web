@@ -14,10 +14,14 @@ name = "itza"
 compatibility_date = "2026-10-01"
 main = "itza-worker/index.ts"
 
-# El subdominio lo da de alta el propio despliegue: el dominio
-# accesibilidadprimero.eu tiene que estar en la misma cuenta de Cloudflare.
+# El subdominio lo da de alta el propio despliegue (custom_domain): la zona
+# accesibilidadprimero.com está en la misma cuenta de Cloudflare.
+# Johnny, 03/12/2026: la landing va en itza.accesibilidadprimero.com, no en el
+# .eu (que nunca llegó a publicarse), y sustituye a la landing antigua de
+# Webempresa. Antes del primer despliegue hay que borrar el registro DNS
+# `itza` que apuntaba a Webempresa: si existe, el dominio no se puede añadir.
 routes = [
-  { pattern = "itza.accesibilidadprimero.eu", custom_domain = true },
+  { pattern = "itza.accesibilidadprimero.com", custom_domain = true },
 ]
 
 [assets]

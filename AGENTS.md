@@ -494,7 +494,10 @@ disciplina personal a las once de la noche.
   pasaron a tablas de verdad; las infografías se irán rehaciendo en HTML.
   Ninguna imagen nueva entra con texto.
 
-- **Landing de Itza (07/11/2026): itza.accesibilidadprimero.eu.** Se
+- **Landing de Itza (07/11/2026): itza.accesibilidadprimero.com** (en el .com
+  desde el 03/12/2026: el .eu nunca llegó a publicarse y la landing antigua
+  de Webempresa, que nombraba a Off Escuela y tenía las imágenes rotas,
+  queda sustituida). Se
   construye con la web (`src/pages/itza/` → `src/paginas/itza/landing.astro`,
   textos en `src/paginas/itza/textos.ts`) y `scripts/itza.mjs` la saca de
   `dist/itza/` a `dist-itza/`, que sirve su propio Worker
