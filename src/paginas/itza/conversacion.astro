@@ -155,6 +155,9 @@ const datos = JSON.stringify({ ...G, lang });
   @media (prefers-reduced-motion: no-preference) { .cursor { animation: parpadeo 1s steps(1) infinite; } }
   @keyframes parpadeo { 50% { opacity: 0; } }
   .cursor.fuera { display: none; }
+  .saludo :global(.letra) { opacity: 0; }
+  .saludo :global(.letra.vista) { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) { .saludo :global(.letra) { transition: opacity 0.22s ease-out; } }
   .sin-js { max-inline-size: 760px; display: grid; gap: 24px; }
   .sin-js h2 { font-size: 22px; margin: 0 0 8px; }
   .sin-js p { margin: 0 0 8px; }
@@ -167,6 +170,8 @@ const datos = JSON.stringify({ ...G, lang });
     inline-size: 100%; max-inline-size: 560px; margin: 0; padding: 0; list-style: none;
   }
   .itza-opciones[hidden] { display: none; }
+  .itza-opciones.esperando { visibility: hidden; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) { .itza-opciones { transition: opacity 0.4s ease-out; } }
   .itza-opciones :global(.itza-opcion) {
     display: inline-flex; align-items: center; min-block-size: 44px; box-sizing: border-box;
     padding: 6px 16px; border: 1.5px solid var(--itza-acento); border-radius: 999px; background: #fff;
