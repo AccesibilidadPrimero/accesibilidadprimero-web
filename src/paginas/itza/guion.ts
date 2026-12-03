@@ -51,16 +51,79 @@ export const GUION: { es: Guion } = {
     idioma: 'Idioma', saltar: 'Salta a la conversación', inicio: 'Itza, inicio',
     /* Tras una pregunta escrita a mano, lo que aún no se ha visto. */
     libre: ['precio', 'versiones', 'demo'],
-    inicioTemas: ['que', 'para', 'versiones', 'precio', 'accesible'],
+    inicioTemas: ['que', 'versiones', 'precio', 'como', 'accesible'],
     temas: {
       que: {
         pregunta: '¿Qué haces?',
         respuesta: [
-          'Contesto a las personas que entran en la web de tu organización y tienen una duda: cómo apuntarse, qué horario tenéis, si quedan plazas, si hay becas.',
-          'Seguro que en tu equipo respondéis esas mismas preguntas muchas veces a la semana. Yo las contesto a cualquier hora, con vuestra información, y así tenéis más tiempo para lo demás.',
-          'Y cuando algo no lo sé, no me lo invento: lo digo y doy vuestro contacto.',
+          'Soy un asistente virtual para la web de tu organización. Vivo en una barra como esta y contesto, por escrito o hablando, a las personas que entran con una duda.',
+          'Respondo con vuestra información, a cualquier hora. Cuando algo no lo sé, no me lo invento: lo digo y doy vuestro contacto. Y si alguien quiere que le escribáis, os paso su mensaje.',
+          'Para contártelo mejor: ¿en qué tipo de organización me imaginas?',
         ],
-        siguen: ['para', 'versiones', 'precio'],
+        siguen: ['escuela', 'congreso', 'ong', 'cultural', 'fundacion', 'publica', 'otro'],
+      },
+      sectores: {
+        pregunta: 'Otro tipo de organización',
+        respuesta: ['Claro. ¿Cuál se parece más a la tuya?'],
+        siguen: ['escuela', 'congreso', 'ong', 'cultural', 'fundacion', 'publica', 'otro'],
+      },
+      escuela: {
+        pregunta: 'Una escuela o academia',
+        respuesta: [
+          'En una escuela las preguntas casi siempre son las mismas, y llegan todas a la vez cuando se abre la matrícula.',
+          'Por ejemplo, alguien me escribe: “¿Quedan plazas en el curso de inglés de enero?”. Le digo si hay plazas, el horario, el precio y cómo apuntarse, y si quiere hablar con secretaría, os paso su mensaje.',
+          'Así el teléfono de secretaría descansa un poco.',
+        ],
+        siguen: ['versiones', 'precio', 'sectores'],
+      },
+      congreso: {
+        pregunta: 'Un congreso',
+        respuesta: [
+          'En un congreso hay mucha información y poco tiempo: programa, tarifas, plazos, cómo llegar. Y cada persona busca solo lo suyo.',
+          'Por ejemplo: “Soy estudiante, ¿qué tarifa me toca y hasta cuándo puedo enviar mi comunicación?”. Le respondo con su tarifa, la fecha límite y dónde se inscribe, sin que tenga que leerse toda la web.',
+          'Y en inglés, si quien pregunta viene de fuera.',
+        ],
+        siguen: ['versiones', 'precio', 'sectores'],
+      },
+      ong: {
+        pregunta: 'Una ONG',
+        respuesta: [
+          'En una ONG escriben personas muy distintas: quien necesita ayuda, quien quiere ser voluntaria y quien quiere colaborar con una donación.',
+          'Por ejemplo: “Me gustaría hacer voluntariado los fines de semana, ¿cómo empiezo?”. Le cuento qué programas hay, qué se necesita y le ofrezco dejar sus datos para que el equipo le llame.',
+          'A quien llega con una urgencia, le doy enseguida el teléfono o el lugar donde atendéis.',
+        ],
+        siguen: ['versiones', 'precio', 'sectores'],
+      },
+      cultural: {
+        pregunta: 'Una asociación cultural',
+        respuesta: [
+          'En una asociación cultural casi siempre preguntan por lo próximo: qué hay esta semana, cuánto cuesta y si hay que reservar.',
+          'Por ejemplo: “¿El taller de cerámica del sábado es para principiantes?”. Le explico a quién va dirigido, el horario y cómo apuntarse, y si es socia, si tiene descuento.',
+          'Vosotros seguís con la programación, y yo atiendo las dudas.',
+        ],
+        siguen: ['versiones', 'precio', 'sectores'],
+      },
+      fundacion: {
+        pregunta: 'Una fundación',
+        respuesta: [
+          'Una fundación suele tener varios públicos a la vez: quien busca una beca o una ayuda, quien quiere colaborar y quien quiere conocer vuestro trabajo.',
+          'Por ejemplo: “¿Cuándo se abre la convocatoria de becas y qué documentos necesito?”. Le doy las fechas, los requisitos y el enlace a las bases, y si tiene un caso especial, os paso su consulta.',
+        ],
+        siguen: ['versiones', 'precio', 'sectores'],
+      },
+      publica: {
+        pregunta: 'Un ayuntamiento o entidad pública',
+        respuesta: [
+          'En una entidad pública lo difícil suele ser encontrar el trámite. La información está, pero repartida en muchas páginas.',
+          'Por ejemplo: “¿Cómo pido la tarjeta de aparcamiento para personas con movilidad reducida?”. Le explico los pasos, qué documentos llevar y dónde se presenta, en lenguaje claro.',
+          'Y estoy hecha con las WCAG 2.2 en el nivel AA, el que la ley pide a las webs públicas.',
+        ],
+        siguen: ['versiones', 'precio', 'sectores'],
+      },
+      otro: {
+        pregunta: 'Otro tipo',
+        respuesta: ['Cuéntame a qué os dedicáis y qué preguntas os llegan más, y te digo cómo te ayudaría.'],
+        siguen: [],
       },
       para: {
         pregunta: '¿Es para mi organización?',
