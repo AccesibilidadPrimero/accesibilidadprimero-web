@@ -42,7 +42,7 @@ interface Mision { pregunta: string; intro: string[]; soluciones: [string, strin
    tono). La pastilla es también lo que «dice» la persona en su burbuja. */
 const SECTORES: Record<string, Mision> = {
   escuela: {
-    pregunta: 'Ver ejemplos para escuelas y academias',
+    pregunta: 'Escuelas y academias',
     intro: ['Cuando abrís la matrícula, puede que varias personas os hagan la misma pregunta el mismo día. Puedo explicarles cómo apuntarse, qué horario tiene un curso o qué necesitan para entrar. ¿Por dónde empezamos?'],
     soluciones: [
       ['inscripciones', 'Orientar sobre la matrícula', ['Si alguien me pregunta “¿Cómo me apunto al curso de inglés de enero?”, le explico los pasos, le digo cuánto cuesta y le doy el enlace a la matrícula.', 'También puedo indicarle el plazo y si quedan plazas, según vuestra información. Si necesita ayuda para terminar, os paso su mensaje con sus datos.']],
@@ -51,7 +51,7 @@ const SECTORES: Record<string, Mision> = {
     ],
   },
   congreso: {
-    pregunta: 'Ver ejemplos para congresos',
+    pregunta: 'Congresos',
     intro: ['Quien está pensando en inscribirse quizá quiera saber cuánto le costará. Quien ya se ha inscrito puede que solo necesite encontrar su sala. Puedo ayudar en ambos momentos.'],
     soluciones: [
       ['tarifas', 'Consultar tarifas de inscripción', ['“Soy estudiante y socia, ¿qué tarifa me corresponde?” Con la información que me dais, puedo decirle cuánto le cuesta inscribirse y dónde se paga.', 'También le explico cómo hacer la inscripción y hasta qué fecha tiene de plazo.']],
@@ -60,7 +60,7 @@ const SECTORES: Record<string, Mision> = {
     ],
   },
   ong: {
-    pregunta: 'Ver ejemplos para ONG',
+    pregunta: 'ONG',
     intro: ['Si alguien os escribe para ofrecer ayuda, puedo orientarle sobre voluntariado o donaciones. Si es esa persona la que necesita apoyo, le explico cómo pedíroslo. ¿Qué caso te gustaría ver?'],
     soluciones: [
       ['voluntariado', 'Orientar sobre voluntariado', ['Si alguien me dice “Me gustaría ayudar los fines de semana”, le cuento en cuáles de vuestros programas podría participar, qué necesita y cómo empezar.', 'Si le interesa, le propongo dejar sus datos para que podáis llamarle.']],
@@ -69,7 +69,7 @@ const SECTORES: Record<string, Mision> = {
     ],
   },
   cultural: {
-    pregunta: 'Ver ejemplos para asociaciones culturales',
+    pregunta: 'Asociaciones culturales',
     intro: ['Si alguien entra en vuestra web para hacer planes, puedo contarle qué habéis programado o cómo apuntarse a un taller. También puedo ayudar a quien quiera formar parte de la asociación.'],
     soluciones: [
       ['agenda', 'Consultar la agenda cultural', ['“¿Qué actividades hay este sábado para niñas y niños?” Puedo contarle qué habéis preparado, a qué hora empieza cada actividad y dónde se hace.', 'Con vuestra información, también le digo si hace falta reservar y si quedan plazas.']],
@@ -78,7 +78,7 @@ const SECTORES: Record<string, Mision> = {
     ],
   },
   fundacion: {
-    pregunta: 'Ver ejemplos para fundaciones',
+    pregunta: 'Fundaciones',
     intro: ['Puedo ayudar a quien llega buscando una beca, a una empresa que quiere colaborar o a quien tiene curiosidad por uno de vuestros proyectos. ¿Qué ejemplo te interesa?'],
     soluciones: [
       ['becas', 'Consultar becas y convocatorias', ['Si alguien me pregunta “¿Cuándo se abre la convocatoria de becas?”, le doy las fechas y el enlace a las bases.', 'También puedo orientarle si aún está buscando una convocatoria. Le cuento cuáles tenéis, qué requisitos pedís y qué documentos tiene que preparar.']],
@@ -87,7 +87,7 @@ const SECTORES: Record<string, Mision> = {
     ],
   },
   publica: {
-    pregunta: 'Ver ejemplos para entidades públicas',
+    pregunta: 'Entidades públicas',
     intro: ['Si alguien entra en vuestra web para pedir una ayuda o hacer un trámite, puedo explicarle por dónde empezar. Si necesita ir a una oficina, también le ayudo a encontrar el horario y la cita previa.'],
     soluciones: [
       ['tramites', 'Guiar en un trámite', ['Si me preguntan “¿Cómo pido la tarjeta de aparcamiento para personas con movilidad reducida?”, explico los pasos con palabras sencillas.', 'Indico qué documentos hacen falta, dónde se presenta la solicitud y cuál es el enlace a vuestra sede electrónica.']],
