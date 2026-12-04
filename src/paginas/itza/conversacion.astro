@@ -150,6 +150,12 @@ const datos = JSON.stringify({ lang, guiones: GUION });
   .saludo__logo { block-size: 0.95em; inline-size: auto; align-self: center; translate: 0 0.04em; }
   .intro { display: grid; gap: 12px; justify-items: center; max-inline-size: 36ch; margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; text-wrap: balance; }
   .intro__pregunta { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; font-weight: 500; }
+  /* Johnny, 04/12/2026: en escritorio, cada frase en una sola línea. Por
+     debajo (y con zoom al 200 %) vuelven a partirse. */
+  @media (min-width: 1100px) {
+    .intro { max-inline-size: none; }
+    .intro__pregunta, .intro__como { white-space: nowrap; }
+  }
   .intro [hidden] { display: none; }
   .intro__voz {
     display: inline-grid; place-items: center; inline-size: 48px; block-size: 48px; margin-inline-start: 6px; vertical-align: middle;
