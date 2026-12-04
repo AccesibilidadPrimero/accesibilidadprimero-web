@@ -124,7 +124,7 @@ export const GUION: { es: Guion } = {
     idioma: 'Idioma', saltar: 'Salta a la conversación', inicio: 'Itza, inicio',
     /* Tras una pregunta escrita a mano, lo que aún no se ha visto. */
     libre: ['web', 'contacto', 'demo'],
-    inicioTemas: ['que', 'web', 'contacto', 'precio', 'accesible'],
+    inicioTemas: ['que'],
     temas: {
       que: {
         pregunta: '¿Qué haces?',
