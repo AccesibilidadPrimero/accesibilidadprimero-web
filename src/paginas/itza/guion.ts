@@ -38,59 +38,61 @@ export interface Guion {
    ejemplo, y lleva a las otras dos, al precio y a la demo.
    --------------------------------------------------------------------------- */
 interface Mision { pregunta: string; intro: string[]; soluciones: [string, string, string[]][] }
+/* Textos revisados el 04/12/2026 (Johnny, pasados por otra revisión de
+   tono). La pastilla es también lo que «dice» la persona en su burbuja. */
 const SECTORES: Record<string, Mision> = {
   escuela: {
-    pregunta: 'Una escuela o academia',
-    intro: ['En una escuela las preguntas casi siempre son las mismas, y llegan todas a la vez cuando se abre la matrícula. Te puedo ayudar con esto:'],
+    pregunta: 'Ver ejemplos para escuelas y academias',
+    intro: ['Cuando abrís la matrícula, puede que varias personas os hagan la misma pregunta el mismo día. Puedo explicarles cómo apuntarse, qué horario tiene un curso o qué necesitan para entrar. ¿Por dónde empezamos?'],
     soluciones: [
-      ['inscripciones', 'Las inscripciones', ['Explico cómo apuntarse a cada curso, qué plazos hay y si quedan plazas, paso a paso.', 'Por ejemplo: “¿Cómo me inscribo en el curso de inglés de enero?”. Le doy los pasos, el precio y el enlace a la matrícula. Si se atasca, os paso su mensaje con sus datos.']],
-      ['horarios', 'Los horarios y el calendario', ['Contesto sobre horarios de clase, festivos, fechas de exámenes y horario de secretaría.', 'Por ejemplo: “¿El viernes 6 hay clase?”. Si está en vuestro calendario, lo respondo al momento, a cualquier hora.']],
-      ['requisitos', 'Los requisitos y la documentación', ['Explico qué nivel se pide, qué documentos hay que traer y si hay pruebas de acceso o descuentos.', 'Por ejemplo: “¿Necesito un certificado de nivel para entrar en B2?”. Le cuento qué se pide y, si su caso es especial, os paso la consulta.']],
+      ['inscripciones', 'Orientar sobre la matrícula', ['Si alguien me pregunta “¿Cómo me apunto al curso de inglés de enero?”, le explico los pasos, le digo cuánto cuesta y le doy el enlace a la matrícula.', 'También puedo indicarle el plazo y si quedan plazas, según vuestra información. Si necesita ayuda para terminar, os paso su mensaje con sus datos.']],
+      ['horarios', 'Consultar horarios y calendario', ['“¿El viernes 6 hay clase?” Si la respuesta está en vuestro calendario, puedo dársela en el momento, incluso cuando secretaría está cerrada.', 'También puedo decirle a qué hora empieza una clase, cuándo hay exámenes o en qué horario puede hablar con secretaría.']],
+      ['requisitos', 'Consultar requisitos de acceso', ['Si alguien me pregunta “¿Necesito un certificado de nivel para entrar en B2?”, le explico qué nivel pedís y qué documentos tiene que presentar.', 'También puedo aclarar si hay prueba de acceso o descuentos. Si su caso necesita que lo veáis vosotros, os paso la consulta.']],
     ],
   },
   congreso: {
-    pregunta: 'Un congreso',
-    intro: ['En un congreso hay mucha información y poco tiempo, y cada persona busca solo lo suyo. Te puedo ayudar con esto:'],
+    pregunta: 'Ver ejemplos para congresos',
+    intro: ['Quien está pensando en inscribirse quizá quiera saber cuánto le costará. Quien ya se ha inscrito puede que solo necesite encontrar su sala. Puedo ayudar en ambos momentos.'],
     soluciones: [
-      ['tarifas', 'La inscripción y las tarifas', ['Ayudo a cada persona a encontrar su tarifa y le explico cómo inscribirse y hasta cuándo.', 'Por ejemplo: “Soy estudiante y socia, ¿qué tarifa me toca?”. Le digo cuál es, cuánto cuesta y dónde se paga.']],
-      ['programa', 'El programa y las ponencias', ['Contesto sobre el programa, las salas y las fechas para enviar comunicaciones.', 'Por ejemplo: “¿A qué hora es la mesa sobre inclusión?”. Le doy la hora, la sala y quién participa.']],
-      ['viaje', 'El viaje y la sede', ['Explico cómo llegar a la sede, qué hoteles recomendáis y qué accesibilidad tiene el espacio.', 'Por ejemplo: “¿La sede tiene acceso para silla de ruedas?”. Le contesto con lo que hayáis contado y, si no lo sé, os paso la pregunta. Y en inglés, si viene de fuera.']],
+      ['tarifas', 'Consultar tarifas de inscripción', ['“Soy estudiante y socia, ¿qué tarifa me corresponde?” Con la información que me dais, puedo decirle cuánto le cuesta inscribirse y dónde se paga.', 'También le explico cómo hacer la inscripción y hasta qué fecha tiene de plazo.']],
+      ['programa', 'Consultar el programa', ['Si alguien me pregunta “¿A qué hora es la mesa sobre inclusión?”, le digo cuándo empieza, en qué sala se celebra y quién participa.', 'También puedo ayudar a quien quiera presentar una comunicación y necesite saber hasta cuándo puede enviarla.']],
+      ['viaje', 'Preparar la visita a la sede', ['Puedo explicar cómo llegar, qué hoteles recomendáis y qué encontrará cada persona al llegar a la sede. También puedo responder por escrito en inglés.', 'Si alguien me pregunta “¿Puedo entrar con mi silla de ruedas?”, le contesto con la información que me habéis dado sobre el acceso. Si me falta ese dato, os paso la pregunta.']],
     ],
   },
   ong: {
-    pregunta: 'Una ONG',
-    intro: ['En una ONG escriben personas muy distintas, y cada una necesita una respuesta diferente. Te puedo ayudar con esto:'],
+    pregunta: 'Ver ejemplos para ONG',
+    intro: ['Si alguien os escribe para ofrecer ayuda, puedo orientarle sobre voluntariado o donaciones. Si es esa persona la que necesita apoyo, le explico cómo pedíroslo. ¿Qué caso te gustaría ver?'],
     soluciones: [
-      ['voluntariado', 'El voluntariado', ['Explico qué programas tienen voluntariado, qué se necesita y cómo empezar.', 'Por ejemplo: “Me gustaría ayudar los fines de semana”. Le cuento las opciones y le propongo dejar sus datos para que el equipo le llame.']],
-      ['donaciones', 'Las donaciones y las personas socias', ['Contesto cómo colaborar: hacerse socia, donar una vez o colaborar desde una empresa, y qué desgravación tiene.', 'Por ejemplo: “¿Puedo desgravar si dono 50 € al año?”. Le explico lo que hayáis indicado y le doy el enlace para donar.']],
-      ['atencion', 'Las personas que necesitan ayuda', ['Oriento a quien busca apoyo: qué servicios tenéis, a quién se dirigen y cómo pedir cita.', 'Por ejemplo: “Necesito ayuda con el alquiler, ¿me podéis atender?”. Le digo qué programa hay, dónde y cuándo, y a quien llega con una urgencia le doy enseguida el teléfono.']],
+      ['voluntariado', 'Orientar sobre voluntariado', ['Si alguien me dice “Me gustaría ayudar los fines de semana”, le cuento en cuáles de vuestros programas podría participar, qué necesita y cómo empezar.', 'Si le interesa, le propongo dejar sus datos para que podáis llamarle.']],
+      ['donaciones', 'Orientar sobre donaciones y altas', ['Puedo explicar cómo hacerse socio o socia, hacer una donación puntual o colaborar desde una empresa.', 'Si me preguntan “¿Puedo desgravar si dono 50 € al año?”, respondo con lo que vosotros hayáis indicado y doy el enlace para donar.']],
+      ['atencion', 'Orientar a quien necesita ayuda', ['Si alguien me escribe “Necesito ayuda con el alquiler, ¿me podéis atender?”, le explico qué programa tenéis, a quién va dirigido y dónde y cuándo atendéis.', 'También le cuento cómo pedir cita. Si necesita ayuda urgente, le doy enseguida vuestro teléfono.']],
     ],
   },
   cultural: {
-    pregunta: 'Una asociación cultural',
-    intro: ['En una asociación cultural casi siempre preguntan por lo próximo. Te puedo ayudar con esto:'],
+    pregunta: 'Ver ejemplos para asociaciones culturales',
+    intro: ['Si alguien entra en vuestra web para hacer planes, puedo contarle qué habéis programado o cómo apuntarse a un taller. También puedo ayudar a quien quiera formar parte de la asociación.'],
     soluciones: [
-      ['agenda', 'La agenda de actividades', ['Contesto qué hay esta semana, a qué hora, dónde y si hay que reservar.', 'Por ejemplo: “¿Qué actividades hay este sábado para niños?”. Le digo cuáles, a qué hora y si quedan plazas.']],
-      ['talleres', 'Las inscripciones a talleres', ['Explico a quién va dirigido cada taller, qué hay que llevar y cómo apuntarse.', 'Por ejemplo: “¿El taller de cerámica es para principiantes?”. Le respondo y le doy el enlace para inscribirse.']],
-      ['socias', 'Hacerse socia o socio', ['Cuento qué ventajas tiene ser socia, cuánto cuesta la cuota y cómo darse de alta.', 'Por ejemplo: “¿Las socias tienen descuento en los talleres?”. Se lo explico y, si quiere hacerse socia, os paso sus datos.']],
+      ['agenda', 'Consultar la agenda cultural', ['“¿Qué actividades hay este sábado para niñas y niños?” Puedo contarle qué habéis preparado, a qué hora empieza cada actividad y dónde se hace.', 'Con vuestra información, también le digo si hace falta reservar y si quedan plazas.']],
+      ['talleres', 'Orientar sobre talleres', ['Si alguien me pregunta “¿El taller de cerámica es para principiantes?”, le explico a quién va dirigido y qué tiene que llevar.', 'Si le apetece apuntarse, le doy el enlace de inscripción.']],
+      ['socias', 'Explicar cómo asociarse', ['“¿Las socias tienen descuento en los talleres?” Puedo explicar qué ventajas ofrecéis, cuánto cuesta la cuota y cómo darse de alta.', 'Si esa persona quiere asociarse, os paso sus datos.']],
     ],
   },
   fundacion: {
-    pregunta: 'Una fundación',
-    intro: ['Una fundación suele tener varios públicos a la vez. Te puedo ayudar con esto:'],
+    pregunta: 'Ver ejemplos para fundaciones',
+    intro: ['Puedo ayudar a quien llega buscando una beca, a una empresa que quiere colaborar o a quien tiene curiosidad por uno de vuestros proyectos. ¿Qué ejemplo te interesa?'],
     soluciones: [
-      ['becas', 'Las becas y convocatorias', ['Explico qué convocatorias hay, los requisitos, las fechas y los documentos.', 'Por ejemplo: “¿Cuándo se abre la convocatoria de becas?”. Le doy las fechas, los requisitos y el enlace a las bases.']],
-      ['colaborar', 'Las colaboraciones', ['Oriento a empresas y personas que quieren colaborar: patrocinio, donaciones o voluntariado.', 'Por ejemplo: “Somos una empresa y queremos patrocinar un proyecto”. Le cuento las opciones y os paso su contacto.']],
-      ['proyectos', 'Dar a conocer vuestros proyectos', ['Contesto sobre lo que hacéis: proyectos, resultados y cómo participar.', 'Por ejemplo: “¿Qué hacéis en educación?”. Le resumo vuestros proyectos con palabras sencillas y le llevo a la página de cada uno.']],
+      ['becas', 'Consultar becas y convocatorias', ['Si alguien me pregunta “¿Cuándo se abre la convocatoria de becas?”, le doy las fechas y el enlace a las bases.', 'También puedo orientarle si aún está buscando una convocatoria. Le cuento cuáles tenéis, qué requisitos pedís y qué documentos tiene que preparar.']],
+      ['colaborar', 'Explorar formas de colaboración', ['Si alguien me escribe “Somos una empresa y queremos patrocinar un proyecto”, le cuento qué opciones ofrecéis y os paso su contacto.', 'También puedo orientar a las personas que quieran colaborar con una donación o como voluntarias.']],
+      ['proyectos', 'Dar a conocer los proyectos', ['Si alguien me pregunta “¿Qué hacéis en educación?”, le cuento en pocas palabras en qué proyectos trabajáis y le doy el enlace a cada uno.', 'También puedo explicarle qué resultados habéis conseguido y cómo puede participar.']],
     ],
   },
   publica: {
-    pregunta: 'Un ayuntamiento o entidad pública',
-    intro: ['En una entidad pública la información está, pero repartida en muchas páginas. Te puedo ayudar con esto:'],
+    pregunta: 'Ver ejemplos para entidades públicas',
+    intro: ['Si alguien entra en vuestra web para pedir una ayuda o hacer un trámite, puedo explicarle por dónde empezar. Si necesita ir a una oficina, también le ayudo a encontrar el horario y la cita previa.'],
     soluciones: [
-      ['tramites', 'Los trámites', ['Explico cada trámite paso a paso, qué documentos hacen falta y dónde se presenta, en lenguaje claro.', 'Por ejemplo: “¿Cómo pido la tarjeta de aparcamiento para personas con movilidad reducida?”. Le doy los pasos y el enlace a la sede electrónica.']],
-      ['citas', 'Los horarios y la cita previa', ['Contesto sobre horarios de atención, oficinas y cómo pedir cita.', 'Por ejemplo: “¿Hasta qué hora abre la oficina de empadronamiento?”. Se lo digo y le llevo a la cita previa.']],
-      ['ayudas', 'Las ayudas y subvenciones', ['Oriento sobre las ayudas abiertas: a quién se dirigen, plazos y requisitos.', 'Por ejemplo: “¿Hay ayudas para rehabilitar mi vivienda?”. Le cuento cuáles hay abiertas y dónde pedirlas.']],
+      ['tramites', 'Guiar en un trámite', ['Si me preguntan “¿Cómo pido la tarjeta de aparcamiento para personas con movilidad reducida?”, explico los pasos con palabras sencillas.', 'Indico qué documentos hacen falta, dónde se presenta la solicitud y cuál es el enlace a vuestra sede electrónica.']],
+      ['citas', 'Consultar horarios y cita previa', ['“¿Hasta qué hora abre la oficina de empadronamiento?” Puedo decirle a qué hora cierra y darle el enlace para pedir cita.', 'Si aún no sabe a qué oficina acudir, también puedo orientarle.']],
+      ['ayudas', 'Consultar ayudas y subvenciones', ['Si alguien me pregunta “¿Hay ayudas para rehabilitar mi vivienda?”, le cuento cuáles están abiertas y a quién van dirigidas.', 'Le explico los requisitos, hasta cuándo puede presentar la solicitud y dónde hacerlo.']],
     ],
   },
 };
@@ -107,15 +109,16 @@ for (const [k, m] of Object.entries(SECTORES)) {
 export const GUION: { es: Guion } = {
   es: {
     titulo: 'Itza® · Asistente accesible para organizaciones con impacto social',
-    descripcion: 'Itza responde las preguntas de quienes visitan la web de tu organización, las 24 horas, con teclado, voz y lector de pantalla. Desde 19 € al mes más IVA.',
+    descripcion: 'Respondo a quienes visitan vuestra web las 24 horas. Pueden escribirme, hablarme o usar un lector de pantalla. Desde 19 € al mes más IVA.',
     saludo: 'Hola, soy Itza.',
     /* El h1 (Johnny, 04/12/2026): «Hola, soy» y el logotipo de Itza. Debajo,
        el texto con el micrófono dentro (o sin él, si el navegador no tiene
-       reconocimiento de voz). */
+       reconocimiento de voz). Estas dos frases son las que dictó Johnny: la
+       revisión de tono proponía otras (ver PR). */
     saludoH1: 'Hola, soy',
     intro: 'Pregúntame lo que quieras sobre mí.',
     introVoz: 'Lo puedes hacer escribiendo en la barra flotante o con tu voz, presionando aquí:',
-    introSinVoz: 'Escríbeme en la barra de abajo.',
+    introSinVoz: 'Escríbeme en la barra de conversación.',
     hablarItza: 'Hablar con Itza',
     barra: 'Pregúntame lo que necesites',
     escribe: 'Escribe tu mensaje…',
@@ -124,10 +127,10 @@ export const GUION: { es: Guion } = {
     conversacion: 'Conversación con Itza',
     responder: 'Enviar',
     hablar: 'Hablar', escuchando: 'Escuchando…',
-    escribiendo: 'Itza está escribiendo',
+    escribiendo: 'Estoy escribiendo…',
     tu: 'Tú:', yo: 'Itza:',
-    error: 'Perdona, no me ha llegado bien. ¿Me lo repites? Si sigue fallando, escribe al equipo a proyectos@accesibilidadprimero.com.',
-    limite: 'Hasta aquí llega esta demo. Si quieres seguir hablando, el equipo te responde en proyectos@accesibilidadprimero.com.',
+    error: 'No me ha llegado tu mensaje. ¿Puedes enviármelo otra vez? Si vuelve a fallar, puedes escribir a mi equipo en proyectos@accesibilidadprimero.com.',
+    limite: 'Has llegado al límite de preguntas de esta prueba. Si te queda alguna duda, puedes escribir a mi equipo en proyectos@accesibilidadprimero.com.',
     marca: 'Itza · Accesibilidad Primero',
     idioma: 'Idioma', saltar: 'Salta a la conversación', inicio: 'Itza, inicio',
     /* Tras una pregunta escrita a mano, lo que aún no se ha visto. */
@@ -136,11 +139,11 @@ export const GUION: { es: Guion } = {
     inicioTemas: [],
     temas: {
       que: {
-        pregunta: '¿Qué haces?',
+        pregunta: 'Conocer a Itza',
         respuesta: [
-          'Soy un asistente virtual para la web de tu organización. Vivo en una barra como esta y contesto, por escrito o hablando, a las personas que entran con una duda.',
-          'Respondo con vuestra información, a cualquier hora. Cuando algo no lo sé, no me lo invento: lo digo y doy vuestro contacto. Y si alguien quiere que le escribáis, os paso su mensaje.',
-          'Puedo estar en tu web de dos maneras:',
+          'Me encontrarás en una barra como esta. Si alguien entra en vuestra web con una duda, le contesto por escrito o por voz, a cualquier hora.',
+          'Para responder, uso vuestra información. Si me falta un dato, lo digo y le doy vuestro contacto. Si prefiere que le escribáis, os paso su mensaje.',
+          'Puedo atender a las personas en vuestra página de contacto o acompañarlas por toda la web. ¿Qué te interesa más?',
         ],
         /* Johnny, 04/12/2026: después de «qué haces», las dos modalidades.
            La de contacto es genérica; la de toda la web lleva a los caminos
@@ -148,124 +151,125 @@ export const GUION: { es: Guion } = {
         siguen: ['contacto', 'web'],
       },
       sectores: {
-        pregunta: 'Otro tipo de organización',
-        respuesta: ['Claro. ¿Cuál se parece más a la tuya?'],
+        pregunta: 'Ver otras organizaciones',
+        respuesta: ['¿Dónde te gustaría verme en acción? Elige una organización y te cuento qué preguntas podría atender allí.'],
         siguen: ['escuela', 'congreso', 'ong', 'cultural', 'fundacion', 'publica', 'otro'],
       },
       ...MISIONES,
       otro: {
-        pregunta: 'Otro tipo',
-        respuesta: ['Cuéntame a qué os dedicáis y qué preguntas os llegan más, y te digo cómo te ayudaría.'],
+        pregunta: 'Contar mi caso',
+        respuesta: ['¿A qué os dedicáis y qué os suelen preguntar? Cuéntamelo con tus palabras y te digo cómo podría ayudaros.'],
         siguen: [],
       },
       para: {
-        pregunta: 'Para qué organizaciones',
+        pregunta: 'Ver a quién puede ayudar Itza',
         respuesta: [
-          'Si sois una asociación, una fundación, una ONG, un centro educativo o un proyecto cultural, probablemente sí.',
-          'Estoy pensada para equipos pequeños que reciben muchas preguntas y no tienen a nadie dedicado solo a contestarlas. ¿Te suena?',
+          'Puedo echaros una mano si sois un equipo pequeño, os llegan muchas preguntas y nadie se dedica solo a responderlas.',
+          'Quizá trabajes en un centro educativo, un congreso, una ONG, una asociación cultural, una fundación o una entidad pública. En todos esos casos puedo atender vuestro contacto o resolver dudas en toda la web.',
         ],
         siguen: ['web', 'contacto', 'precio'],
       },
-      web: {
-        pregunta: 'Que conteste dudas en toda la web',
-        respuesta: [
-          'Me quedo en todas las páginas, en una barra como esta, y contesto sobre todo vuestro contenido: horarios, inscripciones, servicios, ayudas.',
-          'Cada mes os cuento qué preguntas no supe responder, para que podáis completar la información. Y si alguien quiere hablar con el equipo, os paso su mensaje.',
-          'Es Itza en toda la web: 36 € al mes más IVA, y lleva también la versión de contacto.',
-          'Para contártelo mejor: ¿en qué tipo de organización me imaginas?',
-        ],
-        siguen: ['escuela', 'congreso', 'ong', 'cultural', 'fundacion', 'publica', 'otro'],
-      },
       contacto: {
-        pregunta: 'Que ordene los mensajes de contacto',
+        pregunta: 'Organizar los mensajes de contacto',
         respuesta: [
-          'Me pongo en vuestra página de contacto, en lugar del formulario. Pregunto qué necesita la persona, con opciones para que escriba poco, como estoy haciendo contigo.',
-          'A vosotros os llega cada mensaje ordenado, con lo que busca y sus datos, y podéis responder más rápido.',
-          'Es Itza Contacto: 19 € al mes más IVA.',
+          'En vuestra página de contacto, ocupo el lugar del formulario. Pregunto a cada persona qué necesita y le doy opciones para que tenga que escribir menos.',
+          'A vosotros os llega un mensaje con sus datos y el motivo de la consulta. Así podéis ir directamente a lo que necesita y responderle antes.',
+          'Esta opción se llama Itza Contacto y cuesta 19 € al mes más IVA.',
         ],
         siguen: ['precio', 'puesta', 'demo'],
       },
-      precio: {
-        pregunta: 'Ver precios',
+      web: {
+        pregunta: 'Resolver dudas en toda la web',
         respuesta: [
-          'Itza Contacto cuesta 19 € al mes más IVA. Itza en toda la web, 36 €. Si pagáis el año entero, 228 € o 432 €.',
-          'En las dos entran hasta 1.000 conversaciones al mes. Para que te hagas una idea, una asociación pequeña suele tener unas 100.',
-          'Ponerme en marcha cuesta 360 €, y no los pagas si te quedas conmigo un año.',
+          'Puedo acompañar a quien os visita en cualquiera de vuestras páginas. Si busca un horario, quiere inscribirse o tiene dudas sobre un servicio o una ayuda, le contesto con vuestra información.',
+          'Si quiere hablar con vosotros, os paso su mensaje. Y cada mes os cuento qué preguntas me quedaron por responder, para que podáis completar esa información.',
+          /* La revisión decía «también me encargo del contacto por 36 €», que
+             se podía leer como que el contacto cuesta 36 €. */
+          'Itza en toda la web cuesta 36 € al mes más IVA, y también me encargo de vuestro contacto.',
+          'Elige el tipo de organización que más se parezca a la vuestra y te doy un ejemplo.',
+        ],
+        siguen: ['escuela', 'congreso', 'ong', 'cultural', 'fundacion', 'publica', 'otro'],
+      },
+      precio: {
+        pregunta: 'Ver precios de Itza',
+        respuesta: [
+          'Con Itza Contacto, organizo vuestros mensajes por 19 € al mes más IVA. Si pagáis el año entero, son 228 €.',
+          'Con Itza en toda la web, también respondo en todas vuestras páginas por 36 € al mes más IVA. Si pagáis el año entero, son 432 €.',
+          'En ambos casos, atiendo hasta 1.000 conversaciones al mes dentro del precio. Para que te hagas una idea, una asociación pequeña suele tener unas 100.',
+          'La puesta en marcha cuesta 360 €. Si os quedáis conmigo un año, la puesta en marcha está incluida.',
         ],
         siguen: ['puesta', 'permanencia', 'conversacion'],
       },
       puesta: {
-        pregunta: 'Cómo la ponemos en marcha',
+        pregunta: 'Ver cómo se instala',
         respuesta: [
-          'Empezamos con una videollamada para entender qué preguntas os llegan y qué queréis que conteste.',
-          'Después leo vuestra web, el equipo prepara lo que tengo que saber y lo repasáis con calma. Configuramos mi nombre, vuestros colores y el mensaje de bienvenida, y me probamos con teclado y lector de pantalla antes de publicar.',
-          'Os dejamos también un texto para vuestra política de privacidad y media hora de formación. En unos 5 días laborables estoy contestando.',
+          'En una videollamada, mi equipo os pregunta qué dudas os llegan y cuáles queréis que atienda. Después leo vuestra web y el equipo prepara mis respuestas para que podáis revisarlas con calma.',
+          'Antes de que empiece a atender, mi equipo configura mi nombre, vuestros colores y mi saludo. También comprueba que puedas hablar conmigo usando el teclado o un lector de pantalla.',
+          'Os dejamos un texto para vuestra política de privacidad y os dedicamos media hora de formación. En unos 5 días laborables ya estoy respondiendo en vuestra web.',
         ],
         siguen: ['permanencia', 'como', 'demo'],
       },
       permanencia: {
-        pregunta: 'Permanencia y baja',
+        pregunta: 'Consultar permanencia y baja',
         respuesta: [
-          'Es lo que pedimos, porque la puesta en marcha va incluida y es el trabajo más grande.',
-          'Si necesitas darme de baja antes, solo pagas la parte de la puesta en marcha que falta. Sin más letra pequeña.',
+          'Os pedimos un año de permanencia para incluir la puesta en marcha, que es cuando mi equipo hace la mayor parte del trabajo.',
+          'Si necesitáis darme de baja antes de que termine el año, solo pagáis la parte pendiente de la puesta en marcha.',
         ],
         siguen: ['conversacion', 'actualizar', 'demo'],
       },
       conversacion: {
-        pregunta: 'Qué cuenta como conversación',
+        pregunta: 'Entender el límite mensual',
         respuesta: [
-          'Cada vez que alguien habla conmigo, de la primera pregunta a la última. No cuenta cada mensaje.',
-          'Si algún mes pasáis de 1.000, las de más van a 0,01 € cada una. Sería una buena señal: muchas personas os están buscando.',
+          'Cuento una conversación desde que una persona me hace la primera pregunta hasta que termina de hablar conmigo. Puede enviarme varios mensajes y todos cuentan como una sola conversación.',
+          'Si en un mes pasáis de 1.000 conversaciones, cada conversación de más cuesta 0,01 €.',
         ],
         siguen: ['actualizar', 'datos', 'demo'],
       },
       como: {
-        pregunta: 'Sin equipo técnico',
+        pregunta: 'Instalar Itza sin equipo técnico',
         respuesta: [
-          'Para vosotros, no. No necesitáis a nadie técnico.',
-          'Nos dais la dirección de vuestra web, yo la leo, y el equipo de Accesibilidad Primero lo prepara y lo instala. Vosotros solo repasáis que lo que digo sea correcto.',
+          'De instalarme se encarga mi equipo, en Accesibilidad Primero. Podéis contar conmigo aunque no tengáis a nadie con conocimientos técnicos.',
+          'Vosotros nos dais la dirección de la web y yo leo el contenido. Mi equipo lo prepara todo y vosotros revisáis que mis respuestas sean correctas.',
         ],
         siguen: ['actualizar', 'idiomas', 'precio'],
       },
       actualizar: {
-        pregunta: 'Si cambia vuestra web',
+        pregunta: 'Actualizar la información de la web',
         respuesta: [
-          'No leo vuestra web en tiempo real, así que cuando cambiáis algo importante nos lo decís y lo pongo al día.',
-          'Una actualización de hasta 10 páginas cuesta 60 €. Si la web es nueva o cambia entera, 180 €.',
+          'Si cambiáis algo importante en vuestra web, avisad a mi equipo para que pueda responder con la información nueva. Por mi cuenta no veo los cambios en el momento en que los publicáis.',
+          'Actualizar mi información cuesta 60 € si el cambio abarca hasta 10 páginas. Si la web es nueva o cambia entera, cuesta 180 €.',
         ],
         siguen: ['datos', 'accesible', 'demo'],
       },
       accesible: {
-        pregunta: 'Accesible para todas las personas',
+        pregunta: 'Explorar las opciones de accesibilidad',
         respuesta: [
-          'Es lo primero que se pensó al diseñarme. Un chat que solo funciona con ratón deja fuera justo a quien más necesita ayuda.',
-          'Me puedes usar entera con teclado, el lector de pantalla anuncia cada respuesta, me puedes hablar y escuchar, y si prefieres menos movimiento, lo respeto. Estoy hecha con las WCAG 2.2 AA y probada antes de publicarme.',
+          'Puedes conversar conmigo de principio a fin usando solo el teclado. Si usas un lector de pantalla, te anuncia cada respuesta que doy.',
+          'Si te resulta más cómodo, puedes hablarme y escuchar mis respuestas. Si has elegido ver menos movimiento en pantalla, respeto esa preferencia.',
+          'Mi equipo me ha diseñado siguiendo las pautas de accesibilidad WCAG 2.2, nivel AA, y comprueba cómo funciono antes de ponerme en vuestra web.',
         ],
         siguen: ['idiomas', 'datos', 'demo'],
       },
       idiomas: {
-        pregunta: 'En tres idiomas',
-        respuesta: ['Contesto por escrito en castellano, catalán o inglés, en el idioma en que me escriban. Hablando, de momento en castellano.'],
+        pregunta: 'Consultar los idiomas',
+        respuesta: ['Si me escribes en castellano, catalán o inglés, te respondo en ese mismo idioma. Si prefieres hablarme, de momento puedo conversar por voz en castellano.'],
         siguen: ['datos', 'precio', 'demo'],
       },
       datos: {
-        pregunta: 'Privacidad y datos',
+        pregunta: 'Saber qué pasa con los datos',
         respuesta: [
-          'Para contestar, envío la pregunta a la IA de Anthropic a través del servidor del estudio. No guardo las conversaciones.',
-          'Solo cuando alguien quiere que le escribáis, os llega su nombre, su correo y lo que me ha contado.',
+          'Para responderte, envío tu pregunta a la inteligencia artificial de Anthropic. Lo hago a través del servidor del estudio. No guardo nuestras conversaciones.',
+          'Solo si alguien quiere que le escribáis os hago llegar su nombre, su correo y lo que me ha contado.',
         ],
         siguen: ['precio', 'demo'],
       },
       demo: {
-        pregunta: 'Verlo en mi web',
-        respuesta: [
-          'Me alegra. Lo más fácil es que hables un rato con el equipo y te enseñen cómo quedaría en vuestra web.',
-          'Puedes escribirles o reservar directamente una llamada de 20 minutos.',
-        ],
+        pregunta: 'Ver Itza en mi web',
+        respuesta: ['Si te gustaría verme en vuestra web, mi equipo puede enseñarte cómo quedaría. Puedes escribirles un correo o reservar una llamada de 20 minutos.'],
         siguen: [],
         enlaces: [
           { texto: 'Escribir a proyectos@accesibilidadprimero.com', href: 'mailto:proyectos@accesibilidadprimero.com' },
-          { texto: 'Concertar una llamada', href: 'https://calendar.app.google/dQSj4D7tNMUHkrLn7' },
+          { texto: 'Reservar una llamada de 20 minutos', href: 'https://calendar.app.google/dQSj4D7tNMUHkrLn7' },
         ],
       },
     },
