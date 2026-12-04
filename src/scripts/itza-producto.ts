@@ -2,7 +2,11 @@
    La landing conversacional de Itza (03/12/2026). Ver
    src/paginas/itza/conversacion.astro.
 
-   1. El saludo se escribe letra a letra; después salen las pastillas.
+   0. El idioma, el del navegador (Johnny, 04/12/2026: sin selector). Si no
+      hay guion en ese idioma, castellano.
+   1. «Hola, soy» se escribe letra a letra; después aparecen el logotipo y
+      cómo empezar (escribiendo o con el micrófono). Sin pastillas: salen
+      cuando empieza la conversación.
    2. Una pastilla abre la ventana (la barra y las pastillas se retiran, como
       en Contacto) y Itza responde con el guion (guion.ts), una burbuja por
       párrafo, tras los tres puntos. Debajo, las pastillas de lo que sigue.
@@ -21,11 +25,25 @@ const TOPE = 12; /* El del Worker (TOPE_PREGUNTAS). */
 function iniciar() {
   const raiz = document.querySelector<HTMLElement>('[data-itza-producto]');
   if (!raiz) return;
-  const G = JSON.parse(raiz.dataset.itzaProducto ?? '{}') as Guion & { lang: 'es' | 'ca' | 'en' };
+  type Lang = 'es' | 'ca' | 'en';
+  const datos = JSON.parse(raiz.dataset.itzaProducto ?? '{}') as { lang: Lang; guiones: Partial<Record<Lang, Guion>> };
+  const navegador = (navigator.languages?.length ? navigator.languages : [navigator.language])
+    .map((l) => l.toLowerCase().slice(0, 2)).find((l): l is Lang => l in datos.guiones);
+  const lang: Lang = navegador ?? datos.lang;
+  const G = { ...datos.guiones[lang]!, lang };
+  if (lang !== datos.lang) {
+    document.documentElement.lang = lang;
+    document.title = G.titulo;
+    const T = G as unknown as Record<string, string>;
+    raiz.querySelectorAll<HTMLElement>('[data-t]').forEach((el) => { el.textContent = T[el.dataset.t!]; });
+    tecleoTexto(raiz, G.saludoH1);
+  }
   const q = <T extends Element>(s: string) => raiz.querySelector<T>(s)!;
   const saludo = q<HTMLElement>('[data-itza-saludo]');
   const tecleo = q<HTMLElement>('[data-itza-tecleo]');
-  const cursor = q<HTMLElement>('[data-itza-cursor]');
+  const logo = q<HTMLElement>('[data-itza-logo]');
+  const intro = q<HTMLElement>('[data-itza-intro]');
+  const micIntro = q<HTMLButtonElement>('[data-itza-voz-intro]');
   const panel = q<HTMLElement>('#itza-panel');
   const log = q<HTMLElement>('[data-itza-log]');
   const rapidas = q<HTMLElement>('[data-itza-rapidas]');
@@ -58,7 +76,7 @@ function iniciar() {
   /* Las pastillas de la entrada, bajo el saludo. */
   const pintaOpciones = () => {
     opciones.replaceChildren(...G.inicioTemas.map((k) => { const li = document.createElement('li'); const b = boton(k); b.className = 'itza-opcion'; li.append(b); return li; }));
-    opciones.hidden = false;
+    opciones.hidden = G.inicioTemas.length === 0;
   };
 
   const linea = (texto: string, quien: 'tu' | 'itza') => {
@@ -102,7 +120,7 @@ function iniciar() {
     panel.hidden = true;
     saludo.hidden = false;
     barra.hidden = false;
-    opciones.hidden = false;
+    pintaOpciones();
     campoBarra.focus();
   };
 
@@ -182,6 +200,7 @@ function iniciar() {
     ];
     let activo: (typeof micros)[number] | null = null;
     const parar = () => {
+      micIntro.classList.remove('escuchando');
       if (!activo) return;
       activo[0].classList.remove('escuchando');
       activo[0].querySelector('[data-itza-voz-texto]')!.textContent = G.hablar;
@@ -191,6 +210,13 @@ function iniciar() {
     rec.onend = parar;
     rec.onerror = parar;
     barra.classList.add('con-voz');
+    /* El micrófono del texto de bienvenida hace lo mismo que el de la barra. */
+    raiz.querySelector<HTMLElement>('[data-itza-con-voz]')!.hidden = false;
+    raiz.querySelector<HTMLElement>('[data-itza-sin-voz]')!.hidden = true;
+    micIntro.addEventListener('click', () => {
+      micIntro.classList.toggle('escuchando', !micros[0][0].classList.contains('escuchando'));
+      micros[0][0].click();
+    });
     for (const m of micros) {
       m[0].hidden = false;
       m[0].addEventListener('click', () => {
@@ -205,23 +231,27 @@ function iniciar() {
 
   /* El saludo, letra a letra (Johnny, 03/12/2026: «más fluido»). El texto
      entero se coloca desde el principio, invisible, y las letras aparecen
-     con un fundido corto a un ritmo constante: así las líneas no saltan
-     mientras se escribe (antes, text-wrap: balance recolocaba la frase en
-     cada letra). Con movimiento reducido, entero. */
-  cursor.classList.add('fuera');
-  if (reduce) { tecleo.textContent = G.saludo; pintaOpciones(); return; }
-  /* Las pastillas ocupan su sitio desde el principio, invisibles: al
-     aparecer no empujan el saludo hacia arriba. */
+     con un fundido corto a un ritmo constante: así nada salta mientras se
+     escribe. Después, el logotipo y cómo empezar. Con movimiento reducido,
+     todo a la vez. */
   pintaOpciones();
-  opciones.classList.add('esperando');
-  const letras = [...G.saludo].map((c) => { const sp = document.createElement('span'); sp.className = 'letra'; sp.textContent = c; return sp; });
+  const muestra = () => { logo.classList.add('visto'); intro.classList.add('visto'); };
+  if (reduce) { muestra(); return; }
+  const texto = tecleo.textContent ?? '';
+  const letras = [...texto].map((c) => { const sp = document.createElement('span'); sp.className = 'letra'; sp.textContent = c; return sp; });
   tecleo.replaceChildren(...letras);
   let t = 450;
   letras.forEach((sp, n) => {
     setTimeout(() => sp.classList.add('vista'), t);
-    t += /[.,]/.test(G.saludo[n]) ? 260 : 34;
+    t += /[.,]/.test(texto[n]) ? 260 : 45;
   });
-  setTimeout(() => opciones.classList.remove('esperando'), t + 350);
+  setTimeout(() => logo.classList.add('visto'), t + 150);
+  setTimeout(() => intro.classList.add('visto'), t + 650);
+}
+
+function tecleoTexto(raiz: HTMLElement, texto: string) {
+  const el = raiz.querySelector<HTMLElement>('[data-itza-tecleo]');
+  if (el) el.textContent = texto;
 }
 
 iniciar();

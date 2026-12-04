@@ -23,7 +23,7 @@ export interface Tema {
 
 export interface Guion {
   titulo: string; descripcion: string;
-  saludo: string; barra: string; escribe: string; enLinea: string; cerrar: string; conversacion: string;
+  saludo: string; saludoH1: string; intro: string; introVoz: string; introSinVoz: string; hablarItza: string; barra: string; escribe: string; enLinea: string; cerrar: string; conversacion: string;
   responder: string; hablar: string; escuchando: string; escribiendo: string; tu: string; yo: string;
   error: string; limite: string; marca: string; idioma: string; saltar: string; inicio: string;
   libre: string[];
@@ -108,7 +108,15 @@ export const GUION: { es: Guion } = {
   es: {
     titulo: 'Itza® · Asistente accesible para organizaciones con impacto social',
     descripcion: 'Itza responde las preguntas de quienes visitan la web de tu organización, las 24 horas, con teclado, voz y lector de pantalla. Desde 19 € al mes más IVA.',
-    saludo: 'Hola, soy Itza. Pregúntame lo que quieras sobre mí.',
+    saludo: 'Hola, soy Itza.',
+    /* El h1 (Johnny, 04/12/2026): «Hola, soy» y el logotipo de Itza. Debajo,
+       el texto con el micrófono dentro (o sin él, si el navegador no tiene
+       reconocimiento de voz). */
+    saludoH1: 'Hola, soy',
+    intro: 'Pregúntame lo que quieras sobre mí.',
+    introVoz: 'Lo puedes hacer escribiendo en la barra flotante o con tu voz, presionando aquí:',
+    introSinVoz: 'Escríbeme en la barra de abajo.',
+    hablarItza: 'Hablar con Itza',
     barra: 'Pregúntame lo que necesites',
     escribe: 'Escribe tu mensaje…',
     enLinea: 'En línea',
@@ -123,17 +131,21 @@ export const GUION: { es: Guion } = {
     marca: 'Itza · Accesibilidad Primero',
     idioma: 'Idioma', saltar: 'Salta a la conversación', inicio: 'Itza, inicio',
     /* Tras una pregunta escrita a mano, lo que aún no se ha visto. */
-    libre: ['web', 'contacto', 'demo'],
-    inicioTemas: ['que'],
+    libre: ['que', 'contacto', 'web'],
+    /* Sin pastillas al empezar (04/12/2026): aparecen con la conversación. */
+    inicioTemas: [],
     temas: {
       que: {
         pregunta: '¿Qué haces?',
         respuesta: [
           'Soy un asistente virtual para la web de tu organización. Vivo en una barra como esta y contesto, por escrito o hablando, a las personas que entran con una duda.',
           'Respondo con vuestra información, a cualquier hora. Cuando algo no lo sé, no me lo invento: lo digo y doy vuestro contacto. Y si alguien quiere que le escribáis, os paso su mensaje.',
-          'Para contártelo mejor: ¿en qué tipo de organización me imaginas?',
+          'Puedo estar en tu web de dos maneras:',
         ],
-        siguen: ['escuela', 'congreso', 'ong', 'cultural', 'fundacion', 'publica', 'otro'],
+        /* Johnny, 04/12/2026: después de «qué haces», las dos modalidades.
+           La de contacto es genérica; la de toda la web lleva a los caminos
+           por sector. */
+        siguen: ['contacto', 'web'],
       },
       sectores: {
         pregunta: 'Otro tipo de organización',
@@ -160,8 +172,9 @@ export const GUION: { es: Guion } = {
           'Me quedo en todas las páginas, en una barra como esta, y contesto sobre todo vuestro contenido: horarios, inscripciones, servicios, ayudas.',
           'Cada mes os cuento qué preguntas no supe responder, para que podáis completar la información. Y si alguien quiere hablar con el equipo, os paso su mensaje.',
           'Es Itza en toda la web: 36 € al mes más IVA, y lleva también la versión de contacto.',
+          'Para contártelo mejor: ¿en qué tipo de organización me imaginas?',
         ],
-        siguen: ['puesta', 'contacto', 'demo'],
+        siguen: ['escuela', 'congreso', 'ong', 'cultural', 'fundacion', 'publica', 'otro'],
       },
       contacto: {
         pregunta: 'Que ordene los mensajes de contacto',
@@ -170,7 +183,7 @@ export const GUION: { es: Guion } = {
           'A vosotros os llega cada mensaje ordenado, con lo que busca y sus datos, y podéis responder más rápido.',
           'Es Itza Contacto: 19 € al mes más IVA.',
         ],
-        siguen: ['puesta', 'web', 'demo'],
+        siguen: ['precio', 'puesta', 'demo'],
       },
       precio: {
         pregunta: 'Ver precios',

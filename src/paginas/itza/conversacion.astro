@@ -23,17 +23,16 @@ import '../../styles/fonts.css';
 import '../../styles/tokens.css';
 import '../../styles/base.css';
 import logoItza from '../../assets/productos/itza-logo.png';
-import iconoAP from '../../assets/estudio/icono.svg';
-import { LANGS, LANG_CODE, LANG_NAME, type Lang } from '../../i18n/config';
+import estrella from '../../assets/productos/itza-estrella.png';
 import { GUION } from './guion';
 
 interface Props { lang: 'es' }
 const { lang } = Astro.props;
 const G = GUION[lang];
-const raiz = (l: Lang) => (l === 'es' ? '/' : `/${l}/`);
 const LOGO = `<img class="logo-itza" src="${logoItza.src}" alt="Itza" width="968" height="341" />`;
 const conLogo = (s: string) => s.replace(/Itza/g, LOGO);
-const datos = JSON.stringify({ ...G, lang });
+/* Todos los idiomas que haya: el script elige el del navegador (04/12/2026). */
+const datos = JSON.stringify({ lang, guiones: GUION });
 ---
 
 <!doctype html>
@@ -52,22 +51,27 @@ const datos = JSON.stringify({ ...G, lang });
   </head>
   <body>
     <a class="saltar" href="#itza-pregunta">{G.saltar}</a>
-    <header class="cabeza">
-      <a class="cabeza__marca" href={raiz(lang)}><img src={logoItza.src} alt={G.inicio} width="968" height="341" /></a>
-      <nav aria-label={G.idioma}>
-        <ul class="idiomas">
-          {LANGS.map((l) => (
-            <li><a href={raiz(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}><span aria-hidden="true">{LANG_CODE[l]}</span><span class="sr-only">{LANG_NAME[l]}</span></a></li>
-          ))}
-        </ul>
-      </nav>
-    </header>
-
     <main class="itza" data-foco-contorno data-itza-producto={datos}>
-      <h1 class="saludo" data-itza-saludo>
-        <span class="sr-only">{G.saludo}</span>
-        <span aria-hidden="true" data-itza-tecleo></span><span class="cursor" aria-hidden="true" data-itza-cursor></span>
-      </h1>
+      {/* Johnny, 04/12/2026: sin cabecera ni selector de idioma; el logotipo,
+          dentro del titular («Hola, soy Itza»), y debajo cómo empezar. */}
+      <div class="entrada" data-itza-saludo>
+        <h1 class="saludo">
+          <span class="sr-only" data-t="saludo">{G.saludo}</span>
+          <span aria-hidden="true" data-itza-tecleo>{G.saludoH1}</span>
+          <img class="saludo__logo" data-itza-logo src={logoItza.src} alt="" width="968" height="341" />
+        </h1>
+        <p class="intro" data-itza-intro>
+          <span class="intro__pregunta" data-t="intro">{G.intro}</span>
+          <span class="intro__como" data-itza-con-voz hidden>
+            <span data-t="introVoz">{G.introVoz}</span>{' '}
+            <button type="button" class="intro__voz" data-itza-voz-intro>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+              <span class="sr-only" data-t="hablarItza">{G.hablarItza}</span>
+            </button>
+          </span>
+          <span class="intro__como" data-itza-sin-voz data-t="introSinVoz">{G.introSinVoz}</span>
+        </p>
+      </div>
 
       {/* Sin JS: el guion entero, en texto. */}
       <noscript>
@@ -80,7 +84,7 @@ const datos = JSON.stringify({ ...G, lang });
 
       <div id="itza-panel" class="itza-chat" hidden>
         <div class="itza-chat__cabeza">
-          <span class="itza-chat__icono"><img src={iconoAP.src} width={iconoAP.width} height={iconoAP.height} alt="" /></span>
+          <span class="itza-chat__icono"><img src={estrella.src} width="128" height="128" alt="" /></span>
           <div class="itza-chat__info"><p class="itza-chat__estado"><span class="itza-chat__punto"></span>{G.enLinea}</p></div>
           <button type="button" class="itza-chat__cerrar" data-itza-cerrar>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -130,36 +134,39 @@ const datos = JSON.stringify({ ...G, lang });
   :global(body) { margin: 0; background: var(--mint); color: var(--ink, #1a1a2e); font-family: 'Instrument Sans', system-ui, sans-serif; }
   .saltar { position: absolute; left: 16px; top: -100px; z-index: 10; padding: 10px 16px; background: #1a1a2e; color: #fff; border-radius: 8px; }
   .saltar:focus { top: 16px; }
-  .cabeza { position: fixed; inset: 0 0 auto 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px max(5vw, 16px); }
-  .cabeza__marca { display: inline-flex; align-items: center; min-block-size: 44px; }
-  .cabeza__marca img { block-size: 32px; inline-size: auto; }
-  .idiomas { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .idiomas a { display: inline-grid; place-items: center; min-inline-size: 44px; min-block-size: 44px; color: inherit; text-decoration: none; font-size: 18px; }
-  .idiomas a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  .idiomas a:focus-visible, .cabeza__marca:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 2px; border-radius: 4px; }
-
   .itza {
     --itza-fondo: #1a1a2e; --itza-acento: #5b4fcf; --itza-acento-oscuro: #3d33a0;
     --itza-burbuja: #efedfa; --itza-texto: #222; --itza-suave: #555;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px;
-    min-block-size: 100svh; box-sizing: border-box; padding: 88px max(5vw, 16px) 24px;
+    min-block-size: 100svh; box-sizing: border-box; padding: 32px max(5vw, 16px) 24px;
   }
   .itza p { margin: 0; }
+  .entrada { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 24px; text-align: center; }
+  .entrada[hidden] { display: none; }
   .saludo {
-    flex: 1; display: flex; align-items: center; margin: 0; max-inline-size: 16ch; text-align: center;
-    font-size: clamp(36px, 5.4vw, 72px); line-height: 1.06; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance;
+    display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0.25em; margin: 0;
+    font-size: clamp(44px, 7vw, 96px); line-height: 1.05; font-weight: 500; letter-spacing: -0.02em;
   }
-  .saludo[hidden] { display: none; }
-  /* Un bloque, no display: contents: el h1 es flex y, con contents, cada
-     letra era un elemento flex, sin espacios ni saltos de línea (04/12/2026). */
-  .saludo > span[data-itza-tecleo] { display: block; }
-  .cursor { display: inline-block; inline-size: 0.06em; block-size: 0.85em; margin-inline-start: 0.04em; background: currentColor; vertical-align: -0.06em; }
-  @media (prefers-reduced-motion: no-preference) { .cursor { animation: parpadeo 1s steps(1) infinite; } }
-  @keyframes parpadeo { 50% { opacity: 0; } }
-  .cursor.fuera { display: none; }
+  .saludo__logo { block-size: 0.95em; inline-size: auto; align-self: center; translate: 0 0.04em; }
+  .intro { display: grid; gap: 12px; justify-items: center; max-inline-size: 36ch; margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; text-wrap: balance; }
+  .intro__pregunta { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; font-weight: 500; }
+  .intro [hidden] { display: none; }
+  .intro__voz {
+    display: inline-grid; place-items: center; inline-size: 48px; block-size: 48px; margin-inline-start: 6px; vertical-align: middle;
+    padding: 0; border: 2px solid var(--itza-fondo); border-radius: 50%; background: var(--itza-fondo); color: #fff; cursor: pointer;
+  }
+  .intro__voz:hover { background: var(--itza-acento); border-color: var(--itza-acento); }
+  .intro__voz:focus-visible { outline: 3px solid var(--itza-fondo); outline-offset: 3px; }
+  .intro__voz.escuchando { background: var(--itza-acento); border-color: var(--itza-acento); }
+  /* Aparición: letra a letra el «Hola, soy», luego el logotipo y el texto. */
   .saludo :global(.letra) { opacity: 0; }
   .saludo :global(.letra.vista) { opacity: 1; }
-  @media (prefers-reduced-motion: no-preference) { .saludo :global(.letra) { transition: opacity 0.22s ease-out; } }
+  .js .saludo__logo:not(.visto), .js .intro:not(.visto) { opacity: 0; }
+  .saludo__logo.visto, .intro.visto { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .saludo :global(.letra) { transition: opacity 0.22s ease-out; }
+    .saludo__logo, .intro { transition: opacity 0.5s ease-out; }
+  }
   .sin-js { max-inline-size: 760px; display: grid; gap: 24px; }
   .sin-js h2 { font-size: 22px; margin: 0 0 8px; }
   .sin-js p { margin: 0 0 8px; }
