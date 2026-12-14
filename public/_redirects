@@ -13,6 +13,9 @@
 /pero-que-es-la-wcag/  /blog/pero-que-es-la-wcag/  301
 /tipografia-accesible-atkinson-hyperlegible/  /blog/tipografia-accesible-atkinson-hyperlegible/  301
 /a11yprimero/  /blog/a11yprimero/  301
+# Variante con guion que Google rastreó (Search Console, 14/12/2026: 404)
+/a11y-primero/  /blog/a11yprimero/  301
+/a11y-primero  /blog/a11yprimero/  301
 
 # ── Categorías de WordPress ──
 /category/accesibilidad-digital/  /blog/categoria/accesibilidad-digital/  301
@@ -86,6 +89,9 @@
 /ca/auditoria-daccessibilitat/  /ca/auditoria-accessibilitat-wcag/  301
 /en/accessibility-policy/  /en/accessibility-statement/  301
 /en/statement/  /en/accessibility-statement/  301
+# Política de privacidad del WordPress en inglés (Search Console, 14/12/2026: 404)
+/en/privacy-policy  /en/privacy/  301
+/en/privacy-policy/  /en/privacy/  301
 
 # ── Una página por servicio (Johnny, 14/11/2026) ──
 # Las direcciones para compartir del 07/11/2026 son ahora páginas propias
