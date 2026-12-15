@@ -129,10 +129,19 @@ const ui = t(lang);
     }
   }
   /* La banda va siempre en su propia fila, la última. */
-  /* Aire debajo de la banda (Johnny, 15/12/2026): el relleno del pie está
-     pensado para los enlaces de 44, y la imagen se quedaba a 12 del borde. */
-  .pie__financiacion { order: 9; flex-basis: 100%; width: 100%; margin-block-end: var(--space-24); }
+  /* 96 arriba y abajo de la banda (Johnny, 15/12/2026). Arriba se descuenta
+     el hueco entre filas del pie, que cambia con el ancho (--pie-hueco);
+     abajo, el relleno del pie, pensado para los enlaces de 44. */
+  .pie { --pie-hueco: var(--space-16); }
+  .pie__financiacion {
+    order: 9;
+    flex-basis: 100%;
+    width: 100%;
+    margin-block-start: calc(var(--space-96) - var(--pie-hueco));
+    margin-block-end: calc(var(--space-96) - (var(--space-24) - (var(--touch-min) - var(--meta-leading)) / 2));
+  }
+  @media (max-width: 767px) { .pie { --pie-hueco: var(--space-12); } }
   /* Centrada en todos los anchos (Johnny, 15/12/2026). */
   .pie__banda { display: block; width: 100%; max-width: 960px; height: auto; margin-inline: auto; }
-  @media (min-width: 1024px) { .pie { flex-wrap: wrap; row-gap: var(--space-24); } }
+  @media (min-width: 1024px) { .pie { flex-wrap: wrap; row-gap: var(--space-24); --pie-hueco: var(--space-24); } }
 </style>
