@@ -2,6 +2,8 @@
 import { NAV_LEGAL, path, type Lang } from '../i18n/config';
 import { t } from '../i18n/ui';
 import { conMarca } from '../i18n/marca';
+import { Picture } from 'astro:assets';
+import banda from '../assets/kit-digital/banda-kit-digital.png';
 const { lang } = Astro.props as { lang: Lang };
 const ui = t(lang);
 ---
@@ -25,6 +27,23 @@ const ui = t(lang);
       <li class="pie__lf"><a href={path('lecturaFacil', lang)} class="pie__enlace">{ui.nav.lecturaFacil}</a></li>
     </ul>
   </nav>
+  {/* Banda de financiación del Kit Digital (Johnny, 15/12/2026): obligación de
+      publicidad de la ayuda, no está en el Figma (pendiente de llevarla).
+      Es la versión monocroma oficial, pasada a Ink (#2c2c2c). Son logotipos:
+      la excepción de 1.4.5, y su texto va entero en el alt. En oscuro se
+      invierte como los demás dibujos monocromos. */}
+  <div class="pie__financiacion">
+    <Picture
+      src={banda}
+      alt={ui.footerFinanciacion}
+      formats={['avif', 'webp']}
+      widths={[800, 1200, 1920]}
+      sizes="(min-width: 1032px) 960px, calc(100vw - 48px)"
+      class="pie__banda"
+      data-invertir-oscuro
+      loading="lazy"
+    />
+  </div>
 </footer>
 
 <style>
@@ -109,4 +128,9 @@ const ui = t(lang);
       gap: var(--space-48);
     }
   }
+  /* La banda va siempre en su propia fila, la última. */
+  .pie__financiacion { order: 9; flex-basis: 100%; width: 100%; }
+  .pie__banda { display: block; width: 100%; max-width: 960px; height: auto; }
+  @media (max-width: 767px) { .pie__banda { margin-inline: auto; } }
+  @media (min-width: 1024px) { .pie { flex-wrap: wrap; row-gap: var(--space-24); } }
 </style>

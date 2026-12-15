@@ -23,6 +23,7 @@ type Dict = {
   footerTagline: string;
   footerCopyright: string;
   footerNavLabel: string;
+  footerFinanciacion: string;
   ctaHeading: string;
   ctaAction: string;
   /** El botón del bloque de cierre (ContactCTA). El del hero sigue siendo `ctaAction`. */
@@ -91,6 +92,7 @@ export const UI: Record<Lang, Dict> = {
     footerTagline: 'Accesibilidad Primero. Siempre.',
     footerCopyright: '© 2026 Accesibilidad Primero',
     footerNavLabel: 'Pie de página',
+    footerFinanciacion: 'Programa Kit Digital financiado por los fondos Next Generation del Mecanismo de Recuperación y Resiliencia. Financiado por la Unión Europea, NextGenerationEU. Gobierno de España, Ministerio para la Transformación Digital y de la Función Pública, Secretaría de Estado de Digitalización e Inteligencia Artificial. Red.es. Plan de Recuperación, Transformación y Resiliencia. Kit Digital.',
     /* Cierre de todas las páginas (Johnny, 04/11/2026). */
     ctaHeading: 'Si tu proyecto es inclusivo,\ntu web también.',
     ctaAction: 'Cuéntanos tu proyecto',
@@ -161,6 +163,7 @@ export const UI: Record<Lang, Dict> = {
     footerTagline: 'Accesibilidad Primero. Sempre.',
     footerCopyright: '© 2026 Accesibilidad Primero',
     footerNavLabel: 'Peu de pàgina',
+    footerFinanciacion: 'Programa Kit Digital finançat pels fons Next Generation del Mecanisme de Recuperació i Resiliència. Finançat per la Unió Europea, NextGenerationEU. Govern d’Espanya, Ministeri per a la Transformació Digital i de la Funció Pública, Secretaria d’Estat de Digitalització i Intel·ligència Artificial. Red.es. Pla de Recuperació, Transformació i Resiliència. Kit Digital.',
     ctaHeading: 'Si el teu projecte és inclusiu,\nla teva web també.',
     ctaAction: 'Explica’ns el teu projecte',
     ctaCierre: 'Escriu-nos',
@@ -227,6 +230,7 @@ export const UI: Record<Lang, Dict> = {
     footerTagline: 'Accesibilidad Primero. Always.',
     footerCopyright: '© 2026 Accesibilidad Primero',
     footerNavLabel: 'Footer',
+    footerFinanciacion: 'Kit Digital programme funded by Next Generation funds from the Recovery and Resilience Facility. Funded by the European Union, NextGenerationEU. Government of Spain, Ministry for Digital Transformation and the Civil Service, Secretariat of State for Digitalisation and Artificial Intelligence. Red.es. Recovery, Transformation and Resilience Plan. Kit Digital.',
     ctaHeading: 'If your project is inclusive,\nyour website should be too.',
     ctaAction: 'Tell us about your project',
     ctaCierre: 'Get in touch',
