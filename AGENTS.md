@@ -747,7 +747,10 @@ los 5 s. Cada envío lleva tres señales que el Worker mira y no guarda: zona
 horaria del navegador, `navigator.webdriver` y número de idiomas. Fuera si
 hay webdriver, ningún idioma, zona UTC o una zona que no cuadra (más de 2 h)
 con la de la conexión (`request.cf.timezone`). Lo descartado sale en los
-registros del Worker con la red (ASN) para afinar; no va a la base.
+registros del Worker con la red (ASN) para afinar y, desde el 23/12/2026,
+suma uno en la tabla `descartes` (día y motivo, nada más: ni página, ni
+ciudad, ni red), que es lo que enseña «Robots descartados» en el panel. Solo
+cuentan las páginas vistas (`/api/v`), no las pulsaciones.
 
 **Mapa de interacción (Johnny, 15/11/2026).** En lugar de un mapa de calor
 de terceros (descartado el 11/10 por cookies y banner, y porque no ve el
