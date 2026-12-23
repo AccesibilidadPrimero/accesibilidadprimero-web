@@ -114,8 +114,29 @@ type Cf = { city?: string; region?: string; country?: string; timezone?: string;
 
 /* Lo que se descarta queda en los registros del Worker (Cloudflare,
    Observabilidad), con la red, para afinar la lista. No va a la base. */
-function descartar(motivo: string, cf: Cf) {
+/* El día en Valencia, para que el panel lo cuente con el mismo calendario
+   que las visitas. */
+const diaLocal = (ahora = new Date()) =>
+  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(ahora);
+
+/**
+ * Una página vista que no se cuenta porque la abrió un programa. En la tabla
+ * `descartes` solo se suma uno al día y al motivo: ni la página, ni la
+ * ciudad, ni la red (23/12/2026: hasta hoy solo iba al registro del Worker y
+ * el panel enseñaba siempre «Ninguno»). Solo lo llama /api/v: una pulsación
+ * descartada no es otra página.
+ */
+function descartar(motivo: string, cf: Cf, base?: BaseD1, esperar?: (p: Promise<unknown>) => void) {
   console.log('visitas: fuera', motivo, cf.asn ?? '', cf.asOrganization ?? '', cf.city ?? '');
+  if (base && esperar) {
+    esperar(
+      base
+        .prepare('INSERT INTO descartes (dia, motivo, n) VALUES (?, ?, 1) ON CONFLICT (dia, motivo) DO UPDATE SET n = n + 1')
+        .bind(diaLocal(), motivo)
+        .run()
+        .catch((e) => console.error('descartes: no se pudo guardar', e)),
+    );
+  }
   return sinContenido();
 }
 
@@ -139,7 +160,11 @@ const REDES: [RegExp, string][] = [
   [/(^|\.)telegram\.(org|me)$|^t\.me$|^telegram$/, 'Telegram'],
 ];
 
-const BUSCADORES = /(^|\.)(google|bing|duckduckgo|ecosia|yahoo|yandex|qwant|startpage|baidu)\.[a-z.]+$|^search\.brave\.com$/;
+/* El nombre del buscador sale del propio patrón, no de la primera parte del
+   dominio: con m.baidu.com, cn.bing.com o la app de Google en Android
+   (com.google.android.googlequicksearchbox) el panel enseñaba «M», «Cn» o
+   «Com» (23/12/2026). */
+const BUSCADORES = /(?:^|\.)(google|bing|duckduckgo|ecosia|yahoo|yandex|qwant|startpage|baidu)\.[a-z.]+$|^search\.(brave)\.com$/;
 
 const IAS: [RegExp, string][] = [
   [/(^|\.)chatgpt\.com$|(^|\.)openai\.com$|^chatgpt$/, 'ChatGPT'],
@@ -181,7 +206,8 @@ export function clasificar(referencia: string, marca: string): { fuente: Fuente;
   if (red) return { fuente: 'redes', origen: red, entrada: true };
   const ia = buscar(IAS, host);
   if (ia) return { fuente: 'ia', origen: ia, entrada: true };
-  if (BUSCADORES.test(host)) return { fuente: 'buscador', origen: host.split('.')[0], entrada: true };
+  const buscador = host.match(BUSCADORES);
+  if (buscador) return { fuente: 'buscador', origen: buscador[1] ?? buscador[2], entrada: true };
   return { fuente: 'enlace', origen: host, entrada: true };
 }
 
@@ -199,7 +225,7 @@ const sinContenido = () => new Response(null, { status: 204, headers: { 'cache-c
  * estudio. Devuelve la respuesta si la petición se queda aquí, o null si
  * sigue.
  */
-function filtrar(request: Request, base: BaseD1 | undefined): Response | null {
+function filtrar(request: Request, base: BaseD1 | undefined): Response | string | null {
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } });
 
   /* Solo desde nuestras páginas. `sec-fetch-site` cubre los navegadores que
@@ -208,9 +234,11 @@ function filtrar(request: Request, base: BaseD1 | undefined): Response | null {
   const mismoSitio = request.headers.get('origin') === url.origin || request.headers.get('sec-fetch-site') === 'same-origin';
   if (!mismoSitio) return new Response(null, { status: 403 });
 
-  if (!base || noContar(request) || AUTOMATICO.test(request.headers.get('user-agent') ?? '')) return sinContenido();
+  if (!base || noContar(request)) return sinContenido();
+  /* Robots: el motivo vuelve a quien llama, que decide si lo cuenta. */
+  if (AUTOMATICO.test(request.headers.get('user-agent') ?? '')) return 'navegador automático';
   const red = (request as Request & { cf?: { asn?: number } }).cf?.asn;
-  if (red && CENTROS_DE_DATOS.has(red)) return sinContenido();
+  if (red && CENTROS_DE_DATOS.has(red)) return 'centro de datos';
   return null;
 }
 
@@ -229,6 +257,7 @@ export async function registrarVisita(
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } });
 
   const filtro = filtrar(request, base);
+  if (typeof filtro === 'string') return descartar(filtro, (request as Request & { cf?: Cf }).cf ?? {}, base, esperar);
   if (filtro || !base) return filtro ?? sinContenido();
   const vacio = sinContenido();
 
@@ -242,7 +271,7 @@ export async function registrarVisita(
   /* `request.cf` lo rellena Cloudflare; en local no existe. */
   const cf = (request as Request & { cf?: Cf }).cf ?? {};
   const motivo = robot(datos, cf.timezone);
-  if (motivo) return descartar(motivo, cf);
+  if (motivo) return descartar(motivo, cf, base, esperar);
   const ahora = Date.now();
 
   esperar(
@@ -285,7 +314,8 @@ export async function registrarInteraccion(
   esperar: (p: Promise<unknown>) => void,
 ): Promise<Response> {
   const filtro = filtrar(request, base);
-  if (filtro || !base) return filtro ?? sinContenido();
+  if (typeof filtro === 'string' || !base) return sinContenido();
+  if (filtro) return filtro;
 
   let d: Record<string, unknown>;
   try { d = JSON.parse(await request.text()); } catch { return new Response(null, { status: 400 }); }
