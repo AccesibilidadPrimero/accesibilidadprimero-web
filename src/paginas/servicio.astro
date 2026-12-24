@@ -42,7 +42,7 @@ const RUTA: Record<Servicio, RouteKey> = {
 };
 
 /* Lo que se lee sobre cada servicio en el blog. Solo artículos que existen
-   en ese idioma (los seis de normativa están en los tres). */
+   en ese idioma (los de normativa están en los tres). */
 type Lectura = { slug: string; titulo: string };
 const LECTURAS: Record<Servicio, Record<Lang, Lectura[]>> = {
   diseno: {
@@ -62,18 +62,21 @@ const LECTURAS: Record<Servicio, Record<Lang, Lectura[]>> = {
   },
   auditoria: {
     es: [
+      { slug: 'auditoria-accesibilidad-web-wcag-em-en-301-549', titulo: 'Auditoría de accesibilidad web: qué es, cómo se hace y qué exigir en el encargo' },
       { slug: 'ley-11-2023-accesibilidad-plazos-obligados-multas', titulo: 'Ley 11/2023 de accesibilidad: plazos, quién está obligado y multas' },
       { slug: 'requisitos-accesibilidad-web-licitaciones-publicas-une-en-301549', titulo: 'Accesibilidad web en licitaciones públicas: cómo cumplir la UNE-EN 301549' },
       { slug: 'plugins-widgets-accesibilidad-ley-11-2023', titulo: 'Por qué un widget de accesibilidad no te libra de la Ley 11/2023' },
       { slug: 'autopsia-web-no-accesible-5-errores-de-codigo', titulo: 'Autopsia de una web no accesible: 5 errores de código que suspenden una auditoría' },
     ],
     ca: [
+      { slug: 'auditoria-accessibilitat-web-wcag-em-en-301-549', titulo: 'Auditoria d’accessibilitat web: què és, com es fa i què exigir en l’encàrrec' },
       { slug: 'llei-11-2023-accessibilitat-terminis-obligats-multes', titulo: 'Llei 11/2023 d’accessibilitat: terminis, qui hi està obligat i multes' },
       { slug: 'requisits-accessibilitat-web-licitacions-publiques-une-en-301549', titulo: 'Accessibilitat web en licitacions públiques: com complir la UNE-EN 301549' },
       { slug: 'widgets-accessibilitat-llei-11-2023', titulo: 'Per què un widget d’accessibilitat no t’eximeix de la Llei 11/2023' },
       { slug: 'autopsia-web-no-accessible-5-errors-de-codi', titulo: 'Autòpsia d’un web no accessible: 5 errors de codi que suspenen una auditoria' },
     ],
     en: [
+      { slug: 'web-accessibility-audit-wcag-em-en-301-549', titulo: 'Web accessibility audits: what they are, how they’re done and what to ask for' },
       { slug: 'spain-law-11-2023-accessibility-deadlines-fines', titulo: 'Spain’s accessibility Law 11/2023: deadlines, who it applies to and fines' },
       { slug: 'web-accessibility-public-tenders-en-301-549-spain', titulo: 'Web accessibility in public tenders in Spain: how to meet UNE-EN 301549' },
       { slug: 'accessibility-widgets-overlays-spanish-law-11-2023', titulo: 'Why an accessibility widget doesn’t get you off the hook under Law 11/2023' },
@@ -84,13 +87,16 @@ const LECTURAS: Record<Servicio, Record<Lang, Lectura[]>> = {
     es: [
       { slug: 'pero-que-es-la-wcag', titulo: 'Pero, ¿qué es la WCAG? ¿Y por qué sus recomendaciones son la referencia en accesibilidad digital?' },
       { slug: 'tipografia-accesible-lo-que-dice-la-wcag', titulo: 'Tipografía accesible: tamaños, espaciado y contraste. Lo que dice la WCAG y lo que aplicamos nosotros' },
+      { slug: 'auditoria-accesibilidad-web-wcag-em-en-301-549', titulo: 'Auditoría de accesibilidad web: qué es, cómo se hace y qué exigir en el encargo' },
       { slug: 'ley-11-2023-accesibilidad-plazos-obligados-multas', titulo: 'Ley 11/2023 de accesibilidad: plazos, quién está obligado y multas' },
     ],
     ca: [
+      { slug: 'auditoria-accessibilitat-web-wcag-em-en-301-549', titulo: 'Auditoria d’accessibilitat web: què és, com es fa i què exigir en l’encàrrec' },
       { slug: 'llei-11-2023-accessibilitat-terminis-obligats-multes', titulo: 'Llei 11/2023 d’accessibilitat: terminis, qui hi està obligat i multes' },
       { slug: 'autopsia-web-no-accessible-5-errors-de-codi', titulo: 'Autòpsia d’un web no accessible: 5 errors de codi que suspenen una auditoria' },
     ],
     en: [
+      { slug: 'web-accessibility-audit-wcag-em-en-301-549', titulo: 'Web accessibility audits: what they are, how they’re done and what to ask for' },
       { slug: 'spain-law-11-2023-accessibility-deadlines-fines', titulo: 'Spain’s accessibility Law 11/2023: deadlines, who it applies to and fines' },
       { slug: 'inaccessible-website-autopsy-5-code-errors', titulo: 'Autopsy of an inaccessible website: 5 code errors that fail an audit' },
     ],

@@ -112,7 +112,7 @@ export const AUDITORIA = {
         { nombre: 'Llenguatge.', texto: 'Claredat del text, barreres cognitives i comunicació inclusiva. Per a nosaltres, la paraula també és accessibilitat.' },
       ],
       entregamos:
-        'Un resum per a la direcció, les incidències ordenades per prioritat, un pla d’acció i la declaració d’accessibilitat de la teva web.',
+        'Un resum per a la direcció, el mètode i la llista de pàgines revisades, el resultat de cada requisit, les incidències ordenades per prioritat, un pla d’acció i la declaració d’accessibilitat de la teva web.',
       tarifas: [
         { titulo: 'Webs de fins a 10 pàgines per auditar', precio: 'De 590 a 790 € + IVA', incluye: ['Reunió de 60 minuts', 'De 5 a 7 dies feiners'] },
         { titulo: 'Webs de fins a 25 pàgines per auditar', nombre: 'Completa', precio: 'De 1.200 a 1.800 € + IVA', incluye: ['Reunió de 90 minuts', 'Dues setmanes de suport per correu', 'De 10 a 15 dies feiners'] },
@@ -130,7 +130,7 @@ export const AUDITORIA = {
         { nombre: 'Language.', texto: 'Clarity of the text, cognitive barriers and inclusive communication. For us, words are accessibility too.' },
       ],
       entregamos:
-        'A summary for management, issues ranked by priority, an action plan and your website’s accessibility statement.',
+        'A summary for management, the method and the list of pages reviewed, the result for each requirement, issues ranked by priority, an action plan and your website’s accessibility statement.',
       tarifas: [
         { titulo: 'Websites with up to 10 pages to audit', precio: '€590 to €790 + VAT', incluye: ['A 60-minute meeting', '5 to 7 working days'] },
         { titulo: 'Websites with up to 25 pages to audit', nombre: 'Full', precio: '€1,200 to €1,800 + VAT', incluye: ['A 90-minute meeting', 'Two weeks of email support', '10 to 15 working days'] },
@@ -162,7 +162,7 @@ export const AUDITORIA = {
     },
   ] satisfies Punto[],
   entregamos:
-    'Un resumen para dirección, las incidencias ordenadas por prioridad, un plan de acción y la declaración de accesibilidad de tu web.',
+    'Un resumen para dirección, el método y la lista de páginas revisadas, el resultado de cada requisito, las incidencias ordenadas por prioridad, un plan de acción y la declaración de accesibilidad de tu web.',
   tarifas: [
     {
       titulo: 'Webs hasta 10 páginas a auditar',

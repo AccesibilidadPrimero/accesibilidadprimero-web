@@ -27,9 +27,9 @@ export interface Pregunta {
 }
 
 export const ACTUALIZADO: Record<Lang, string> = {
-  es: 'Respuestas sobre la ley española, catalana y europea, actualizadas el 7 de noviembre de 2026. No son asesoramiento jurídico: si necesitas saber exactamente qué obliga a tu organización, confírmalo con asesoría jurídica.',
-  ca: 'Respostes sobre la llei espanyola, catalana i europea, actualitzades el 7 de novembre de 2026. No són assessorament jurídic: si necessites saber exactament què obliga la teva organització, confirma-ho amb assessoria jurídica.',
-  en: 'Answers about Spanish, Catalan and EU law, updated on 7 November 2026. They are not legal advice: if you need to know exactly what applies to your organisation, check with a legal adviser.',
+  es: 'Respuestas sobre la ley española, catalana y europea, actualizadas el 24 de diciembre de 2026. No son asesoramiento jurídico: si necesitas saber exactamente qué obliga a tu organización, confírmalo con asesoría jurídica.',
+  ca: 'Respostes sobre la llei espanyola, catalana i europea, actualitzades el 24 de desembre de 2026. No són assessorament jurídic: si necessites saber exactament què obliga la teva organització, confirma-ho amb assessoria jurídica.',
+  en: 'Answers about Spanish, Catalan and EU law, updated on 24 December 2026. They are not legal advice: if you need to know exactly what applies to your organisation, check with a legal adviser.',
 };
 
 export const PREGUNTAS: Record<Lang, Pregunta[]> = {
@@ -100,9 +100,9 @@ export const PREGUNTAS: Record<Lang, Pregunta[]> = {
       pregunta: 'Qué implica la norma UNE-EN 301 549',
       corta: 'Es la norma técnica europea de accesibilidad de productos y servicios digitales, y para la web remite a la WCAG en nivel AA.',
       detalle: [
-        'La EN 301 549 la elaboran los organismos europeos de normalización y UNE la publica en España como UNE-EN 301 549. Es la referencia técnica de las dos directivas europeas: cumplirla da presunción de que se cumple la ley.',
+        'La EN 301 549 la elaboran los organismos europeos de normalización y UNE la publica en España como UNE-EN 301 549. Es la referencia técnica de la accesibilidad digital en Europa. En las webs públicas, cumplir la versión citada en el Diario Oficial de la UE da presunción de que se cumple la ley. Para los servicios de empresas de la Ley 11/2023 no nos consta que esté citada todavía: sirve como guía, pero no da esa presunción.',
         'Va más allá de la web: cubre documentos, aplicaciones, software, equipos y comunicaciones en tiempo real, como el chat o la videollamada.',
-        'La versión que da hoy presunción de conformidad es la 3.2.1, basada en la WCAG 2.1. La 4.1.1, basada en la WCAG 2.2, se publicó en septiembre de 2026 y pasará a ser la referencia cuando la cite el Diario Oficial de la UE, previsto para finales de 2026. Si tu web cumple la WCAG 2.2 AA, ya estás preparado.',
+        'La versión que hoy da presunción de conformidad a las webs públicas es la 3.2.1, basada en la WCAG 2.1. La 4.1.1, basada en la WCAG 2.2, se publicó en septiembre de 2026 y pasará a ser la referencia cuando la cite el Diario Oficial de la UE. A 24 de diciembre de 2026 no nos consta que lo haya hecho. Si tu web cumple la WCAG 2.2 AA, ya estás preparado.',
       ],
     },
     {
@@ -252,9 +252,9 @@ export const PREGUNTAS: Record<Lang, Pregunta[]> = {
       pregunta: 'Què implica la norma UNE-EN 301 549',
       corta: 'És la norma tècnica europea d’accessibilitat de productes i serveis digitals, i per al web remet a la WCAG en nivell AA.',
       detalle: [
-        'L’EN 301 549 l’elaboren els organismes europeus de normalització i UNE la publica a Espanya com a UNE-EN 301 549. És la referència tècnica de les dues directives europees: complir-la dona presumpció que es compleix la llei.',
+        'L’EN 301 549 l’elaboren els organismes europeus de normalització i UNE la publica a Espanya com a UNE-EN 301 549. És la referència tècnica de l’accessibilitat digital a Europa. En els webs públics, complir la versió citada al Diari Oficial de la UE dona presumpció que es compleix la llei. Per als serveis d’empreses de la Llei 11/2023 no ens consta que hi estigui citada encara: serveix com a guia, però no dona aquesta presumpció.',
         'Va més enllà del web: cobreix documents, aplicacions, programari, equips i comunicacions en temps real, com el xat o la videotrucada.',
-        'La versió que avui dona presumpció de conformitat és la 3.2.1, basada en la WCAG 2.1. La 4.1.1, basada en la WCAG 2.2, es va publicar el setembre de 2026 i passarà a ser la referència quan la citi el Diari Oficial de la UE, previst per a finals de 2026. Si la teva web compleix la WCAG 2.2 AA, ja estàs preparat.',
+        'La versió que avui dona presumpció de conformitat als webs públics és la 3.2.1, basada en la WCAG 2.1. La 4.1.1, basada en la WCAG 2.2, es va publicar el setembre de 2026 i passarà a ser la referència quan la citi el Diari Oficial de la UE. A 24 de desembre de 2026 no ens consta que ho hagi fet. Si la teva web compleix la WCAG 2.2 AA, ja estàs preparat.',
       ],
     },
     {
@@ -404,9 +404,9 @@ export const PREGUNTAS: Record<Lang, Pregunta[]> = {
       pregunta: 'What the EN 301 549 standard involves',
       corta: 'It is the European technical standard for the accessibility of digital products and services, and for the web it refers to WCAG at level AA.',
       detalle: [
-        'EN 301 549 is drawn up by the European standards bodies; in Spain, UNE publishes it as UNE-EN 301 549. It is the technical reference for both European directives: meeting it gives a presumption that you meet the law.',
+        'EN 301 549 is drawn up by the European standards bodies; in Spain, UNE publishes it as UNE-EN 301 549. It is the technical reference for digital accessibility in Europe. For public sector websites, meeting the version cited in the Official Journal of the EU gives a presumption that you meet the law. For company services covered by the European Accessibility Act, we are not aware of it being cited yet: it works as a guide, but does not give that presumption.',
         'It goes beyond the web: it also covers documents, apps, software, hardware and real-time communication such as chat and video calls.',
-        'The version that currently gives a presumption of conformity is 3.2.1, based on WCAG 2.1. Version 4.1.1, based on WCAG 2.2, was published in September 2026 and will become the reference once it is cited in the Official Journal of the EU, expected by the end of 2026. If your website meets WCAG 2.2 AA, you are already prepared.',
+        'The version that currently gives public sector websites a presumption of conformity is 3.2.1, based on WCAG 2.1. Version 4.1.1, based on WCAG 2.2, was published in September 2026 and will become the reference once it is cited in the Official Journal of the EU. As of 24 December 2026, we are not aware of that having happened. If your website meets WCAG 2.2 AA, you are already prepared.',
       ],
     },
     {

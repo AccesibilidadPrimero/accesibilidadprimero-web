@@ -148,8 +148,8 @@ const T = {
 }[lang];
 
 /* Las tres columnas fijas. Fechas y normas comprobadas el 06/11/2026: la
-   EN 301 549 v4.1.1 se publicó el 2 de septiembre de 2026 y la Comisión la
-   citará en el Diario Oficial a finales de 2026 (ETSI, NDA de Irlanda).
+   EN 301 549 v4.1.1 se publicó el 2 de septiembre de 2026 y a
+   24/12/2026 no consta citada en el Diario Oficial.
    Cuando se cite, cambia el último párrafo de «Políticas europeas». */
 interface Columna { id: string; titulo: string; resumen: string; parrafos?: string[]; glosario?: [string, string][] }
 const COLUMNAS: Record<Lang, Columna[]> = {
@@ -170,7 +170,7 @@ const COLUMNAS: Record<Lang, Columna[]> = {
       parrafos: [
         'La Directiva (UE) 2016/2102, de accesibilidad de los sitios web y aplicaciones del sector público. En España la traspone el Real Decreto 1112/2018: las administraciones tienen que cumplirla y publicar su declaración de accesibilidad.',
         'El Acta Europea de Accesibilidad, la Directiva (UE) 2019/882. Se aplica desde el 28 de junio de 2025 a productos y servicios como el comercio electrónico, la banca, el transporte o los libros electrónicos. En España la traspone la Ley 11/2023. Las microempresas que prestan servicios quedan fuera.',
-        'Las dos remiten a la misma norma técnica, la EN 301 549, y esta remite a la WCAG en nivel AA. La versión que hoy da presunción de conformidad es la 3.2.1, basada en la WCAG 2.1. La 4.1.1, basada en la WCAG 2.2, se publicó en septiembre de 2026 y pasará a ser la referencia cuando la cite el Diario Oficial de la UE, previsto para finales de 2026.',
+        'Las dos remiten a la misma norma técnica, la EN 301 549, y esta remite a la WCAG en nivel AA. La versión que hoy da presunción de conformidad a las webs públicas es la 3.2.1, basada en la WCAG 2.1. La 4.1.1, basada en la WCAG 2.2, se publicó en septiembre de 2026 y pasará a ser la referencia cuando la cite el Diario Oficial de la UE. A 24 de diciembre de 2026 no nos consta que lo haya hecho.',
         'No somos un despacho de abogados. Si tu organización necesita saber exactamente qué le obliga, conviene confirmarlo con asesoría jurídica.',
       ],
     },
@@ -209,7 +209,7 @@ const COLUMNAS: Record<Lang, Columna[]> = {
       parrafos: [
         'La Directiva (UE) 2016/2102, d’accessibilitat dels llocs web i aplicacions del sector públic. A Espanya la transposa el Reial decret 1112/2018: les administracions l’han de complir i publicar la seva declaració d’accessibilitat.',
         'L’Acta Europea d’Accessibilitat, la Directiva (UE) 2019/882. S’aplica des del 28 de juny de 2025 a productes i serveis com el comerç electrònic, la banca, el transport o els llibres electrònics. A Espanya la transposa la Llei 11/2023. Les microempreses que presten serveis en queden fora.',
-        'Totes dues remeten a la mateixa norma tècnica, l’EN 301 549, i aquesta remet a la WCAG en nivell AA. La versió que avui dona presumpció de conformitat és la 3.2.1, basada en la WCAG 2.1. La 4.1.1, basada en la WCAG 2.2, es va publicar el setembre de 2026 i passarà a ser la referència quan la citi el Diari Oficial de la UE, previst per a finals de 2026.',
+        'Totes dues remeten a la mateixa norma tècnica, l’EN 301 549, i aquesta remet a la WCAG en nivell AA. La versió que avui dona presumpció de conformitat als webs públics és la 3.2.1, basada en la WCAG 2.1. La 4.1.1, basada en la WCAG 2.2, es va publicar el setembre de 2026 i passarà a ser la referència quan la citi el Diari Oficial de la UE. A 24 de desembre de 2026 no ens consta que ho hagi fet.',
         'No som un despatx d’advocats. Si la teva organització necessita saber exactament què l’obliga, convé confirmar-ho amb assessoria jurídica.',
       ],
     },
@@ -248,7 +248,7 @@ const COLUMNAS: Record<Lang, Columna[]> = {
       parrafos: [
         'Directive (EU) 2016/2102, on the accessibility of public sector websites and apps. In Spain it is transposed by Royal Decree 1112/2018: public bodies must comply and publish an accessibility statement.',
         'The European Accessibility Act, Directive (EU) 2019/882. It has applied since 28 June 2025 to products and services such as e-commerce, banking, transport and e-books. In Spain it is transposed by Act 11/2023. Microenterprises that provide services are exempt.',
-        'Both refer to the same technical standard, EN 301 549, which in turn refers to WCAG at level AA. The version that currently gives a presumption of conformity is 3.2.1, based on WCAG 2.1. Version 4.1.1, based on WCAG 2.2, was published in September 2026 and will become the reference once it is cited in the Official Journal of the EU, expected by the end of 2026.',
+        'Both refer to the same technical standard, EN 301 549, which in turn refers to WCAG at level AA. The version that currently gives public sector websites a presumption of conformity is 3.2.1, based on WCAG 2.1. Version 4.1.1, based on WCAG 2.2, was published in September 2026 and will become the reference once it is cited in the Official Journal of the EU. As of 24 December 2026, we are not aware of that having happened.',
         'We are not a law firm. If your organisation needs to know exactly what applies to it, check with a legal adviser.',
       ],
     },

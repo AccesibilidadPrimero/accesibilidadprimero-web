@@ -2,7 +2,7 @@
    que recorren una lista de URL la pasan por aquí para medir los tres
    idiomas. Los segmentos son los de src/i18n/config.ts. Del blog, solo lo
    que existe en los tres idiomas (07/11/2026): el listado, una categoría y
-   los seis artículos con `clave`, cada uno con su tramo final. */
+   los ocho artículos con `clave`, cada uno con su tramo final. */
 const SEG = {
   ca: { proyectos: 'projectes', servicios: 'serveis', estudio: 'estudi', contacto: 'contacte', privacidad: 'privacitat', cookies: 'galetes', 'declaracion-de-accesibilidad': 'declaracio-accessibilitat', 'que-hace-una-web-accesible': 'que-fa-un-web-accessible' },
   en: { proyectos: 'projects', servicios: 'services', estudio: 'studio', contacto: 'contact', privacidad: 'privacy', cookies: 'cookies', 'declaracion-de-accesibilidad': 'accessibility-statement', 'que-hace-una-web-accesible': 'what-makes-a-website-accessible' },
@@ -22,6 +22,8 @@ const BLOG = {
   '/blog/accesibilidad-web-licitaciones-generalitat-catalunya-valenciana/': ['/ca/blog/accessibilitat-web-licitacions-generalitat-catalunya-valenciana/', '/en/blog/web-accessibility-tenders-catalonia-valencia/'],
   '/blog/autopsia-web-no-accesible-5-errores-de-codigo/': ['/ca/blog/autopsia-web-no-accessible-5-errors-de-codi/', '/en/blog/inaccessible-website-autopsy-5-code-errors/'],
   '/blog/ley-11-2023-accesibilidad-plazos-obligados-multas/': ['/ca/blog/llei-11-2023-accessibilitat-terminis-obligats-multes/', '/en/blog/spain-law-11-2023-accessibility-deadlines-fines/'],
+  '/blog/auditoria-accesibilidad-web-wcag-em-en-301-549/': ['/ca/blog/auditoria-accessibilitat-web-wcag-em-en-301-549/', '/en/blog/web-accessibility-audit-wcag-em-en-301-549/'],
+  '/blog/rd-707-2026-accesibilidad-cognitiva-empresas/': ['/ca/blog/rd-707-2026-accessibilitat-cognitiva-empreses/', '/en/blog/spain-royal-decree-707-2026-cognitive-accessibility/'],
   '/blog/european-accessibility-act-licitaciones-europeas/': ['/ca/blog/european-accessibility-act-licitacions-europees/', '/en/blog/european-accessibility-act-eu-tenders-web-requirements/'],
 };
 
