@@ -44,6 +44,7 @@ const RUTAS = [
   '/blog/requisitos-accesibilidad-web-licitaciones-publicas-une-en-301549/', '/blog/plugins-widgets-accesibilidad-ley-11-2023/',
   '/blog/accesibilidad-web-licitaciones-generalitat-catalunya-valenciana/', '/blog/autopsia-web-no-accesible-5-errores-de-codigo/',
   '/blog/ley-11-2023-accesibilidad-plazos-obligados-multas/', '/blog/european-accessibility-act-licitaciones-europeas/',
+  '/blog/rd-707-2026-accesibilidad-cognitiva-empresas/', '/blog/auditoria-accesibilidad-web-wcag-em-en-301-549/',
 ];
 const PUERTO = 4399;
 const BASE = `http://localhost:${PUERTO}`;
