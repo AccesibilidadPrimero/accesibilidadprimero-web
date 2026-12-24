@@ -50,7 +50,7 @@ UNE-EN 301549 is the Spanish version of the European standard EN 301 549, which 
 
 Article 6 of Royal Decree 1112/2018 presumes that a website complies when it follows the harmonised standards published in the Official Journal of the European Union. The one cited today is EN 301 549 V3.2.1. In Spain it’s published as UNE-EN 301549:2022, and it matches WCAG 2.1 level AA.
 
-A change is coming. EN 301 549 V4.1.1 was published on 2 September 2026, and it moves to WCAG 2.2. It will have legal effect once it’s cited in the Official Journal, which is expected at the end of 2026. A website started today should already be designed with WCAG 2.2. It adds six criteria at levels A and AA, such as the minimum size of touch targets or help that’s always in the same place.
+A change is coming. EN 301 549 V4.1.1 was published on 2 September 2026, and it moves to WCAG 2.2. It will have legal effect once it’s cited in the Official Journal. As of 24 December 2026, we’re not aware of that having happened. A website started today should already be designed with WCAG 2.2. It adds six criteria at levels A and AA, such as the minimum size of touch targets or help that’s always in the same place.
 
 ## How to build a website that meets the standard
 

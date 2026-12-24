@@ -50,7 +50,7 @@ La UNE-EN 301549 és la versió espanyola de la norma europea EN 301 549, que fi
 
 L’article 6 del Reial decret 1112/2018 presumeix que un web compleix quan segueix les normes harmonitzades publicades al Diari Oficial de la Unió Europea. La que hi ha citada avui és la EN 301 549 V3.2.1, que a Espanya es publica com a UNE-EN 301549:2022 i correspon a les WCAG 2.1 nivell AA.
 
-Hi ha un canvi a la vista. El 2 de setembre de 2026 es va publicar la EN 301 549 V4.1.1, que passa a les WCAG 2.2. Tindrà efecte legal quan se citi al Diari Oficial, cosa prevista per a finals del 2026. Un web que comença avui s’hauria de dissenyar ja amb les WCAG 2.2. Aquestes pautes afegeixen sis criteris de nivell A i AA, com la mida mínima dels objectius tàctils o l’ajuda sempre al mateix lloc.
+Hi ha un canvi a la vista. El 2 de setembre de 2026 es va publicar la EN 301 549 V4.1.1, que passa a les WCAG 2.2. Tindrà efecte legal quan se citi al Diari Oficial. A 24 de desembre de 2026 no ens consta que s’hagi citat. Un web que comença avui s’hauria de dissenyar ja amb les WCAG 2.2. Aquestes pautes afegeixen sis criteris de nivell A i AA, com la mida mínima dels objectius tàctils o l’ajuda sempre al mateix lloc.
 
 ## Com es construeix un web que compleix la norma
 

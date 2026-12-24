@@ -5,7 +5,8 @@ descripcion: "Cómo se hace una auditoría de accesibilidad con WCAG-EM y la EN 
 fecha: 2026-12-24
 categorias: [auditoria-wcag]
 imagen: ../../assets/blog/auditoria-accesibilidad-web-wcag-em-en-301-549.png
-imagenAlt: "Tres personas diminutas trepan por las hojas de una planta enorme en una maceta, sobre fondo rosa."
+imagenAlt: "Tres personas diminutas trepan por las hojas de una planta enorme en una maceta, sobre fondo verde claro."
+clave: auditoria-wcag-em-en-301-549
 autor: johnny
 cta:
   titulo: "Encargar una auditoría"
@@ -175,12 +176,12 @@ Un buen encargo cabe en una página. Estos son los datos que hacen falta para qu
 5. El método: WCAG-EM 2.0 u otro equivalente, explicado en el informe.
 6. Los navegadores y los lectores de pantalla con los que se va a probar.
 7. Los entregables, con la lista del apartado anterior.
-8. Si incluye una segunda revisión después de corregir.
+8. Si incluye una segunda revisión después de corregir, o cuánto cuesta aparte.
 9. Un acceso de prueba, si hay partes privadas. Con datos ficticios, nunca con datos reales de tu clientela.
 
 Puedes copiar este párrafo en un pliego o en un correo:
 
-> Auditoría de accesibilidad de [web o app] según la norma EN 301 549 V4.1.1 y las WCAG 2.2 nivel AA, con indicación del cumplimiento de la V3.2.1. Se seguirá la metodología WCAG-EM 2.0 o una equivalente que se describirá en el informe. La muestra incluirá páginas representativas, una parte elegida al azar y los procesos completos de [compra, reserva, solicitud]. La revisión combinará herramientas automáticas y pruebas manuales con teclado y lector de pantalla. El informe indicará el resultado de cada requisito aplicable, justificará los que no se aplican y se entregará en formato accesible. Se incluye una segunda revisión de los problemas corregidos.
+> Auditoría de accesibilidad de [web o app] según la norma EN 301 549 V4.1.1 y las WCAG 2.2 nivel AA, con indicación del cumplimiento de la V3.2.1. Se seguirá la metodología WCAG-EM 2.0 o una equivalente que se describirá en el informe. La muestra incluirá páginas representativas, una parte elegida al azar y los procesos completos de [compra, reserva, solicitud]. La revisión combinará herramientas automáticas y pruebas manuales con teclado y lector de pantalla. El informe indicará el resultado de cada requisito aplicable, justificará los que no se aplican y se entregará en formato accesible. Se presupuestará aparte una segunda revisión de los problemas corregidos.
 
 ### Qué preguntar antes de contratar
 
@@ -224,7 +225,7 @@ Conviene separar lo que se puede garantizar de lo que no.
 
 <figure class="esquema esquema--comparar">
 <ul>
-<li><p>Se puede pedir</p><ul><li>Un método descrito y repetible</li><li>Una muestra justificada</li><li>Una segunda revisión después de corregir</li><li>Confidencialidad sobre los accesos y los datos</li><li>Que se corrija el informe si tiene un error</li></ul></li>
+<li><p>Se puede pedir</p><ul><li>Un método descrito y repetible</li><li>Una muestra justificada</li><li>El precio de una segunda revisión después de corregir</li><li>Confidencialidad sobre los accesos y los datos</li><li>Que se corrija el informe si tiene un error</li></ul></li>
 <li><p>Nadie lo puede asegurar</p><ul><li>Que no quede ninguna barrera</li><li>Que la web siga igual dentro de seis meses</li><li>Que no llegue una queja o una sanción</li><li>Que las páginas no revisadas cumplan</li></ul></li>
 </ul>
 <figcaption>Una auditoría responde de su método y de lo que ha revisado, no de todo lo que pueda pasar después.</figcaption>

@@ -48,7 +48,7 @@ EN 301 549 was created for the public procurement of technology, and today it’
 <ol>
 <li><p>2021</p><p>EN 301 549 V3.2.1, with WCAG 2.1 level AA. It’s the version cited in the Official Journal today.</p></li>
 <li><p>2 September 2026</p><p>V4.1.1 is published. It moves to WCAG 2.2 and is intended as the harmonised standard for the European Accessibility Act.</p></li>
-<li><p>End of 2026, expected</p><p>V4.1.1 is cited in the Official Journal. From then on it will have legal effect.</p></li>
+<li><p>Pending as of 24 December 2026</p><p>Citation of V4.1.1 in the Official Journal. From then on it will have legal effect.</p></li>
 </ol>
 <figcaption>The versions of EN 301 549 and when they have legal effect.</figcaption>
 </figure>

@@ -48,7 +48,7 @@ La EN 301 549 nació para la compra pública de tecnología, y hoy es la norma a
 <ol>
 <li><p>2021</p><p>EN 301 549 V3.2.1, con las WCAG 2.1 nivel AA. Es la versión citada hoy en el Diario Oficial.</p></li>
 <li><p>2 de septiembre de 2026</p><p>Se publica la V4.1.1, que pasa a las WCAG 2.2 y está pensada como norma armonizada del Acta Europea de Accesibilidad.</p></li>
-<li><p>Finales de 2026, previsto</p><p>Cita de la V4.1.1 en el Diario Oficial. Desde entonces tendrá efecto legal.</p></li>
+<li><p>Pendiente a 24 de diciembre de 2026</p><p>Cita de la V4.1.1 en el Diario Oficial. Desde entonces tendrá efecto legal.</p></li>
 </ol>
 <figcaption>Las versiones de la EN 301 549 y cuándo tienen efecto legal.</figcaption>
 </figure>
